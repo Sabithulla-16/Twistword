@@ -70,6 +70,7 @@ class GameEngine {
   Board get board => _board;
   int get score => _score;
   int get movesLeft => _movesLeft;
+  int get movesUsed => level.maxMoves - _movesLeft;
   List<String> get foundWords => List.unmodifiable(_foundWords);
   String get bestWord => _bestWord;
   int get bestWordScore => _bestWordScore;
@@ -78,8 +79,7 @@ class GameEngine {
   int get undosLeft => _undosLeft;
   bool get canUndo => _undosLeft > 0 && _undoStack.isNotEmpty;
 
-  int get starsPreview =>
-      GameConfig.starsForMovesLeft(_movesLeft, level.maxMoves);
+  int get starsPreview => level.starsForMovesUsed(movesUsed);
 
   GameStatus get status {
     if (isGoalMet) return GameStatus.completed;

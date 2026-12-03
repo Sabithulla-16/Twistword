@@ -31,10 +31,16 @@ class StarRow extends StatelessWidget {
           final earned = index < clamped;
           return Padding(
             padding: EdgeInsets.only(right: index < maxStars - 1 ? spacing : 0),
-            child: Icon(
-              earned ? Icons.star_rounded : Icons.star_outline_rounded,
-              size: size,
-              color: earned ? c.starEarned : c.starUnearned,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 220),
+              transitionBuilder: (child, anim) =>
+                  ScaleTransition(scale: anim, child: child),
+              child: Icon(
+                earned ? Icons.star_rounded : Icons.star_outline_rounded,
+                key: ValueKey<bool>(earned),
+                size: size,
+                color: earned ? c.starEarned : c.starUnearned,
+              ),
             ),
           );
         }),

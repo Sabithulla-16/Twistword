@@ -74,10 +74,21 @@ void main() {
     expect(decoded, snap);
   });
 
-  test('GameConfig star thresholds', () {
-    expect(GameConfig.starsForMovesLeft(4, 8), 3);
-    expect(GameConfig.starsForMovesLeft(3, 8), 2);
-    expect(GameConfig.starsForMovesLeft(2, 8), 2);
-    expect(GameConfig.starsForMovesLeft(1, 8), 1);
+  test('LevelDef moves-used star thresholds', () {
+    const level = LevelDef(
+      id: 1,
+      chapter: 1,
+      goal: ScoreGoal(100),
+      maxMoves: 8,
+      seed: 1,
+      star3MaxMoves: 3,
+      star2MaxMoves: 6,
+    );
+    expect(level.starsForMovesUsed(0), 3);
+    expect(level.starsForMovesUsed(3), 3);
+    expect(level.starsForMovesUsed(4), 2);
+    expect(level.starsForMovesUsed(6), 2);
+    expect(level.starsForMovesUsed(7), 1);
+    expect(level.starsForMovesUsed(8), 1);
   });
 }

@@ -346,3 +346,17 @@
 
 ### [2026-12-03 15:25] 🏁 PROJECT COMPLETE
 TwistWord MVP is complete, tested, and built for Android release.
+
+
+---
+### T6.1 — Star Rules (Moves Used) + Balance Simulation
+⏳ STARTED
+✅ DONE
+- Added `star3MaxMoves` and `star2MaxMoves` to `LevelDef` (`lib/features/gameplay/models/level_def.dart`) and calibrated all 30 levels in `assets/levels/levels.json` from `balance_simulation_test.dart` (`avgMoves` 1.0–8.0, all `1 <= star3MaxMoves < star2MaxMoves < maxMoves`).
+- Replaced `GameConfig.starsForMovesLeft` with `LevelDef.starsForMovesUsed(movesUsed)` and updated `GameEngine.starsPreview` + `GameEngine.movesUsed`.
+- Updated `StarRow` (`lib/shared/widgets/star_row.dart`) with `AnimatedSwitcher` scale transition so live 3→2→1 drops animate in `GameHeaderBar`, `PauseModal`, and `LevelCompleteScreen`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (94/94 passed).
+
+---
+### T6.2 — Live Word Validity Indicator
+⏳ STARTED

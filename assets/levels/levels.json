@@ -1,34 +1,665 @@
 [
-  {"id": 1, "chapter": 1, "rules": [], "goal": {"type": "score", "target": 100}, "maxMoves": 8, "seed": 8919},
-  {"id": 2, "chapter": 1, "rules": [], "goal": {"type": "score", "target": 150}, "maxMoves": 8, "seed": 16838},
-  {"id": 3, "chapter": 1, "introRuleId": "min_length", "rules": [{"id": "min_length", "params": {"n": 4}}], "goal": {"type": "score", "target": 150}, "maxMoves": 8, "seed": 24757},
-  {"id": 4, "chapter": 1, "rules": [{"id": "min_length", "params": {"n": 4}}], "goal": {"type": "score", "target": 200}, "maxMoves": 8, "seed": 32676},
-  {"id": 5, "chapter": 1, "introRuleId": "no_letter", "rules": [{"id": "no_letter", "params": {"letter": "E"}}], "goal": {"type": "score", "target": 150}, "maxMoves": 8, "seed": 40595},
-  {"id": 6, "chapter": 1, "rules": [{"id": "no_letter", "params": {"letter": "E"}}], "goal": {"type": "score", "target": 200}, "maxMoves": 8, "seed": 48514},
-  {"id": 7, "chapter": 1, "introRuleId": "no_diagonal", "rules": [{"id": "no_diagonal"}], "goal": {"type": "score", "target": 200}, "maxMoves": 8, "seed": 56433},
-  {"id": 8, "chapter": 1, "rules": [{"id": "no_diagonal"}], "goal": {"type": "words", "count": 6, "minLength": 3}, "maxMoves": 8, "seed": 64352},
-  {"id": 9, "chapter": 1, "introRuleId": "no_letter_A", "rules": [{"id": "no_letter", "params": {"letter": "A"}}], "goal": {"type": "score", "target": 220}, "maxMoves": 8, "seed": 72271},
-  {"id": 10, "chapter": 1, "introRuleId": "combo_10", "rules": [{"id": "no_letter", "params": {"letter": "E"}}, {"id": "min_length", "params": {"n": 4}}], "goal": {"type": "score", "target": 250}, "maxMoves": 9, "seed": 80190},
-
-  {"id": 11, "chapter": 2, "introRuleId": "downward_only", "rules": [{"id": "downward_only"}], "goal": {"type": "score", "target": 120}, "maxMoves": 9, "seed": 88109},
-  {"id": 12, "chapter": 2, "rules": [{"id": "downward_only"}], "goal": {"type": "words", "count": 6, "minLength": 3}, "maxMoves": 9, "seed": 96028},
-  {"id": 13, "chapter": 2, "introRuleId": "min_vowels", "rules": [{"id": "min_vowels", "params": {"n": 2}}], "goal": {"type": "score", "target": 220}, "maxMoves": 8, "seed": 103947},
-  {"id": 14, "chapter": 2, "rules": [{"id": "min_vowels", "params": {"n": 2}}], "goal": {"type": "words", "count": 7, "minLength": 3}, "maxMoves": 8, "seed": 111866},
-  {"id": 15, "chapter": 2, "introRuleId": "exact_length", "rules": [{"id": "exact_length", "params": {"n": 5}}], "goal": {"type": "score", "target": 200}, "maxMoves": 9, "seed": 119785},
-  {"id": 16, "chapter": 2, "rules": [{"id": "exact_length", "params": {"n": 5}}], "goal": {"type": "words", "count": 5, "minLength": 5}, "maxMoves": 9, "seed": 127704},
-  {"id": 17, "chapter": 2, "introRuleId": "must_contain", "rules": [{"id": "must_contain", "params": {"letter": "R"}}], "goal": {"type": "score", "target": 220}, "maxMoves": 9, "seed": 135623},
-  {"id": 18, "chapter": 2, "rules": [{"id": "must_contain", "params": {"letter": "S"}}], "goal": {"type": "score", "target": 240}, "maxMoves": 9, "seed": 143542},
-  {"id": 19, "chapter": 2, "introRuleId": "no_letter_T", "rules": [{"id": "no_letter", "params": {"letter": "T"}}], "goal": {"type": "score", "target": 260}, "maxMoves": 9, "seed": 151461},
-  {"id": 20, "chapter": 2, "introRuleId": "combo_20", "rules": [{"id": "downward_only"}, {"id": "no_diagonal"}], "goal": {"type": "score", "target": 150}, "maxMoves": 10, "seed": 159380},
-
-  {"id": 21, "chapter": 3, "introRuleId": "combo_21", "rules": [{"id": "no_letter", "params": {"letter": "E"}}, {"id": "no_diagonal"}], "goal": {"type": "score", "target": 260}, "maxMoves": 9, "seed": 167299},
-  {"id": 22, "chapter": 3, "introRuleId": "combo_22", "rules": [{"id": "min_length", "params": {"n": 5}}, {"id": "no_letter", "params": {"letter": "S"}}], "goal": {"type": "score", "target": 280}, "maxMoves": 9, "seed": 175218},
-  {"id": 23, "chapter": 3, "introRuleId": "combo_23", "rules": [{"id": "must_contain", "params": {"letter": "A"}}, {"id": "min_vowels", "params": {"n": 2}}], "goal": {"type": "combined", "targetScore": 250, "wordCount": 6}, "maxMoves": 9, "seed": 183137},
-  {"id": 24, "chapter": 3, "introRuleId": "combo_24", "rules": [{"id": "exact_length", "params": {"n": 4}}, {"id": "no_diagonal"}], "goal": {"type": "words", "count": 8, "minLength": 4}, "maxMoves": 10, "seed": 191056},
-  {"id": 25, "chapter": 3, "introRuleId": "combo_25", "rules": [{"id": "downward_only"}, {"id": "min_vowels", "params": {"n": 2}}], "goal": {"type": "score", "target": 140}, "maxMoves": 10, "seed": 198975},
-  {"id": 26, "chapter": 3, "introRuleId": "combo_26", "rules": [{"id": "no_letter", "params": {"letter": "E"}}, {"id": "must_contain", "params": {"letter": "R"}}], "goal": {"type": "score", "target": 280}, "maxMoves": 9, "seed": 206894},
-  {"id": 27, "chapter": 3, "introRuleId": "combo_27", "rules": [{"id": "exact_length", "params": {"n": 5}}, {"id": "must_contain", "params": {"letter": "T"}}], "goal": {"type": "words", "count": 6, "minLength": 5}, "maxMoves": 10, "seed": 214813},
-  {"id": 28, "chapter": 3, "introRuleId": "combo_28", "rules": [{"id": "no_diagonal"}, {"id": "min_length", "params": {"n": 4}}, {"id": "no_letter", "params": {"letter": "A"}}], "goal": {"type": "score", "target": 300}, "maxMoves": 10, "seed": 222732},
-  {"id": 29, "chapter": 3, "introRuleId": "combo_29", "rules": [{"id": "downward_only"}, {"id": "no_letter", "params": {"letter": "E"}}], "goal": {"type": "score", "target": 160}, "maxMoves": 10, "seed": 230651},
-  {"id": 30, "chapter": 3, "introRuleId": "combo_30", "rules": [{"id": "no_letter", "params": {"letter": "E"}}, {"id": "no_diagonal"}, {"id": "min_vowels", "params": {"n": 2}}], "goal": {"type": "combined", "targetScore": 320, "wordCount": 7}, "maxMoves": 11, "seed": 238570}
+  {
+    "id": 1,
+    "chapter": 1,
+    "rules": [],
+    "goal": {
+      "type": "score",
+      "target": 100
+    },
+    "maxMoves": 8,
+    "seed": 8919,
+    "star3MaxMoves": 3,
+    "star2MaxMoves": 6
+  },
+  {
+    "id": 2,
+    "chapter": 1,
+    "rules": [],
+    "goal": {
+      "type": "score",
+      "target": 150
+    },
+    "maxMoves": 8,
+    "seed": 16838,
+    "star3MaxMoves": 3,
+    "star2MaxMoves": 6
+  },
+  {
+    "id": 3,
+    "chapter": 1,
+    "introRuleId": "min_length",
+    "rules": [
+      {
+        "id": "min_length",
+        "params": {
+          "n": 4
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 150
+    },
+    "maxMoves": 8,
+    "seed": 24757,
+    "star3MaxMoves": 3,
+    "star2MaxMoves": 6
+  },
+  {
+    "id": 4,
+    "chapter": 1,
+    "rules": [
+      {
+        "id": "min_length",
+        "params": {
+          "n": 4
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 200
+    },
+    "maxMoves": 8,
+    "seed": 32676,
+    "star3MaxMoves": 3,
+    "star2MaxMoves": 6
+  },
+  {
+    "id": 5,
+    "chapter": 1,
+    "introRuleId": "no_letter",
+    "rules": [
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "E"
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 150
+    },
+    "maxMoves": 8,
+    "seed": 40595,
+    "star3MaxMoves": 3,
+    "star2MaxMoves": 6
+  },
+  {
+    "id": 6,
+    "chapter": 1,
+    "rules": [
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "E"
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 200
+    },
+    "maxMoves": 8,
+    "seed": 48514,
+    "star3MaxMoves": 3,
+    "star2MaxMoves": 6
+  },
+  {
+    "id": 7,
+    "chapter": 1,
+    "introRuleId": "no_diagonal",
+    "rules": [
+      {
+        "id": "no_diagonal"
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 200
+    },
+    "maxMoves": 8,
+    "seed": 56433,
+    "star3MaxMoves": 5,
+    "star2MaxMoves": 7
+  },
+  {
+    "id": 8,
+    "chapter": 1,
+    "rules": [
+      {
+        "id": "no_diagonal"
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 6,
+      "minLength": 3
+    },
+    "maxMoves": 8,
+    "seed": 64352,
+    "star3MaxMoves": 6,
+    "star2MaxMoves": 7
+  },
+  {
+    "id": 9,
+    "chapter": 1,
+    "introRuleId": "no_letter_A",
+    "rules": [
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "A"
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 220
+    },
+    "maxMoves": 8,
+    "seed": 72271,
+    "star3MaxMoves": 3,
+    "star2MaxMoves": 6
+  },
+  {
+    "id": 10,
+    "chapter": 1,
+    "introRuleId": "combo_10",
+    "rules": [
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "E"
+        }
+      },
+      {
+        "id": "min_length",
+        "params": {
+          "n": 4
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 250
+    },
+    "maxMoves": 9,
+    "seed": 80190,
+    "star3MaxMoves": 4,
+    "star2MaxMoves": 7
+  },
+  {
+    "id": 11,
+    "chapter": 2,
+    "introRuleId": "downward_only",
+    "rules": [
+      {
+        "id": "downward_only"
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 120
+    },
+    "maxMoves": 9,
+    "seed": 88109,
+    "star3MaxMoves": 4,
+    "star2MaxMoves": 7
+  },
+  {
+    "id": 12,
+    "chapter": 2,
+    "rules": [
+      {
+        "id": "downward_only"
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 6,
+      "minLength": 3
+    },
+    "maxMoves": 9,
+    "seed": 96028,
+    "star3MaxMoves": 7,
+    "star2MaxMoves": 8
+  },
+  {
+    "id": 13,
+    "chapter": 2,
+    "introRuleId": "min_vowels",
+    "rules": [
+      {
+        "id": "min_vowels",
+        "params": {
+          "n": 2
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 220
+    },
+    "maxMoves": 8,
+    "seed": 103947,
+    "star3MaxMoves": 3,
+    "star2MaxMoves": 6
+  },
+  {
+    "id": 14,
+    "chapter": 2,
+    "rules": [
+      {
+        "id": "min_vowels",
+        "params": {
+          "n": 2
+        }
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 7,
+      "minLength": 3
+    },
+    "maxMoves": 8,
+    "seed": 111866,
+    "star3MaxMoves": 6,
+    "star2MaxMoves": 7
+  },
+  {
+    "id": 15,
+    "chapter": 2,
+    "introRuleId": "exact_length",
+    "rules": [
+      {
+        "id": "exact_length",
+        "params": {
+          "n": 5
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 200
+    },
+    "maxMoves": 9,
+    "seed": 119785,
+    "star3MaxMoves": 4,
+    "star2MaxMoves": 7
+  },
+  {
+    "id": 16,
+    "chapter": 2,
+    "rules": [
+      {
+        "id": "exact_length",
+        "params": {
+          "n": 5
+        }
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 5,
+      "minLength": 5
+    },
+    "maxMoves": 9,
+    "seed": 127704,
+    "star3MaxMoves": 7,
+    "star2MaxMoves": 8
+  },
+  {
+    "id": 17,
+    "chapter": 2,
+    "introRuleId": "must_contain",
+    "rules": [
+      {
+        "id": "must_contain",
+        "params": {
+          "letter": "R"
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 220
+    },
+    "maxMoves": 9,
+    "seed": 135623,
+    "star3MaxMoves": 3,
+    "star2MaxMoves": 6
+  },
+  {
+    "id": 18,
+    "chapter": 2,
+    "rules": [
+      {
+        "id": "must_contain",
+        "params": {
+          "letter": "S"
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 240
+    },
+    "maxMoves": 9,
+    "seed": 143542,
+    "star3MaxMoves": 3,
+    "star2MaxMoves": 6
+  },
+  {
+    "id": 19,
+    "chapter": 2,
+    "introRuleId": "no_letter_T",
+    "rules": [
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "T"
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 260
+    },
+    "maxMoves": 9,
+    "seed": 151461,
+    "star3MaxMoves": 4,
+    "star2MaxMoves": 7
+  },
+  {
+    "id": 20,
+    "chapter": 2,
+    "introRuleId": "combo_20",
+    "rules": [
+      {
+        "id": "downward_only"
+      },
+      {
+        "id": "no_diagonal"
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 150
+    },
+    "maxMoves": 10,
+    "seed": 159380,
+    "star3MaxMoves": 7,
+    "star2MaxMoves": 9
+  },
+  {
+    "id": 21,
+    "chapter": 3,
+    "introRuleId": "combo_21",
+    "rules": [
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "E"
+        }
+      },
+      {
+        "id": "no_diagonal"
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 260
+    },
+    "maxMoves": 9,
+    "seed": 167299,
+    "star3MaxMoves": 5,
+    "star2MaxMoves": 7
+  },
+  {
+    "id": 22,
+    "chapter": 3,
+    "introRuleId": "combo_22",
+    "rules": [
+      {
+        "id": "min_length",
+        "params": {
+          "n": 5
+        }
+      },
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "S"
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 280
+    },
+    "maxMoves": 9,
+    "seed": 175218,
+    "star3MaxMoves": 4,
+    "star2MaxMoves": 7
+  },
+  {
+    "id": 23,
+    "chapter": 3,
+    "introRuleId": "combo_23",
+    "rules": [
+      {
+        "id": "must_contain",
+        "params": {
+          "letter": "A"
+        }
+      },
+      {
+        "id": "min_vowels",
+        "params": {
+          "n": 2
+        }
+      }
+    ],
+    "goal": {
+      "type": "combined",
+      "targetScore": 250,
+      "wordCount": 6
+    },
+    "maxMoves": 9,
+    "seed": 183137,
+    "star3MaxMoves": 7,
+    "star2MaxMoves": 8
+  },
+  {
+    "id": 24,
+    "chapter": 3,
+    "introRuleId": "combo_24",
+    "rules": [
+      {
+        "id": "exact_length",
+        "params": {
+          "n": 4
+        }
+      },
+      {
+        "id": "no_diagonal"
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 8,
+      "minLength": 4
+    },
+    "maxMoves": 10,
+    "seed": 191056,
+    "star3MaxMoves": 8,
+    "star2MaxMoves": 9
+  },
+  {
+    "id": 25,
+    "chapter": 3,
+    "introRuleId": "combo_25",
+    "rules": [
+      {
+        "id": "downward_only"
+      },
+      {
+        "id": "min_vowels",
+        "params": {
+          "n": 2
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 140
+    },
+    "maxMoves": 10,
+    "seed": 198975,
+    "star3MaxMoves": 5,
+    "star2MaxMoves": 8
+  },
+  {
+    "id": 26,
+    "chapter": 3,
+    "introRuleId": "combo_26",
+    "rules": [
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "E"
+        }
+      },
+      {
+        "id": "must_contain",
+        "params": {
+          "letter": "R"
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 280
+    },
+    "maxMoves": 9,
+    "seed": 206894,
+    "star3MaxMoves": 4,
+    "star2MaxMoves": 7
+  },
+  {
+    "id": 27,
+    "chapter": 3,
+    "introRuleId": "combo_27",
+    "rules": [
+      {
+        "id": "exact_length",
+        "params": {
+          "n": 5
+        }
+      },
+      {
+        "id": "must_contain",
+        "params": {
+          "letter": "T"
+        }
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 6,
+      "minLength": 5
+    },
+    "maxMoves": 10,
+    "seed": 214813,
+    "star3MaxMoves": 8,
+    "star2MaxMoves": 9
+  },
+  {
+    "id": 28,
+    "chapter": 3,
+    "introRuleId": "combo_28",
+    "rules": [
+      {
+        "id": "no_diagonal"
+      },
+      {
+        "id": "min_length",
+        "params": {
+          "n": 4
+        }
+      },
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "A"
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 300
+    },
+    "maxMoves": 10,
+    "seed": 222732,
+    "star3MaxMoves": 4,
+    "star2MaxMoves": 7
+  },
+  {
+    "id": 29,
+    "chapter": 3,
+    "introRuleId": "combo_29",
+    "rules": [
+      {
+        "id": "downward_only"
+      },
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "E"
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 160
+    },
+    "maxMoves": 10,
+    "seed": 230651,
+    "star3MaxMoves": 5,
+    "star2MaxMoves": 8
+  },
+  {
+    "id": 30,
+    "chapter": 3,
+    "introRuleId": "combo_30",
+    "rules": [
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "E"
+        }
+      },
+      {
+        "id": "no_diagonal"
+      },
+      {
+        "id": "min_vowels",
+        "params": {
+          "n": 2
+        }
+      }
+    ],
+    "goal": {
+      "type": "combined",
+      "targetScore": 320,
+      "wordCount": 7
+    },
+    "maxMoves": 11,
+    "seed": 238570,
+    "star3MaxMoves": 9,
+    "star2MaxMoves": 10
+  }
 ]

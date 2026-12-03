@@ -105,6 +105,8 @@ class LevelDef extends Equatable {
     required this.maxMoves,
     required this.seed,
     this.gridSize = GameConfig.defaultGridSize,
+    this.star3MaxMoves,
+    this.star2MaxMoves,
   });
 
   final int id;
@@ -115,6 +117,28 @@ class LevelDef extends Equatable {
   final int maxMoves;
   final int seed;
   final int gridSize;
+  final int? star3MaxMoves;
+  final int? star2MaxMoves;
+
+  int get effectiveStar3MaxMoves =>
+      star3MaxMoves ??
+      (maxMoves <= 2 ? 1 : (maxMoves * 0.5).floor().clamp(1, maxMoves - 2));
+
+  int get effectiveStar2MaxMoves =>
+      star2MaxMoves ??
+      (maxMoves <= 2
+          ? maxMoves
+          : (maxMoves * 0.75).floor().clamp(
+              effectiveStar3MaxMoves + 1,
+              maxMoves - 1,
+            ));
+
+  /// Computes 1–3 stars earned for a given number of moves used.
+  int starsForMovesUsed(int movesUsed) {
+    if (movesUsed <= effectiveStar3MaxMoves) return 3;
+    if (movesUsed <= effectiveStar2MaxMoves) return 2;
+    return 1;
+  }
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -125,6 +149,8 @@ class LevelDef extends Equatable {
     'maxMoves': maxMoves,
     'seed': seed,
     'gridSize': gridSize,
+    if (star3MaxMoves != null) 'star3MaxMoves': star3MaxMoves,
+    if (star2MaxMoves != null) 'star2MaxMoves': star2MaxMoves,
   };
 
   factory LevelDef.fromJson(Map<String, dynamic> json) {
@@ -141,6 +167,8 @@ class LevelDef extends Equatable {
       seed: (json['seed'] as num).toInt(),
       gridSize:
           (json['gridSize'] as num?)?.toInt() ?? GameConfig.defaultGridSize,
+      star3MaxMoves: (json['star3MaxMoves'] as num?)?.toInt(),
+      star2MaxMoves: (json['star2MaxMoves'] as num?)?.toInt(),
     );
   }
 
@@ -154,5 +182,7 @@ class LevelDef extends Equatable {
     maxMoves,
     seed,
     gridSize,
+    star3MaxMoves,
+    star2MaxMoves,
   ];
 }

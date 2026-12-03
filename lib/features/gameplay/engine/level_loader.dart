@@ -61,6 +61,18 @@ abstract final class LevelLoader {
       if (level.id != i + 1) {
         throw FormatException('Expected level id ${i + 1}, got ${level.id}');
       }
+      final s3 = level.star3MaxMoves;
+      final s2 = level.star2MaxMoves;
+      if (s3 == null ||
+          s2 == null ||
+          s3 < 1 ||
+          s3 >= s2 ||
+          s2 >= level.maxMoves) {
+        throw FormatException(
+          'Level ${level.id} has invalid star thresholds '
+          '(star3MaxMoves=$s3, star2MaxMoves=$s2, maxMoves=${level.maxMoves})',
+        );
+      }
       for (final spec in level.rules) {
         if (!RuleRegistry.isRegistered(spec.id)) {
           throw FormatException(

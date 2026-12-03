@@ -86,13 +86,4 @@ abstract final class GameConfig {
     'Q': 0.10,
     'Z': 0.07,
   };
-
-  static int starsForMovesLeft(int movesLeft, int maxMoves) {
-    if (maxMoves <= 0) return 1;
-    final threeStarThreshold = (maxMoves * 0.5).ceil();
-    final twoStarThreshold = (maxMoves * 0.25).ceil();
-    if (movesLeft >= threeStarThreshold) return 3;
-    if (movesLeft >= twoStarThreshold) return 2;
-    return 1;
-  }
 }
