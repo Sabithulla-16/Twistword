@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/audio/audio_service.dart';
+import '../../../core/audio/tts_service.dart';
 import '../../../core/dictionary/definition_repository.dart';
 import '../../../core/haptics/haptics_service.dart';
 import '../../../core/storage/game_save_repository.dart';
@@ -220,6 +221,7 @@ class GameController extends Notifier<GameUiState> {
 
   GameSaveRepository get _saveRepo => ref.read(gameSaveRepositoryProvider);
   AudioService get _audio => ref.read(audioServiceProvider);
+  TtsService get _tts => ref.read(ttsServiceProvider);
   HapticsService get _haptics => ref.read(hapticsServiceProvider);
 
   void startLevel(
@@ -448,15 +450,22 @@ class GameController extends Notifier<GameUiState> {
     if (_engine != engine || state.phase != ControllerPhase.animating) return;
 
     if (result.gameStatus == GameStatus.completed) {
+      await _tts.stop();
       await _saveRepo.clearActiveSave();
       _audio.playSfx(SoundEffect.levelComplete);
       state = state.copyWith(phase: ControllerPhase.completed);
     } else if (result.gameStatus == GameStatus.failed) {
+      await _tts.stop();
       await _saveRepo.clearActiveSave();
       _audio.playSfx(SoundEffect.levelFail);
       state = state.copyWith(phase: ControllerPhase.failed);
     } else {
       await saveSnapshotNow();
+      if (ref.read(settingsNotifierProvider).readWordsAloud) {
+        unawaited(
+          _tts.speakWordAndMeaning(result.word, meaning: activeDef?.meaning),
+        );
+      }
       state = state.copyWith(phase: ControllerPhase.playing);
     }
   }
@@ -526,6 +535,8 @@ class GameController extends Notifier<GameUiState> {
   Future<void> restart() async {
     final engine = _engine;
     if (engine == null) return;
+    _definitionTimer?.cancel();
+    await _tts.stop();
     engine.restart();
     await _saveRepo.clearActiveSave();
     _syncFromEngine(
@@ -538,6 +549,8 @@ class GameController extends Notifier<GameUiState> {
 
   void pause() {
     if (state.phase == ControllerPhase.playing) {
+      _definitionTimer?.cancel();
+      unawaited(_tts.stop());
       saveSnapshotNow();
       _audio.setMusicDucked(true);
       state = state.copyWith(phase: ControllerPhase.paused);

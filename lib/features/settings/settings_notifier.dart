@@ -44,6 +44,21 @@ class SettingsNotifier extends Notifier<AppSettings> {
     state = state.copyWith(confirmRestart: enabled);
     await _repo.saveSettings(state);
   }
+
+  Future<void> setReadWordsAloud(bool enabled) async {
+    state = state.copyWith(readWordsAloud: enabled);
+    await _repo.saveSettings(state);
+  }
+
+  Future<void> setReadMeaning(bool enabled) async {
+    state = state.copyWith(readMeaning: enabled);
+    await _repo.saveSettings(state);
+  }
+
+  Future<void> setSpeechRate(SpeechRatePreset rate) async {
+    state = state.copyWith(speechRate: rate);
+    await _repo.saveSettings(state);
+  }
 }
 
 final settingsNotifierProvider =

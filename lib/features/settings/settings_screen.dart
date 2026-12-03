@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../../core/audio/audio_service.dart';
+import '../../core/storage/storage_models.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
@@ -180,6 +181,78 @@ class SettingsScreen extends ConsumerWidget {
                           subtitle: 'Prevent accidental level restarts.',
                           value: settings.confirmRestart,
                           onChanged: (v) => notifier.setConfirmRestart(v),
+                        ),
+                        const Divider(height: 1),
+                        ToggleTile(
+                          icon: Icons.record_voice_over_rounded,
+                          title: 'Read Words Aloud',
+                          subtitle: 'Speak valid words when submitted.',
+                          value: settings.readWordsAloud,
+                          onChanged: (v) => notifier.setReadWordsAloud(v),
+                        ),
+                        const Divider(height: 1),
+                        ToggleTile(
+                          icon: Icons.speaker_notes_rounded,
+                          title: 'Read Meaning Too',
+                          subtitle: 'Include definition when speaking.',
+                          value: settings.readMeaning,
+                          onChanged: (v) => notifier.setReadMeaning(v),
+                        ),
+                        const Divider(height: 1),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.md,
+                            vertical: AppSpacing.sm,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Speech Rate',
+                                style: AppTextStyles.bodyMd.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  color: c.onCard,
+                                ),
+                              ),
+                              const SizedBox(height: AppSpacing.xs),
+                              Row(
+                                children: [
+                                  _ThemeChip(
+                                    icon: Icons.speed_rounded,
+                                    label: 'Slow',
+                                    selected:
+                                        settings.speechRate ==
+                                        SpeechRatePreset.slow,
+                                    onTap: () => notifier.setSpeechRate(
+                                      SpeechRatePreset.slow,
+                                    ),
+                                  ),
+                                  const SizedBox(width: AppSpacing.sm),
+                                  _ThemeChip(
+                                    icon: Icons.speed_rounded,
+                                    label: 'Normal',
+                                    selected:
+                                        settings.speechRate ==
+                                        SpeechRatePreset.normal,
+                                    onTap: () => notifier.setSpeechRate(
+                                      SpeechRatePreset.normal,
+                                    ),
+                                  ),
+                                  const SizedBox(width: AppSpacing.sm),
+                                  _ThemeChip(
+                                    icon: Icons.speed_rounded,
+                                    label: 'Fast',
+                                    selected:
+                                        settings.speechRate ==
+                                        SpeechRatePreset.fast,
+                                    onTap: () => notifier.setSpeechRate(
+                                      SpeechRatePreset.fast,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),

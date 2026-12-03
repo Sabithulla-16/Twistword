@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 
+enum SpeechRatePreset { slow, normal, fast }
+
 /// Persisted user preferences.
 class AppSettings extends Equatable {
   const AppSettings({
@@ -10,6 +12,9 @@ class AppSettings extends Equatable {
     this.themeMode = ThemeMode.system,
     this.showDefinitions = true,
     this.confirmRestart = true,
+    this.readWordsAloud = false,
+    this.readMeaning = true,
+    this.speechRate = SpeechRatePreset.normal,
   });
 
   final bool sfx;
@@ -18,6 +23,9 @@ class AppSettings extends Equatable {
   final ThemeMode themeMode;
   final bool showDefinitions;
   final bool confirmRestart;
+  final bool readWordsAloud;
+  final bool readMeaning;
+  final SpeechRatePreset speechRate;
 
   AppSettings copyWith({
     bool? sfx,
@@ -26,6 +34,9 @@ class AppSettings extends Equatable {
     ThemeMode? themeMode,
     bool? showDefinitions,
     bool? confirmRestart,
+    bool? readWordsAloud,
+    bool? readMeaning,
+    SpeechRatePreset? speechRate,
   }) {
     return AppSettings(
       sfx: sfx ?? this.sfx,
@@ -34,6 +45,9 @@ class AppSettings extends Equatable {
       themeMode: themeMode ?? this.themeMode,
       showDefinitions: showDefinitions ?? this.showDefinitions,
       confirmRestart: confirmRestart ?? this.confirmRestart,
+      readWordsAloud: readWordsAloud ?? this.readWordsAloud,
+      readMeaning: readMeaning ?? this.readMeaning,
+      speechRate: speechRate ?? this.speechRate,
     );
   }
 
@@ -44,6 +58,9 @@ class AppSettings extends Equatable {
     'themeMode': themeMode.name,
     'showDefinitions': showDefinitions,
     'confirmRestart': confirmRestart,
+    'readWordsAloud': readWordsAloud,
+    'readMeaning': readMeaning,
+    'speechRate': speechRate.name,
   };
 
   factory AppSettings.fromJson(Map<String, dynamic> json) {
@@ -52,6 +69,12 @@ class AppSettings extends Equatable {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
       _ => ThemeMode.system,
+    };
+    final rateStr = json['speechRate'] as String?;
+    final rate = switch (rateStr) {
+      'slow' => SpeechRatePreset.slow,
+      'fast' => SpeechRatePreset.fast,
+      _ => SpeechRatePreset.normal,
     };
     return AppSettings(
       sfx: json['sfx'] is bool ? json['sfx'] as bool : true,
@@ -64,6 +87,13 @@ class AppSettings extends Equatable {
       confirmRestart: json['confirmRestart'] is bool
           ? json['confirmRestart'] as bool
           : true,
+      readWordsAloud: json['readWordsAloud'] is bool
+          ? json['readWordsAloud'] as bool
+          : false,
+      readMeaning: json['readMeaning'] is bool
+          ? json['readMeaning'] as bool
+          : true,
+      speechRate: rate,
     );
   }
 
@@ -75,6 +105,9 @@ class AppSettings extends Equatable {
     themeMode,
     showDefinitions,
     confirmRestart,
+    readWordsAloud,
+    readMeaning,
+    speechRate,
   ];
 }
 

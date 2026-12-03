@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/audio/audio_service.dart';
+import '../core/audio/tts_service.dart';
 import '../core/theme/app_theme.dart';
 import '../features/settings/settings_notifier.dart';
 import 'routes.dart';
@@ -32,11 +33,13 @@ class _TwistWordAppState extends ConsumerState<TwistWordApp>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final audio = ref.read(audioServiceProvider);
+    final tts = ref.read(ttsServiceProvider);
     switch (state) {
       case AppLifecycleState.paused:
       case AppLifecycleState.inactive:
       case AppLifecycleState.hidden:
       case AppLifecycleState.detached:
+        unawaited(tts.stop());
         unawaited(audio.pauseMusic());
       case AppLifecycleState.resumed:
         unawaited(audio.resumeMusic());

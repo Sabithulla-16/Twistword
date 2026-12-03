@@ -406,3 +406,13 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T6.7 — Voice Reading (TTS)
 ⏳ STARTED
+✅ DONE
+- Added `flutter_tts: ^4.2.5` and `<intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>` in `android/app/src/main/AndroidManifest.xml`.
+- Created `TtsService` + `TtsDriver` (`lib/core/audio/tts_service.dart`): offline en-US speech, interrupts previous utterances, ducks BGM (`reason: 'tts'`), stops on level end / pause / background / toggle-off, and falls back gracefully if TTS is unavailable.
+- Extended `AppSettings` & `SettingsNotifier` with `readWordsAloud` (default `false`), `readMeaning` (default `true`), and `speechRate` (`Slow`/`Normal`/`Fast`), and added UI controls to `SettingsScreen`.
+- Wired `TtsService` to `GameController.submit`, `MeaningCardSlot.onSpeak`, and `TwistWordApp` lifecycle.
+- Added `test/core/audio/tts_service_test.dart`; verified `dart format .`, `flutter analyze` (0 issues), `flutter test` (102/102 passed).
+
+---
+### T6.8 — Bulletproof Persistence, Schema v1→v2 Migration & Full Word Collection
+⏳ STARTED

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/routes.dart';
+import '../../../core/audio/tts_service.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../pause/pause_modal.dart';
 import '../../rule_intro/rule_intro_modal.dart';
@@ -169,6 +170,18 @@ class _GameScreenState extends ConsumerState<GameScreen>
                         onDismiss: () => ref
                             .read(gameControllerProvider.notifier)
                             .dismissDefinition(),
+                        onSpeak: state.activeDefinition == null
+                            ? null
+                            : () {
+                                final def = state.activeDefinition!;
+                                ref
+                                    .read(ttsServiceProvider)
+                                    .speakWordAndMeaning(
+                                      def.word,
+                                      meaning: def.meaning,
+                                      force: true,
+                                    );
+                              },
                       ),
                       const SizedBox(height: AppSpacing.xs),
 
