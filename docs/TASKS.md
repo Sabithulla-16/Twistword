@@ -89,7 +89,7 @@ Every screen: fetch Stitch first, build real UI + real state, light/dark, multi-
 - [x] **T6.2** Live word validity indicator (O(length) trie+rule+adjacency check, preview states, path/tile colors, soft tick + light haptic)
 - [x] **T6.3** Hint system rework (letter-by-letter tile highlight + order badges, prefix continuation, dead-end backtrack, 5 charges/level)
 - [x] **T6.4** Background music fix (60-90s seamless loop, dedicated AudioPlayer, AudioContext, lifecycle pause/resume, Pause/TTS ducking, debug log)
-- [ ] **T6.5** Full offline dictionary meanings (WordNet-backed build script for all 80,240 words, fast indexed store, DefinitionRepository, coverage doc, Credits)
+- [x] **T6.5** Full offline dictionary meanings (WordNet-backed build script for all 80,240 words, fast indexed store, DefinitionRepository, coverage doc, Credits)
 - [ ] **T6.6** Meaning card during gameplay (reserved slot, no layout shift/scroll, POS + meaning + TTS speaker + dismiss + auto-hide)
 - [ ] **T6.7** Voice reading (TTS via flutter_tts, AndroidManifest TTS_SERVICE query, settings toggles/rate, BGM ducking, MeaningCard & Collection integration)
 - [ ] **T6.8** Bulletproof persistence, schema v1→v2 migration & full Word Collection screen (search, sort, length filter, bottom sheet, reset)

@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../../core/audio/audio_service.dart';
+import '../../core/dictionary/definition_repository.dart';
 import '../../core/storage/storage_providers.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_radius.dart';
@@ -89,6 +90,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
           results[0],
           definitions: definitions,
         );
+        await ref.read(definitionRepositoryProvider).loadFromAsset();
         final levels = LevelLoader.parseAndValidate(results[2]);
         assets = GameAssets(dictionary: dictionary, levels: levels);
       }

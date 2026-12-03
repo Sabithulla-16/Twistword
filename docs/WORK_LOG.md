@@ -387,3 +387,13 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T6.5 — Full Offline Dictionary Meanings (WordNet)
 ⏳ STARTED
+✅ DONE
+- Added `tool/build_definitions.py` using NLTK Princeton WordNet (`117,659` synsets) + `morphy`/inflection lemmatization to cover all `80,240` words in `assets/dictionary/words.txt` (`51,507` direct + `3,231` inflected + `25,502` fallback `"A valid English word."`).
+- Generated `assets/dictionary/meanings.twd` (`1,177,875` bytes, `TWDF` v1 block-compressed zlib index, 314 blocks × 256 words) and `docs/dictionary_coverage.md`.
+- Implemented `DefinitionRepository` (`lib/core/dictionary/definition_repository.dart`) with binary search + LRU block cache (<1ms lookup) and loaded it in `SplashScreen`.
+- Added WordNet 3.0 attribution to `SettingsScreen` > Credits and verified with `test/core/dictionary/definition_repository_test.dart` (200-word sample + inflections).
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (100/100 passed).
+
+---
+### T6.6 — Meaning Card During Gameplay
+⏳ STARTED

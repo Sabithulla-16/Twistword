@@ -280,6 +280,7 @@ class SettingsScreen extends ConsumerWidget {
                             title: 'Credits',
                             body:
                                 'Word List: Public-domain ENABLE dictionary (filtered 3–8 letters).\n'
+                                'Definitions: Princeton University "About WordNet." WordNet 3.0 (BSD-style open license).\n'
                                 'Typography: Fredoka & Varela Round (SIL Open Font License).\n'
                                 'Audio: Synthesized offline sound effects.',
                           ),
