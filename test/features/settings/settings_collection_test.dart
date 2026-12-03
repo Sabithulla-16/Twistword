@@ -83,10 +83,16 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('3 Words Found So Far'), findsOneWidget);
+    expect(find.text('3 of 80240 words discovered'), findsWidgets);
     expect(find.text('STAR'), findsOneWidget);
-    expect(find.text('Coming Soon'), findsOneWidget);
+    expect(find.text('Coming Soon'), findsNothing);
     expect(tester.takeException(), isNull);
+
+    // Filter by length 5 -> only STONE remains
+    await tester.tap(find.text('5'));
+    await tester.pumpAndSettle();
+    expect(find.text('STONE'), findsOneWidget);
+    expect(find.text('STAR'), findsNothing);
 
     // Reset progress clears collection
     final container = ProviderScope.containerOf(
@@ -94,6 +100,6 @@ void main() {
     );
     await container.read(progressNotifierProvider.notifier).resetProgress();
     await tester.pumpAndSettle();
-    expect(find.text('0 Words Found So Far'), findsOneWidget);
+    expect(find.text('0 of 80240 words discovered'), findsWidgets);
   });
 }

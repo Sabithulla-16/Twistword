@@ -16,7 +16,9 @@ class GameSnapshot extends Equatable {
     required this.hintsLeft,
     required this.shufflesLeft,
     required this.undosLeft,
-  }) : foundWords = List.unmodifiable(foundWords);
+    List<GameSnapshot> undoStack = const [],
+  }) : foundWords = List.unmodifiable(foundWords),
+       undoStack = List.unmodifiable(undoStack);
 
   final Board board;
   final int score;
@@ -29,6 +31,7 @@ class GameSnapshot extends Equatable {
   final int hintsLeft;
   final int shufflesLeft;
   final int undosLeft;
+  final List<GameSnapshot> undoStack;
 
   GameSnapshot copyWith({
     Board? board,
@@ -42,6 +45,7 @@ class GameSnapshot extends Equatable {
     int? hintsLeft,
     int? shufflesLeft,
     int? undosLeft,
+    List<GameSnapshot>? undoStack,
   }) {
     return GameSnapshot(
       board: board ?? this.board,
@@ -55,6 +59,7 @@ class GameSnapshot extends Equatable {
       hintsLeft: hintsLeft ?? this.hintsLeft,
       shufflesLeft: shufflesLeft ?? this.shufflesLeft,
       undosLeft: undosLeft ?? this.undosLeft,
+      undoStack: undoStack ?? this.undoStack,
     );
   }
 
@@ -70,9 +75,20 @@ class GameSnapshot extends Equatable {
     'hintsLeft': hintsLeft,
     'shufflesLeft': shufflesLeft,
     'undosLeft': undosLeft,
+    if (undoStack.isNotEmpty)
+      'undoStack': [for (final s in undoStack) s.toJson()],
   };
 
   factory GameSnapshot.fromJson(Map<String, dynamic> json) {
+    final rawUndo = json['undoStack'];
+    final parsedUndo = <GameSnapshot>[];
+    if (rawUndo is List) {
+      for (final item in rawUndo.take(3)) {
+        if (item is Map<String, dynamic>) {
+          parsedUndo.add(GameSnapshot.fromJson(item));
+        }
+      }
+    }
     return GameSnapshot(
       board: Board.fromJson(json['board'] as Map<String, dynamic>),
       score: (json['score'] as num).toInt(),
@@ -85,6 +101,7 @@ class GameSnapshot extends Equatable {
       hintsLeft: (json['hintsLeft'] as num).toInt(),
       shufflesLeft: (json['shufflesLeft'] as num).toInt(),
       undosLeft: (json['undosLeft'] as num).toInt(),
+      undoStack: parsedUndo,
     );
   }
 
@@ -101,5 +118,6 @@ class GameSnapshot extends Equatable {
     hintsLeft,
     shufflesLeft,
     undosLeft,
+    undoStack,
   ];
 }

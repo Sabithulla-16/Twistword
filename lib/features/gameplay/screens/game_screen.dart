@@ -47,6 +47,9 @@ class _GameScreenState extends ConsumerState<GameScreen>
         ref
             .read(gameControllerProvider.notifier)
             .startLevel(widget.levelId, autoHint: widget.autoHint);
+        if (ref.read(gameControllerProvider).phase == ControllerPhase.paused) {
+          _openPauseModal();
+        }
       });
     }
   }

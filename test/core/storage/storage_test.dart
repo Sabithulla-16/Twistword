@@ -147,4 +147,30 @@ void main() {
       expect(settingsRepo.isOnboardingDone(), isTrue);
     },
   );
+
+  test(
+    'Schema v1 migrates cleanly to v2 and recordWordFound tracks metadata',
+    () async {
+      await prefs.setString(
+        AppStorageStore.dataKey,
+        '{"version":1,"onboardingDone":true,"settings":{"sfx":false,"themeMode":"dark"},"progress":{"highestUnlockedLevel":3,"wordCollection":["star","stone"]}}',
+      );
+      final migrated = store.readData();
+      expect(migrated.version, AppSaveData.currentVersion);
+      expect(migrated.onboardingDone, isTrue);
+      expect(migrated.settings.sfx, isFalse);
+      expect(migrated.settings.readWordsAloud, isFalse);
+      expect(migrated.settings.readMeaning, isTrue);
+      expect(migrated.progress.highestUnlockedLevel, 3);
+      expect(
+        migrated.progress.wordEntries.keys,
+        containsAll(['STAR', 'STONE']),
+      );
+
+      await progressRepo.recordWordFound(word: 'STAR', score: 25, levelId: 3);
+      final p = progressRepo.loadProgress();
+      expect(p.wordEntries['STAR']?.timesFound, 2);
+      expect(p.wordEntries['STAR']?.bestScore, 25);
+    },
+  );
 }

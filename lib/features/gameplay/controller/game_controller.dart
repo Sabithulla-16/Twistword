@@ -11,6 +11,7 @@ import '../../../core/storage/game_save_repository.dart';
 import '../../../core/storage/storage_models.dart';
 import '../../../core/storage/storage_providers.dart';
 import '../../../core/theme/app_motion.dart';
+import '../../home/progress_notifier.dart';
 import '../../settings/settings_notifier.dart';
 import '../engine/dictionary.dart';
 import '../engine/game_engine.dart';
@@ -254,14 +255,18 @@ class GameController extends Notifier<GameUiState> {
       resumeSnapshot: resumeSnap,
     );
 
+    final isResumed = resumeSnap != null;
     _syncFromEngine(
-      phase: ControllerPhase.playing,
+      phase: isResumed ? ControllerPhase.paused : ControllerPhase.playing,
       clearLastResult: true,
       clearFeedback: true,
       clearDefinition: true,
     );
+    if (isResumed) {
+      _audio.setMusicDucked(true);
+    }
 
-    if (autoHint) {
+    if (autoHint && !isResumed) {
       hint();
     }
   }
@@ -460,6 +465,13 @@ class GameController extends Notifier<GameUiState> {
       _audio.playSfx(SoundEffect.levelFail);
       state = state.copyWith(phase: ControllerPhase.failed);
     } else {
+      await ref
+          .read(progressNotifierProvider.notifier)
+          .recordWordFound(
+            word: result.word,
+            score: result.wordScore,
+            levelId: engine.level.id,
+          );
       await saveSnapshotNow();
       if (ref.read(settingsNotifierProvider).readWordsAloud) {
         unawaited(
@@ -499,6 +511,9 @@ class GameController extends Notifier<GameUiState> {
           hintsLeft: engine.hintsLeft,
           clearFeedback: true,
         );
+        if (outcome.consumedCharge) {
+          unawaited(saveSnapshotNow());
+        }
         return;
     }
   }

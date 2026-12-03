@@ -23,6 +23,15 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
     state = _repo.loadProgress();
   }
 
+  Future<void> recordWordFound({
+    required String word,
+    required int score,
+    required int levelId,
+  }) async {
+    await _repo.recordWordFound(word: word, score: score, levelId: levelId);
+    state = _repo.loadProgress();
+  }
+
   Future<int> recordLevelCompletion({
     required int levelId,
     required int starsEarned,

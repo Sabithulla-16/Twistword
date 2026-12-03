@@ -416,3 +416,12 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T6.8 — Bulletproof Persistence, Schema v1→v2 Migration & Full Word Collection
 ⏳ STARTED
+✅ DONE
+- Migrated `AppSaveData` & `ActiveGameSave` schema v1 → v2 (`lib/core/storage/storage_models.dart`) with `WordEntry` (`word`, `firstFoundAt`, `timesFound`, `bestScore`, `levelId`), TTS settings (`readWordsAloud`, `readMeaning`, `speechRate`), and automatic v1 data migration.
+- Extended `GameSnapshot` & `GameEngine` with `undoStack` (capped at 3), immediate `recordWordFound` on valid submit, immediate `saveSnapshotNow()` on hint/submit/undo/shuffle/pause/lifecycle, and cold-start resume opening `GameScreen` in `ControllerPhase.paused` (`PauseModal`).
+- Built full `CollectionScreen` (`lib/features/collection/collection_screen.dart`): `X of 80240 words discovered` stats card + `GameProgressBar`, longest/best-word chips, 200ms debounced search, sort (`Recent`, `A–Z`, `Longest`, `Top Score`), length filter chips (`All`, `3`–`7`, `8+`), lazy `ListView.separated` with TTS speaker icon, word detail bottom sheet, and `Reset Progress` clearing.
+- Updated `test/core/storage/storage_test.dart` and `test/features/settings/settings_collection_test.dart`; verified `dart format .`, `flutter analyze` (0 issues), `flutter test` (103/103 passed).
+
+---
+### T6.9 — Docs, Final Audits & Release APK Build
+⏳ STARTED

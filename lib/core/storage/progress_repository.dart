@@ -6,6 +6,13 @@ abstract interface class ProgressRepository {
   Future<void> saveProgress(PlayerProgress progress);
   Future<void> markRuleIntroSeen(String ruleId);
 
+  /// Records a single discovered word immediately upon valid submission.
+  Future<void> recordWordFound({
+    required String word,
+    required int score,
+    required int levelId,
+  });
+
   /// Records a completed level, updating best stars/score, unlocking the next
   /// level, and awarding coins only for star improvements (`10 * deltaStars`).
   /// Returns the coins awarded on this completion.
@@ -87,6 +94,21 @@ class PrefsProgressRepository implements ProgressRepository {
       progress.wordCollection,
       newWords,
     );
+    final updatedEntries = Map<String, WordEntry>.from(progress.wordEntries);
+    final nowIso = DateTime.now().toUtc().toIso8601String();
+    for (final w in newWords) {
+      final upper = w.trim().toUpperCase();
+      if (upper.isEmpty) continue;
+      if (!updatedEntries.containsKey(upper)) {
+        updatedEntries[upper] = WordEntry(
+          word: upper,
+          firstFoundAt: nowIso,
+          timesFound: 1,
+          bestScore: upper == bestWord.toUpperCase() ? bestWordScore : 0,
+          levelId: levelId,
+        );
+      }
+    }
 
     final prevStats = progress.stats;
     final updatedBestWord = bestWordScore > prevStats.bestWordScore
@@ -102,8 +124,9 @@ class PrefsProgressRepository implements ProgressRepository {
       totalStars: totalStars,
       coins: progress.coins + coinsAwarded,
       wordCollection: collectionSet,
+      wordEntries: updatedEntries,
       stats: prevStats.copyWith(
-        wordsFound: prevStats.wordsFound + newWords.length,
+        wordsFound: updatedEntries.length,
         bestWord: updatedBestWord,
         bestWordScore: updatedBestWordScore,
         levelsCompleted: updatedLevels.length,
@@ -112,6 +135,53 @@ class PrefsProgressRepository implements ProgressRepository {
 
     await saveProgress(updatedProgress);
     return coinsAwarded;
+  }
+
+  @override
+  Future<void> recordWordFound({
+    required String word,
+    required int score,
+    required int levelId,
+  }) async {
+    final upper = word.trim().toUpperCase();
+    if (upper.isEmpty) return;
+    final progress = loadProgress();
+    final collectionSet = LinkedHashSetWrapper.merge(progress.wordCollection, [
+      upper,
+    ]);
+    final updatedEntries = Map<String, WordEntry>.from(progress.wordEntries);
+    final existing = updatedEntries[upper];
+    if (existing == null) {
+      updatedEntries[upper] = WordEntry(
+        word: upper,
+        firstFoundAt: DateTime.now().toUtc().toIso8601String(),
+        timesFound: 1,
+        bestScore: score,
+        levelId: levelId,
+      );
+    } else {
+      updatedEntries[upper] = existing.copyWith(
+        timesFound: existing.timesFound + 1,
+        bestScore: score > existing.bestScore ? score : existing.bestScore,
+      );
+    }
+
+    final prevStats = progress.stats;
+    await saveProgress(
+      progress.copyWith(
+        wordCollection: collectionSet,
+        wordEntries: updatedEntries,
+        stats: prevStats.copyWith(
+          wordsFound: updatedEntries.length,
+          bestWord: score > prevStats.bestWordScore
+              ? upper
+              : prevStats.bestWord,
+          bestWordScore: score > prevStats.bestWordScore
+              ? score
+              : prevStats.bestWordScore,
+        ),
+      ),
+    );
   }
 
   @override

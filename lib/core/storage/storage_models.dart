@@ -194,6 +194,66 @@ class PlayerStats extends Equatable {
   ];
 }
 
+/// Metadata for a discovered word in the player's Word Collection (v2 schema).
+class WordEntry extends Equatable {
+  const WordEntry({
+    required this.word,
+    required this.firstFoundAt,
+    this.timesFound = 1,
+    this.bestScore = 0,
+    this.levelId = 1,
+  });
+
+  final String word;
+  final String firstFoundAt;
+  final int timesFound;
+  final int bestScore;
+  final int levelId;
+
+  WordEntry copyWith({
+    String? word,
+    String? firstFoundAt,
+    int? timesFound,
+    int? bestScore,
+    int? levelId,
+  }) {
+    return WordEntry(
+      word: word ?? this.word,
+      firstFoundAt: firstFoundAt ?? this.firstFoundAt,
+      timesFound: timesFound ?? this.timesFound,
+      bestScore: bestScore ?? this.bestScore,
+      levelId: levelId ?? this.levelId,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'word': word,
+    'firstFoundAt': firstFoundAt,
+    'timesFound': timesFound,
+    'bestScore': bestScore,
+    'levelId': levelId,
+  };
+
+  factory WordEntry.fromJson(Map<String, dynamic> json) {
+    return WordEntry(
+      word: (json['word'] as String? ?? '').toUpperCase(),
+      firstFoundAt: json['firstFoundAt'] as String? ?? '',
+      timesFound: (json['timesFound'] as num?)?.toInt() ?? 1,
+      bestScore: (json['bestScore'] as num?)?.toInt() ?? 0,
+      levelId: (json['levelId'] as num?)?.toInt() ?? 1,
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+    word,
+    firstFoundAt,
+    timesFound,
+    bestScore,
+    levelId,
+  ];
+}
+
 /// Persisted player progression, currencies, and word collection.
 class PlayerProgress extends Equatable {
   const PlayerProgress({
@@ -203,6 +263,7 @@ class PlayerProgress extends Equatable {
     this.coins = 0,
     this.seenRuleIntros = const {},
     this.wordCollection = const [],
+    this.wordEntries = const {},
     this.stats = const PlayerStats(),
   });
 
@@ -212,6 +273,7 @@ class PlayerProgress extends Equatable {
   final int coins;
   final Set<String> seenRuleIntros;
   final List<String> wordCollection;
+  final Map<String, WordEntry> wordEntries;
   final PlayerStats stats;
 
   PlayerProgress copyWith({
@@ -221,6 +283,7 @@ class PlayerProgress extends Equatable {
     int? coins,
     Set<String>? seenRuleIntros,
     List<String>? wordCollection,
+    Map<String, WordEntry>? wordEntries,
     PlayerStats? stats,
   }) {
     return PlayerProgress(
@@ -230,6 +293,7 @@ class PlayerProgress extends Equatable {
       coins: coins ?? this.coins,
       seenRuleIntros: seenRuleIntros ?? this.seenRuleIntros,
       wordCollection: wordCollection ?? this.wordCollection,
+      wordEntries: wordEntries ?? this.wordEntries,
       stats: stats ?? this.stats,
     );
   }
@@ -241,6 +305,7 @@ class PlayerProgress extends Equatable {
     'coins': coins,
     'seenRuleIntros': seenRuleIntros.toList(),
     'wordCollection': wordCollection,
+    'wordEntries': wordEntries.map((k, v) => MapEntry(k, v.toJson())),
     'stats': stats.toJson(),
   };
 
@@ -268,6 +333,34 @@ class PlayerProgress extends Equatable {
         ? rawWords.whereType<String>().toList()
         : <String>[];
 
+    final parsedEntries = <String, WordEntry>{};
+    final rawEntries = json['wordEntries'];
+    if (rawEntries is Map<String, dynamic>) {
+      for (final entry in rawEntries.entries) {
+        if (entry.value is Map<String, dynamic>) {
+          final parsed = WordEntry.fromJson(
+            entry.value as Map<String, dynamic>,
+          );
+          if (parsed.word.isNotEmpty) {
+            parsedEntries[parsed.word] = parsed;
+          }
+        }
+      }
+    }
+    // Migrate v1 wordCollection strings if wordEntries wasn't present yet.
+    for (final w in words) {
+      final upper = w.trim().toUpperCase();
+      if (upper.isNotEmpty && !parsedEntries.containsKey(upper)) {
+        parsedEntries[upper] = WordEntry(
+          word: upper,
+          firstFoundAt: '',
+          timesFound: 1,
+          bestScore: 0,
+          levelId: 1,
+        );
+      }
+    }
+
     final rawStats = json['stats'];
     final stats = rawStats is Map<String, dynamic>
         ? PlayerStats.fromJson(rawStats)
@@ -281,6 +374,7 @@ class PlayerProgress extends Equatable {
       coins: (json['coins'] as num?)?.toInt() ?? 0,
       seenRuleIntros: seen,
       wordCollection: words,
+      wordEntries: parsedEntries,
       stats: stats,
     );
   }
@@ -293,6 +387,7 @@ class PlayerProgress extends Equatable {
     coins,
     seenRuleIntros,
     wordCollection,
+    wordEntries,
     stats,
   ];
 }
@@ -306,7 +401,7 @@ class AppSaveData extends Equatable {
     this.progress = const PlayerProgress(),
   });
 
-  static const int currentVersion = 1;
+  static const int currentVersion = 2;
 
   final int version;
   final bool onboardingDone;
@@ -336,11 +431,12 @@ class AppSaveData extends Equatable {
 
   factory AppSaveData.fromJson(Map<String, dynamic> json) {
     final ver = (json['version'] as num?)?.toInt();
-    if (ver == null || ver != currentVersion) {
+    // Accept v1 (auto-migrated to v2) and v2; reject unknown/future versions.
+    if (ver == null || (ver != 1 && ver != currentVersion)) {
       return const AppSaveData();
     }
     return AppSaveData(
-      version: ver,
+      version: currentVersion,
       onboardingDone: json['onboardingDone'] is bool
           ? json['onboardingDone'] as bool
           : false,
@@ -379,12 +475,16 @@ class ActiveGameSave extends Equatable {
     final ver = (json['version'] as num?)?.toInt();
     final levelId = (json['levelId'] as num?)?.toInt();
     final snap = json['snapshot'];
-    if (ver != AppSaveData.currentVersion ||
+    if ((ver != 1 && ver != AppSaveData.currentVersion) ||
         levelId == null ||
         snap is! Map<String, dynamic>) {
       return null;
     }
-    return ActiveGameSave(version: ver!, levelId: levelId, snapshot: snap);
+    return ActiveGameSave(
+      version: AppSaveData.currentVersion,
+      levelId: levelId,
+      snapshot: snap,
+    );
   }
 
   @override

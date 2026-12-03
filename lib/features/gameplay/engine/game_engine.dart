@@ -58,6 +58,9 @@ class GameEngine {
       _hintsLeft = resumeSnapshot.hintsLeft;
       _shufflesLeft = resumeSnapshot.shufflesLeft;
       _undosLeft = resumeSnapshot.undosLeft;
+      _undoStack
+        ..clear()
+        ..addAll(resumeSnapshot.undoStack.take(3));
     } else if (initialBoardOverride != null) {
       _board = initialBoardOverride;
       _score = 0;
@@ -142,7 +145,7 @@ class GameEngine {
     _undoStack.clear();
   }
 
-  GameSnapshot snapshot() {
+  GameSnapshot snapshot({bool includeUndoStack = true}) {
     return GameSnapshot(
       board: _board,
       score: _score,
@@ -155,6 +158,9 @@ class GameEngine {
       hintsLeft: _hintsLeft,
       shufflesLeft: _shufflesLeft,
       undosLeft: _undosLeft,
+      undoStack: includeUndoStack
+          ? List<GameSnapshot>.unmodifiable(_undoStack)
+          : const [],
     );
   }
 
@@ -197,8 +203,11 @@ class GameEngine {
       );
     }
 
-    // Valid word: push undo snapshot before mutating.
-    _undoStack.add(snapshot());
+    // Valid word: push undo snapshot (capped at 3) before mutating.
+    if (_undoStack.length >= 3) {
+      _undoStack.removeAt(0);
+    }
+    _undoStack.add(snapshot(includeUndoStack: false));
 
     var usedSpecial = false;
     for (final p in path) {
