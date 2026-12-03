@@ -35,7 +35,7 @@ Legend: 🎨 = fetch the Stitch screen first · 🧠 = pure logic · 🔗 = wiri
 - [x] **T2.10 GameEngine 🧠.** `submit()` pipeline (§7), goals, stars, helpers (hint/shuffle/undo/restart), snapshots, `SubmitResult`. Tests incl. undo determinism.
 - [x] **T2.11 Levels data 🧠.** `assets/levels/levels.json` with the 30 levels from GAME_LOGIC_SPEC §12 + loader + validation. Test: all levels parse and all rules resolve.
 - [x] **T2.12 Balance simulation 🧠.** Test/tool that plays every level with a greedy bot over many seeds; report completion rate & moves-used; tune goals/moves until chapter 1 ≈ 90%+, chapter 2 ≈ 80%+, chapter 3 ≈ 70%+ greedy completion while remaining non-trivial. Log the final table.
-- [ ] **T2.13 GameController 🔗.** Riverpod `Notifier` wrapping the engine: status machine (§14), intents (`selectTile`, `dragEnter`, `clearSelection`, `submit`, `hint`, `shuffle`, `undo`, `restart`, `pause`, `resume`), emits animation events, autosaves snapshot, handles lifecycle pause. Tests with a fake clock/animation-complete callback.
+- [x] **T2.13 GameController 🔗.** Riverpod `Notifier` wrapping the engine: status machine (§14), intents (`selectTile`, `dragEnter`, `clearSelection`, `submit`, `hint`, `shuffle`, `undo`, `restart`, `pause`, `resume`), emits animation events, autosaves snapshot, handles lifecycle pause. Tests with a fake clock/animation-complete callback.
 
 ## PHASE 3 — SCREENS (each built WITH its logic)
 

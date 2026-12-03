@@ -1,0 +1,525 @@
+import 'dart:async';
+
+import 'package:equatable/equatable.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/audio/audio_service.dart';
+import '../../../core/haptics/haptics_service.dart';
+import '../../../core/storage/game_save_repository.dart';
+import '../../../core/storage/storage_models.dart';
+import '../../../core/storage/storage_providers.dart';
+import '../../../core/theme/app_motion.dart';
+import '../../settings/settings_notifier.dart';
+import '../engine/dictionary.dart';
+import '../engine/game_engine.dart';
+import '../engine/rules.dart';
+import '../engine/scoring.dart';
+import '../engine/selection_logic.dart';
+import '../models/models.dart';
+import 'game_assets.dart';
+
+enum ControllerPhase {
+  idle,
+  loading,
+  playing,
+  animating,
+  paused,
+  completed,
+  failed,
+}
+
+class GameUiState extends Equatable {
+  const GameUiState({
+    this.phase = ControllerPhase.idle,
+    this.level,
+    this.board,
+    this.rules = const RuleSet([]),
+    this.selectedPath = const [],
+    this.hintPath = const [],
+    this.score = 0,
+    this.movesLeft = 0,
+    this.foundWords = const [],
+    this.bestWord = '',
+    this.bestWordScore = 0,
+    this.starsPreview = 3,
+    this.hintsLeft = GameConfig.hintsPerLevel,
+    this.shufflesLeft = GameConfig.shufflesPerLevel,
+    this.undosLeft = GameConfig.undosPerLevel,
+    this.canUndo = false,
+    this.lastResult,
+    this.feedbackMessage,
+    this.definitionToast,
+    this.isCurrentWordValid = false,
+    this.potentialScore = 0,
+    this.coinsAwarded = 0,
+  });
+
+  final ControllerPhase phase;
+  final LevelDef? level;
+  final Board? board;
+  final RuleSet rules;
+  final List<Position> selectedPath;
+  final List<Position> hintPath;
+  final int score;
+  final int movesLeft;
+  final List<String> foundWords;
+  final String bestWord;
+  final int bestWordScore;
+  final int starsPreview;
+  final int hintsLeft;
+  final int shufflesLeft;
+  final int undosLeft;
+  final bool canUndo;
+  final SubmitResult? lastResult;
+  final String? feedbackMessage;
+  final String? definitionToast;
+  final bool isCurrentWordValid;
+  final int potentialScore;
+  final int coinsAwarded;
+
+  String get currentWord {
+    final b = board;
+    if (b == null || selectedPath.isEmpty) return '';
+    return SelectionLogic.wordFromPath(selectedPath, b);
+  }
+
+  GameUiState copyWith({
+    ControllerPhase? phase,
+    LevelDef? level,
+    Board? board,
+    RuleSet? rules,
+    List<Position>? selectedPath,
+    List<Position>? hintPath,
+    int? score,
+    int? movesLeft,
+    List<String>? foundWords,
+    String? bestWord,
+    int? bestWordScore,
+    int? starsPreview,
+    int? hintsLeft,
+    int? shufflesLeft,
+    int? undosLeft,
+    bool? canUndo,
+    SubmitResult? lastResult,
+    bool clearLastResult = false,
+    String? feedbackMessage,
+    bool clearFeedback = false,
+    String? definitionToast,
+    bool clearDefinition = false,
+    bool? isCurrentWordValid,
+    int? potentialScore,
+    int? coinsAwarded,
+  }) {
+    return GameUiState(
+      phase: phase ?? this.phase,
+      level: level ?? this.level,
+      board: board ?? this.board,
+      rules: rules ?? this.rules,
+      selectedPath: selectedPath ?? this.selectedPath,
+      hintPath: hintPath ?? this.hintPath,
+      score: score ?? this.score,
+      movesLeft: movesLeft ?? this.movesLeft,
+      foundWords: foundWords ?? this.foundWords,
+      bestWord: bestWord ?? this.bestWord,
+      bestWordScore: bestWordScore ?? this.bestWordScore,
+      starsPreview: starsPreview ?? this.starsPreview,
+      hintsLeft: hintsLeft ?? this.hintsLeft,
+      shufflesLeft: shufflesLeft ?? this.shufflesLeft,
+      undosLeft: undosLeft ?? this.undosLeft,
+      canUndo: canUndo ?? this.canUndo,
+      lastResult: clearLastResult ? null : (lastResult ?? this.lastResult),
+      feedbackMessage: clearFeedback
+          ? null
+          : (feedbackMessage ?? this.feedbackMessage),
+      definitionToast: clearDefinition
+          ? null
+          : (definitionToast ?? this.definitionToast),
+      isCurrentWordValid: isCurrentWordValid ?? this.isCurrentWordValid,
+      potentialScore: potentialScore ?? this.potentialScore,
+      coinsAwarded: coinsAwarded ?? this.coinsAwarded,
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+    phase,
+    level,
+    board,
+    selectedPath,
+    hintPath,
+    score,
+    movesLeft,
+    foundWords,
+    bestWord,
+    bestWordScore,
+    starsPreview,
+    hintsLeft,
+    shufflesLeft,
+    undosLeft,
+    canUndo,
+    lastResult,
+    feedbackMessage,
+    definitionToast,
+    isCurrentWordValid,
+    potentialScore,
+    coinsAwarded,
+  ];
+}
+
+class GameController extends Notifier<GameUiState> {
+  GameEngine? _engine;
+  Dictionary? _dictionary;
+  Future<void> Function(Duration)? _delayOverride;
+
+  @override
+  GameUiState build() => const GameUiState();
+
+  /// Allows tests to inject a fast/zero delay for animation locking.
+  void setDelayOverride(Future<void> Function(Duration)? fn) {
+    _delayOverride = fn;
+  }
+
+  Future<void> _wait(Duration d) async {
+    final override = _delayOverride;
+    if (override != null) {
+      await override(d);
+    } else {
+      await Future<void>.delayed(d);
+    }
+  }
+
+  GameSaveRepository get _saveRepo => ref.read(gameSaveRepositoryProvider);
+  AudioService get _audio => ref.read(audioServiceProvider);
+  HapticsService get _haptics => ref.read(hapticsServiceProvider);
+
+  void startLevel(
+    int levelId, {
+    bool resumeIfSaved = true,
+    bool autoHint = false,
+  }) {
+    final assets = ref.read(gameAssetsProvider);
+    if (assets == null) return;
+
+    state = state.copyWith(phase: ControllerPhase.loading);
+    _dictionary = assets.dictionary;
+    final level = assets.levelById(levelId);
+
+    GameSnapshot? resumeSnap;
+    if (resumeIfSaved) {
+      final saved = _saveRepo.loadActiveSave();
+      if (saved != null && saved.levelId == levelId) {
+        try {
+          resumeSnap = GameSnapshot.fromJson(saved.snapshot);
+        } catch (_) {
+          resumeSnap = null;
+        }
+      }
+    }
+
+    _engine = GameEngine(
+      level: level,
+      dictionary: assets.dictionary,
+      resumeSnapshot: resumeSnap,
+    );
+
+    _syncFromEngine(
+      phase: ControllerPhase.playing,
+      clearLastResult: true,
+      clearFeedback: true,
+      clearDefinition: true,
+    );
+
+    if (autoHint) {
+      hint();
+    }
+  }
+
+  void selectTile(Position pos) {
+    final engine = _engine;
+    if (engine == null || state.phase != ControllerPhase.playing) return;
+
+    final step = SelectionLogic.tapTile(
+      state.selectedPath,
+      pos,
+      engine.board,
+      engine.rules,
+    );
+    _handleSelectionStep(step);
+  }
+
+  void dragEnter(Position pos) {
+    final engine = _engine;
+    if (engine == null || state.phase != ControllerPhase.playing) return;
+
+    final step = SelectionLogic.dragEnter(
+      state.selectedPath,
+      pos,
+      engine.board,
+      engine.rules,
+    );
+    _handleSelectionStep(step);
+  }
+
+  void _handleSelectionStep(SelectionStepResult step) {
+    switch (step.action) {
+      case SelectionAction.added:
+        _audio.playSfx(SoundEffect.select);
+        _haptics.selection();
+        _updatePath(step.path);
+      case SelectionAction.backtracked:
+        _audio.playSfx(SoundEffect.tap);
+        _haptics.selection();
+        _updatePath(step.path);
+      case SelectionAction.ignoredNonAdjacent:
+      case SelectionAction.ignoredRestricted:
+      case SelectionAction.ignoredRuleBlocked:
+        _haptics.light();
+      case SelectionAction.ignoredMaxLength:
+      case SelectionAction.ignoredAlreadySelected:
+      case SelectionAction.ignoredSameTile:
+        break;
+    }
+  }
+
+  void clearSelection() {
+    if (state.phase != ControllerPhase.playing) return;
+    _updatePath(const []);
+  }
+
+  void _updatePath(List<Position> path) {
+    final engine = _engine;
+    final dict = _dictionary;
+    if (engine == null || dict == null) return;
+
+    final word = SelectionLogic.wordFromPath(path, engine.board);
+    final isValid =
+        path.length >= GameConfig.minWordLength &&
+        engine.rules.isWordAllowed(word) &&
+        dict.contains(word) &&
+        !engine.foundWords.contains(word);
+    final potential = isValid
+        ? Scoring.scorePath(path, engine.board, rules: engine.rules)
+        : 0;
+
+    state = state.copyWith(
+      selectedPath: List.unmodifiable(path),
+      hintPath: const [],
+      isCurrentWordValid: isValid,
+      potentialScore: potential,
+      clearFeedback: true,
+    );
+  }
+
+  Future<void> submit() async {
+    final engine = _engine;
+    if (engine == null || state.phase != ControllerPhase.playing) return;
+    if (state.selectedPath.isEmpty) return;
+
+    final result = engine.submit(state.selectedPath);
+
+    if (!result.isValid) {
+      _audio.playSfx(SoundEffect.invalid);
+      _haptics.medium();
+      final msg = switch (result.status) {
+        SubmitStatus.tooShort => 'Too short (min 3 letters)',
+        SubmitStatus.ruleViolation =>
+          'Breaks rule: ${result.violatedRuleTitle ?? 'Twist'}',
+        SubmitStatus.notAWord => 'Not a word',
+        SubmitStatus.duplicate => 'Already found',
+        SubmitStatus.valid => null,
+      };
+      state = state.copyWith(
+        lastResult: result,
+        feedbackMessage: msg,
+        selectedPath: const [],
+        isCurrentWordValid: false,
+        potentialScore: 0,
+      );
+      return;
+    }
+
+    // Valid word: enter animating state to lock input while board drops
+    _audio.playSfx(SoundEffect.valid);
+    _haptics.light();
+
+    String? defToast;
+    if (ref.read(settingsNotifierProvider).showDefinitions) {
+      final def = _dictionary?.definitionOf(result.word);
+      if (def != null) {
+        defToast = '${result.word}: $def';
+      }
+    }
+
+    state = state.copyWith(
+      phase: ControllerPhase.animating,
+      board: engine.board,
+      score: engine.score,
+      movesLeft: engine.movesLeft,
+      foundWords: engine.foundWords,
+      bestWord: engine.bestWord,
+      bestWordScore: engine.bestWordScore,
+      starsPreview: engine.starsPreview,
+      canUndo: engine.canUndo,
+      selectedPath: const [],
+      hintPath: const [],
+      isCurrentWordValid: false,
+      potentialScore: 0,
+      lastResult: result,
+      feedbackMessage: result.reshuffled
+          ? 'No moves, board reshuffled!'
+          : '+${result.wordScore}',
+      definitionToast: defToast,
+      clearDefinition: defToast == null,
+    );
+
+    await _wait(AppMotion.tileShift);
+
+    // Guard against dispose/abandon during animation
+    if (_engine != engine || state.phase != ControllerPhase.animating) return;
+
+    if (result.gameStatus == GameStatus.completed) {
+      await _saveRepo.clearActiveSave();
+      _audio.playSfx(SoundEffect.levelComplete);
+      state = state.copyWith(phase: ControllerPhase.completed);
+    } else if (result.gameStatus == GameStatus.failed) {
+      await _saveRepo.clearActiveSave();
+      _audio.playSfx(SoundEffect.levelFail);
+      state = state.copyWith(phase: ControllerPhase.failed);
+    } else {
+      await saveSnapshotNow();
+      state = state.copyWith(phase: ControllerPhase.playing);
+    }
+  }
+
+  void hint() {
+    final engine = _engine;
+    if (engine == null || state.phase != ControllerPhase.playing) return;
+    final best = engine.hint();
+    if (best == null) {
+      state = state.copyWith(feedbackMessage: 'No words available');
+      return;
+    }
+    _audio.playSfx(SoundEffect.select);
+    _haptics.light();
+    state = state.copyWith(
+      hintPath: best.path,
+      hintsLeft: engine.hintsLeft,
+      selectedPath: best.path,
+      isCurrentWordValid: true,
+      potentialScore: best.score,
+    );
+  }
+
+  Future<void> shuffle() async {
+    final engine = _engine;
+    if (engine == null || state.phase != ControllerPhase.playing) return;
+    if (!engine.shuffle()) return;
+    _audio.playSfx(SoundEffect.clear);
+    _haptics.medium();
+    _syncFromEngine(
+      phase: ControllerPhase.playing,
+      feedbackMessage: 'Board shuffled!',
+      clearLastResult: true,
+    );
+    await saveSnapshotNow();
+  }
+
+  Future<void> undo() async {
+    final engine = _engine;
+    if (engine == null || state.phase != ControllerPhase.playing) return;
+    if (!engine.undo()) return;
+    _audio.playSfx(SoundEffect.tap);
+    _haptics.light();
+    _syncFromEngine(
+      phase: ControllerPhase.playing,
+      feedbackMessage: 'Move undone',
+      clearLastResult: true,
+      clearDefinition: true,
+    );
+    await saveSnapshotNow();
+  }
+
+  Future<void> restart() async {
+    final engine = _engine;
+    if (engine == null) return;
+    engine.restart();
+    await _saveRepo.clearActiveSave();
+    _syncFromEngine(
+      phase: ControllerPhase.playing,
+      clearLastResult: true,
+      clearFeedback: true,
+      clearDefinition: true,
+    );
+  }
+
+  void pause() {
+    if (state.phase == ControllerPhase.playing) {
+      saveSnapshotNow();
+      _audio.setMusicDucked(true);
+      state = state.copyWith(phase: ControllerPhase.paused);
+    }
+  }
+
+  void resume() {
+    if (state.phase == ControllerPhase.paused) {
+      _audio.setMusicDucked(false);
+      state = state.copyWith(phase: ControllerPhase.playing);
+    }
+  }
+
+  Future<void> abandonGame() async {
+    await _saveRepo.clearActiveSave();
+    _audio.setMusicDucked(false);
+    _engine = null;
+    state = const GameUiState();
+  }
+
+  Future<void> saveSnapshotNow() async {
+    final engine = _engine;
+    if (engine == null || engine.status != GameStatus.playing) return;
+    await _saveRepo.saveActiveGame(
+      ActiveGameSave(
+        levelId: engine.level.id,
+        snapshot: engine.snapshot().toJson(),
+      ),
+    );
+  }
+
+  void _syncFromEngine({
+    required ControllerPhase phase,
+    String? feedbackMessage,
+    bool clearFeedback = false,
+    bool clearLastResult = false,
+    bool clearDefinition = false,
+  }) {
+    final engine = _engine!;
+    state = state.copyWith(
+      phase: phase,
+      level: engine.level,
+      board: engine.board,
+      rules: engine.rules,
+      selectedPath: const [],
+      hintPath: const [],
+      score: engine.score,
+      movesLeft: engine.movesLeft,
+      foundWords: engine.foundWords,
+      bestWord: engine.bestWord,
+      bestWordScore: engine.bestWordScore,
+      starsPreview: engine.starsPreview,
+      hintsLeft: engine.hintsLeft,
+      shufflesLeft: engine.shufflesLeft,
+      undosLeft: engine.undosLeft,
+      canUndo: engine.canUndo,
+      isCurrentWordValid: false,
+      potentialScore: 0,
+      feedbackMessage: feedbackMessage,
+      clearFeedback: clearFeedback,
+      clearLastResult: clearLastResult,
+      clearDefinition: clearDefinition,
+    );
+  }
+}
+
+final gameControllerProvider = NotifierProvider<GameController, GameUiState>(
+  GameController.new,
+);

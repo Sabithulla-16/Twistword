@@ -57,8 +57,7 @@ void main() {
       }
 
       chapterWins[level.chapter] = chapterWins[level.chapter]! + wins;
-      chapterRuns[level.chapter] =
-          chapterRuns[level.chapter]! + seedsPerLevel;
+      chapterRuns[level.chapter] = chapterRuns[level.chapter]! + seedsPerLevel;
 
       final avgMoves = (totalMovesUsed / seedsPerLevel).toStringAsFixed(1);
       debugPrint(

@@ -253,3 +253,12 @@
 
 ### [2026-12-03 15:01] T2.13 — GameController
 ⏳ STARTED
+
+### [2026-12-03 15:02] T2.13 — GameController
+✅ DONE
+- Built: `lib/features/gameplay/controller/game_assets.dart`, `lib/features/gameplay/controller/game_controller.dart` (`GameController`, `GameUiState`, `ControllerPhase`), `test/features/gameplay/game_controller_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/gameplay/game_controller_test.dart` (passed).
+- Notes: Phase 2 Game Engine complete.
+
+### [2026-12-03 15:02] T3.1 — Splash Screen
+⏳ STARTED
