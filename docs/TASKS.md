@@ -28,7 +28,7 @@ Legend: 🎨 = fetch the Stitch screen first · 🧠 = pure logic · 🔗 = wiri
 - [x] **T2.3 Dictionary asset + build tool 🧠.** `tool/build_dictionary.*`, `tool/blocklist.txt`, produce `assets/dictionary/words.txt` (3–8 letters). `Dictionary` + `Trie` loader (isolate). Optional `definitions.json` best-effort. Tests.
 - [x] **T2.4 Rules engine 🧠.** `LevelRule` interface + all 7 MVP rules + `RuleRegistry` + combination logic + tests for each (GAME_LOGIC_SPEC §4).
 - [x] **T2.5 Selection logic 🧠.** Adjacency (4/8-dir), path add/backtrack/validate, restricted tiles, rule `canExtend`. Tests.
-- [ ] **T2.6 Scoring 🧠.** Letter values, length multipliers, special-tile bonus, rule adjustments. Tests.
+- [x] **T2.6 Scoring 🧠.** Letter values, length multipliers, special-tile bonus, rule adjustments. Tests.
 - [ ] **T2.7 Letter generator + board generator 🧠.** Weighted seeded generator, vowel ratio, rare-letter caps, specials; initial board generation with solver validation (§9–10).
 - [ ] **T2.8 Solver 🧠.** Trie-pruned DFS honoring rules; `findAll`, `bestWord`; benchmark test.
 - [ ] **T2.9 Gravity + refill + dead-board guard 🧠.** Per-tile movement records for animation; guarantees no empty cells; auto-reshuffle fallback. Tests.

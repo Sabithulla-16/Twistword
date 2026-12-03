@@ -190,3 +190,12 @@
 
 ### [2026-12-03 14:55] T2.6 — Scoring
 ⏳ STARTED
+
+### [2026-12-03 14:55] T2.6 — Scoring
+✅ DONE
+- Built: `lib/features/gameplay/engine/scoring.dart` (`Scoring.letterValue`, `scoreWord`, `scorePath`), `test/features/gameplay/scoring_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (38 passed).
+- Notes: none
+
+### [2026-12-03 14:55] T2.8 — Solver
+⏳ STARTED
