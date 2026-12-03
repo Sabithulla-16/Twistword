@@ -7,7 +7,15 @@ import '../../core/theme/app_text_styles.dart';
 import '../../core/theme/colors.dart';
 
 /// Visual state of a [LetterTile] on the game board or illustrations.
-enum LetterTileStatus { normal, selected, valid, invalid, restricted, special }
+enum LetterTileStatus {
+  normal,
+  selected,
+  valid,
+  warning,
+  invalid,
+  restricted,
+  special,
+}
 
 /// Tactile rounded-square letter tile matching the Stitch design system.
 class LetterTile extends StatelessWidget {
@@ -37,13 +45,16 @@ class LetterTile extends StatelessWidget {
       LetterTileStatus.normal => (c.tile, c.onTile, c.border),
       LetterTileStatus.selected => (c.primary, c.onPrimary, null),
       LetterTileStatus.valid => (c.success, c.onSuccess, null),
+      LetterTileStatus.warning => (c.secondary, c.onSecondary, null),
       LetterTileStatus.invalid => (c.error, c.onError, null),
       LetterTileStatus.restricted => (c.locked, c.onLocked, c.border),
       LetterTileStatus.special => (c.surface, c.onSurface, c.secondary),
     };
 
     final double scale = switch (status) {
-      LetterTileStatus.selected || LetterTileStatus.valid => 1.05,
+      LetterTileStatus.selected ||
+      LetterTileStatus.valid ||
+      LetterTileStatus.warning => 1.05,
       LetterTileStatus.restricted => 0.96,
       _ => 1.0,
     };

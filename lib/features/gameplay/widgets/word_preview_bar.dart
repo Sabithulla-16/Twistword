@@ -5,8 +5,9 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/colors.dart';
 import '../../../shared/widgets/game_card.dart';
+import '../engine/word_validity.dart';
 
-/// Current word preview, potential score, clear button, and Submit CTA.
+/// Current word preview, live validity indicator, clear button, and Submit CTA.
 class WordPreviewBar extends StatelessWidget {
   const WordPreviewBar({
     super.key,
@@ -16,6 +17,8 @@ class WordPreviewBar extends StatelessWidget {
     required this.feedbackMessage,
     required this.onClear,
     required this.onSubmit,
+    this.validityStatus = WordValidityStatus.empty,
+    this.violatedRuleTitle,
   });
 
   final String word;
@@ -24,11 +27,70 @@ class WordPreviewBar extends StatelessWidget {
   final String? feedbackMessage;
   final VoidCallback onClear;
   final VoidCallback onSubmit;
+  final WordValidityStatus validityStatus;
+  final String? violatedRuleTitle;
 
   @override
   Widget build(BuildContext context) {
     final c = context.twistColors;
     final hasWord = word.isNotEmpty;
+    final effectiveStatus =
+        hasWord && validityStatus == WordValidityStatus.empty
+        ? (isValid ? WordValidityStatus.valid : WordValidityStatus.neutral)
+        : validityStatus;
+    final submitEnabled =
+        hasWord && (effectiveStatus == WordValidityStatus.valid || isValid);
+
+    final (
+      IconData? statusIcon,
+      Color statusColor,
+      String statusText,
+    ) = switch (effectiveStatus) {
+      WordValidityStatus.valid => (
+        Icons.check_circle_rounded,
+        c.success,
+        'Valid word +$potentialScore',
+      ),
+      WordValidityStatus.alreadyFound => (
+        Icons.info_outline_rounded,
+        c.secondary,
+        'Already found',
+      ),
+      WordValidityStatus.ruleBroken => (
+        Icons.block_rounded,
+        c.error,
+        'Breaks the rule: ${violatedRuleTitle ?? 'Twist'}',
+      ),
+      WordValidityStatus.deadEnd => (
+        Icons.undo_rounded,
+        c.error,
+        'No word starts with this · Tap last tile to undo',
+      ),
+      WordValidityStatus.tooShort => (
+        Icons.more_horiz_rounded,
+        c.muted,
+        'Minimum 3 letters',
+      ),
+      WordValidityStatus.neutral => (
+        Icons.trending_flat_rounded,
+        c.muted,
+        'Keep going…',
+      ),
+      WordValidityStatus.empty => (
+        null,
+        feedbackMessage != null
+            ? (feedbackMessage!.startsWith('+') ? c.success : c.error)
+            : c.muted,
+        feedbackMessage ?? 'YOUR WORD',
+      ),
+    };
+
+    final wordColor = switch (effectiveStatus) {
+      WordValidityStatus.valid => c.success,
+      WordValidityStatus.alreadyFound => c.secondary,
+      WordValidityStatus.ruleBroken || WordValidityStatus.deadEnd => c.error,
+      _ => c.onCard,
+    };
 
     return GameCard(
       padding: const EdgeInsets.symmetric(
@@ -43,19 +105,25 @@ class WordPreviewBar extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  feedbackMessage ?? 'YOUR WORD',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.labelSm.copyWith(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: feedbackMessage != null
-                        ? (feedbackMessage!.startsWith('+')
-                              ? c.success
-                              : c.error)
-                        : c.muted,
-                  ),
+                Row(
+                  children: [
+                    if (statusIcon != null) ...[
+                      Icon(statusIcon, size: 13, color: statusColor),
+                      const SizedBox(width: 4),
+                    ],
+                    Expanded(
+                      child: Text(
+                        statusText,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.labelSm.copyWith(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: statusColor,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 2),
                 Row(
@@ -67,7 +135,7 @@ class WordPreviewBar extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: hasWord
                             ? AppTextStyles.headlineSm.copyWith(
-                                color: isValid ? c.success : c.onCard,
+                                color: wordColor,
                                 letterSpacing: 1.5,
                                 fontSize: 20,
                               )
@@ -77,11 +145,11 @@ class WordPreviewBar extends StatelessWidget {
                     if (hasWord) ...[
                       const SizedBox(width: AppSpacing.sm),
                       Text(
-                        isValid ? '+$potentialScore' : '—',
+                        submitEnabled ? '+$potentialScore' : '—',
                         style: AppTextStyles.bodyMd.copyWith(
                           fontFamily: AppTextStyles.displayFamily,
                           fontWeight: FontWeight.w700,
-                          color: isValid ? c.success : c.muted,
+                          color: submitEnabled ? c.success : c.muted,
                         ),
                       ),
                     ],
@@ -102,10 +170,10 @@ class WordPreviewBar extends StatelessWidget {
           SizedBox(
             height: 44,
             child: ElevatedButton(
-              onPressed: isValid ? onSubmit : null,
+              onPressed: submitEnabled ? onSubmit : null,
               style: ElevatedButton.styleFrom(
-                backgroundColor: isValid ? c.primary : c.locked,
-                foregroundColor: isValid ? c.onPrimary : c.onLocked,
+                backgroundColor: submitEnabled ? c.primary : c.locked,
+                foregroundColor: submitEnabled ? c.onPrimary : c.onLocked,
                 disabledBackgroundColor: c.locked,
                 disabledForegroundColor: c.onLocked,
                 elevation: 0,
@@ -119,7 +187,7 @@ class WordPreviewBar extends StatelessWidget {
                 style: AppTextStyles.bodyMd.copyWith(
                   fontFamily: AppTextStyles.displayFamily,
                   fontWeight: FontWeight.w700,
-                  color: isValid ? c.onPrimary : c.onLocked,
+                  color: submitEnabled ? c.onPrimary : c.onLocked,
                 ),
               ),
             ),

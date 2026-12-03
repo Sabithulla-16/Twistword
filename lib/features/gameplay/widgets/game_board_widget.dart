@@ -7,6 +7,7 @@ import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/colors.dart';
 import '../../../shared/widgets/letter_tile.dart';
 import '../engine/rules.dart';
+import '../engine/word_validity.dart';
 import '../models/models.dart';
 
 /// Interactive 6x6 (or NxN) letter grid with tap + drag selection,
@@ -22,6 +23,7 @@ class GameBoardWidget extends StatefulWidget {
     required this.onTapTile,
     required this.onDragEnter,
     this.flashStatus,
+    this.validityStatus = WordValidityStatus.empty,
   });
 
   final Board board;
@@ -32,6 +34,7 @@ class GameBoardWidget extends StatefulWidget {
   final ValueChanged<Position> onTapTile;
   final ValueChanged<Position> onDragEnter;
   final LetterTileStatus? flashStatus;
+  final WordValidityStatus validityStatus;
 
   @override
   State<GameBoardWidget> createState() => _GameBoardWidgetState();
@@ -151,7 +154,13 @@ class _GameBoardWidgetState extends State<GameBoardWidget> {
                             path: widget.selectedPath,
                             stride: stride,
                             tileSize: tileSize,
-                            color: c.primary.withValues(alpha: 0.38),
+                            color: (switch (widget.validityStatus) {
+                              WordValidityStatus.valid => c.success,
+                              WordValidityStatus.alreadyFound => c.secondary,
+                              WordValidityStatus.ruleBroken ||
+                              WordValidityStatus.deadEnd => c.error,
+                              _ => c.primary,
+                            }).withValues(alpha: 0.42),
                           ),
                         ),
                       ),
@@ -193,7 +202,13 @@ class _GameBoardWidgetState extends State<GameBoardWidget> {
     } else if (isSelected && widget.flashStatus != null) {
       status = widget.flashStatus!;
     } else if (isSelected) {
-      status = LetterTileStatus.selected;
+      status = switch (widget.validityStatus) {
+        WordValidityStatus.valid => LetterTileStatus.valid,
+        WordValidityStatus.alreadyFound => LetterTileStatus.warning,
+        WordValidityStatus.ruleBroken ||
+        WordValidityStatus.deadEnd => LetterTileStatus.invalid,
+        _ => LetterTileStatus.selected,
+      };
     } else if (tile.special) {
       status = LetterTileStatus.special;
     } else {

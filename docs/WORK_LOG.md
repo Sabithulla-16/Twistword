@@ -360,3 +360,11 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T6.2 — Live Word Validity Indicator
 ⏳ STARTED
+✅ DONE
+- Created pure-Dart `WordValidityEvaluator` (`lib/features/gameplay/engine/word_validity.dart`) evaluating `empty`, `tooShort`, `neutral`, `valid`, `alreadyFound`, `ruleBroken`, and `deadEnd` synchronously in O(length) + O(8) adjacency via the dictionary trie and active `RuleSet`.
+- Added `LetterTileStatus.warning` (amber) and wired `GameController._updatePath`, `GameBoardWidget`, `WordPreviewBar`, and `GameScreen` with live status icons/text, path colors, Submit gating (`valid` only), soft tick on `valid`, and light haptic on status change.
+- Added `test/features/gameplay/word_validity_test.dart`; verified `dart format .`, `flutter analyze` (0 issues), `flutter test` (96/96 passed).
+
+---
+### T6.3 — Hint System Rework (Letter-by-Letter)
+⏳ STARTED

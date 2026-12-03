@@ -86,7 +86,7 @@ Every screen: fetch Stitch first, build real UI + real state, light/dark, multi-
 ## PHASE 6 — CHANGE REQUEST #1
 
 - [x] **T6.1** Star rules (moves-used thresholds via balance simulation) + live 3-star header, Pause & Level Complete updates
-- [ ] **T6.2** Live word validity indicator (O(length) trie+rule+adjacency check, preview states, path/tile colors, soft tick + light haptic)
+- [x] **T6.2** Live word validity indicator (O(length) trie+rule+adjacency check, preview states, path/tile colors, soft tick + light haptic)
 - [ ] **T6.3** Hint system rework (letter-by-letter tile highlight + order badges, prefix continuation, dead-end backtrack, 5 charges/level)
 - [ ] **T6.4** Background music fix (60-90s seamless loop, dedicated AudioPlayer, AudioContext, lifecycle pause/resume, Pause/TTS ducking, debug log)
 - [ ] **T6.5** Full offline dictionary meanings (WordNet-backed build script for all 80,240 words, fast indexed store, DefinitionRepository, coverage doc, Credits)

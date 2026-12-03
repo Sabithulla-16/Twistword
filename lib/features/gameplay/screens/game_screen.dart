@@ -196,6 +196,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
                           rules: state.rules,
                           selectedPath: state.selectedPath,
                           hintPath: state.hintPath,
+                          validityStatus: state.validityStatus,
                           locked: state.phase != ControllerPhase.playing,
                           onTapTile: (pos) => ref
                               .read(gameControllerProvider.notifier)
@@ -211,6 +212,8 @@ class _GameScreenState extends ConsumerState<GameScreen>
                         word: state.currentWord,
                         potentialScore: state.potentialScore,
                         isValid: state.isCurrentWordValid,
+                        validityStatus: state.validityStatus,
+                        violatedRuleTitle: state.violatedRuleTitle,
                         feedbackMessage: state.feedbackMessage,
                         onClear: () => ref
                             .read(gameControllerProvider.notifier)

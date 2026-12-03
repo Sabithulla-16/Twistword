@@ -13,8 +13,8 @@ import '../../settings/settings_notifier.dart';
 import '../engine/dictionary.dart';
 import '../engine/game_engine.dart';
 import '../engine/rules.dart';
-import '../engine/scoring.dart';
 import '../engine/selection_logic.dart';
+import '../engine/word_validity.dart';
 import '../models/models.dart';
 import 'game_assets.dart';
 
@@ -50,6 +50,8 @@ class GameUiState extends Equatable {
     this.feedbackMessage,
     this.definitionToast,
     this.isCurrentWordValid = false,
+    this.validityStatus = WordValidityStatus.empty,
+    this.violatedRuleTitle,
     this.potentialScore = 0,
     this.coinsAwarded = 0,
   });
@@ -74,6 +76,8 @@ class GameUiState extends Equatable {
   final String? feedbackMessage;
   final String? definitionToast;
   final bool isCurrentWordValid;
+  final WordValidityStatus validityStatus;
+  final String? violatedRuleTitle;
   final int potentialScore;
   final int coinsAwarded;
 
@@ -107,6 +111,9 @@ class GameUiState extends Equatable {
     String? definitionToast,
     bool clearDefinition = false,
     bool? isCurrentWordValid,
+    WordValidityStatus? validityStatus,
+    String? violatedRuleTitle,
+    bool clearViolatedRule = false,
     int? potentialScore,
     int? coinsAwarded,
   }) {
@@ -135,6 +142,10 @@ class GameUiState extends Equatable {
           ? null
           : (definitionToast ?? this.definitionToast),
       isCurrentWordValid: isCurrentWordValid ?? this.isCurrentWordValid,
+      validityStatus: validityStatus ?? this.validityStatus,
+      violatedRuleTitle: clearViolatedRule
+          ? null
+          : (violatedRuleTitle ?? this.violatedRuleTitle),
       potentialScore: potentialScore ?? this.potentialScore,
       coinsAwarded: coinsAwarded ?? this.coinsAwarded,
     );
@@ -161,6 +172,8 @@ class GameUiState extends Equatable {
     feedbackMessage,
     definitionToast,
     isCurrentWordValid,
+    validityStatus,
+    violatedRuleTitle,
     potentialScore,
     coinsAwarded,
   ];
@@ -291,21 +304,29 @@ class GameController extends Notifier<GameUiState> {
     final dict = _dictionary;
     if (engine == null || dict == null) return;
 
-    final word = SelectionLogic.wordFromPath(path, engine.board);
-    final isValid =
-        path.length >= GameConfig.minWordLength &&
-        engine.rules.isWordAllowed(word) &&
-        dict.contains(word) &&
-        !engine.foundWords.contains(word);
-    final potential = isValid
-        ? Scoring.scorePath(path, engine.board, rules: engine.rules)
-        : 0;
+    final result = WordValidityEvaluator.evaluate(
+      path: path,
+      board: engine.board,
+      rules: engine.rules,
+      dictionary: dict,
+      foundWords: engine.foundWords,
+    );
+
+    if (result.status != state.validityStatus && path.isNotEmpty) {
+      _haptics.light();
+      if (result.status == WordValidityStatus.valid) {
+        _audio.playSfx(SoundEffect.tap);
+      }
+    }
 
     state = state.copyWith(
       selectedPath: List.unmodifiable(path),
       hintPath: const [],
-      isCurrentWordValid: isValid,
-      potentialScore: potential,
+      isCurrentWordValid: result.isSubmitEnabled,
+      validityStatus: result.status,
+      violatedRuleTitle: result.violatedRuleTitle,
+      clearViolatedRule: result.violatedRuleTitle == null,
+      potentialScore: result.potentialScore,
       clearFeedback: true,
     );
   }
@@ -333,6 +354,8 @@ class GameController extends Notifier<GameUiState> {
         feedbackMessage: msg,
         selectedPath: const [],
         isCurrentWordValid: false,
+        validityStatus: WordValidityStatus.empty,
+        clearViolatedRule: true,
         potentialScore: 0,
       );
       return;
@@ -363,6 +386,8 @@ class GameController extends Notifier<GameUiState> {
       selectedPath: const [],
       hintPath: const [],
       isCurrentWordValid: false,
+      validityStatus: WordValidityStatus.empty,
+      clearViolatedRule: true,
       potentialScore: 0,
       lastResult: result,
       feedbackMessage: result.reshuffled
@@ -511,6 +536,8 @@ class GameController extends Notifier<GameUiState> {
       undosLeft: engine.undosLeft,
       canUndo: engine.canUndo,
       isCurrentWordValid: false,
+      validityStatus: WordValidityStatus.empty,
+      clearViolatedRule: true,
       potentialScore: 0,
       feedbackMessage: feedbackMessage,
       clearFeedback: clearFeedback,
