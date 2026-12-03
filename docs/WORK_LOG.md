@@ -100,3 +100,12 @@
 
 ### [2026-12-03 14:44] T1.1 — Design system tokens
 ⏳ STARTED
+
+### [2026-12-03 14:45] T1.1 — Design system tokens
+✅ DONE
+- Built: `lib/core/theme/colors.dart` (`TwistColors` ThemeExtension), `app_spacing.dart`, `app_radius.dart`, `app_shadows.dart`, `app_motion.dart`, `app_text_styles.dart`, `app_theme.dart`; `test/core/theme/theme_gallery_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (8 passed across Light/Dark and 360x640, 390x844, 412x915).
+- Notes: none
+
+### [2026-12-03 14:45] T1.2 — Shared widgets
+⏳ STARTED
