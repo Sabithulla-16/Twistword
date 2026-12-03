@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TwistWord — Home (Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="eae0d64c7892daae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'secondary': '#FFA45B',
+        'on-secondary': '#202B42',
+        'star-earned': '#FBBF24',
+        'light-star-unearned': '#D6D3D1',
+        'dark-star-unearned': '#62666D',
+        'light-background': '#FFF8F1',
+        'light-on-background': '#202B42',
+        'light-surface': '#FFE9D6',
+        'light-on-surface': '#202B42',
+        'light-tile': '#FFFFFF',
+        'light-on-tile': '#202B42',
+        'light-primary': '#FF6B5E',
+        'light-on-primary': '#202B42',
+        'light-accent': '#263859',
+        'light-on-accent': '#FFFFFF',
+        'light-completed': '#D9F3E5',
+        'light-on-completed': '#202B42',
+        'light-locked': '#EDEBE8',
+        'light-on-locked': '#5A657C',
+        'light-success': '#22A06B',
+        'light-on-success': '#17191C',
+        'light-error': '#E85B5B',
+        'light-on-error': '#17191C',
+        'light-muted': '#5A657C',
+        'dark-background': '#17191C',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#24282D',
+        'dark-on-surface': '#F8FAFC',
+        'dark-tile': '#30353C',
+        'dark-on-tile': '#F8FAFC',
+        'dark-primary': '#FF796E',
+        'dark-on-primary': '#17191C',
+        'dark-accent': '#F4F5EF',
+        'dark-on-accent': '#17191C',
+        'dark-completed': '#25483C',
+        'dark-on-completed': '#F8FAFC',
+        'dark-locked': '#303238',
+        'dark-on-locked': '#94A3B8',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#17191C',
+        'dark-error': '#F87171',
+        'dark-on-error': '#17191C',
+        'dark-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'tile': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Varela Round"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Varela Round"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'tile-letter': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'tile-shift': '450ms',
+        'loading-pulse': '1400ms',
+      },
+      transitionDelay: {
+        'tile-shift': '0ms',
+        'loading-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'loading-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto flex flex-col justify-between">
+    <!-- Main Scrollable Content Area -->
+    <div class="flex flex-col gap-lg px-lg pt-lg pb-md">
+      <!-- TOP HEADER -->
+      <header class="w-full flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+          <span data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="title-md" class="font-display text-title-md text-light-accent dark:text-dark-accent tracking-tight">TwistWord</span>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <!-- Star Currency Pill -->
+          <div class="flex items-center gap-xs px-sm py-xs rounded-full bg-light-tile dark:bg-dark-surface shadow-[0_4px_12px_-4px_rgba(38,56,89,0.1)] dark:shadow-[0_4px_12px_-4px_rgba(0,0,0,0.35)]">
+            <span class="material-symbols-outlined text-secondary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-tile dark:text-dark-on-surface tabular-nums">12</span>
+          </div>
+
+          <!-- Coin Counter Pill -->
+          <div class="flex items-center gap-xs px-sm py-xs rounded-full bg-light-tile dark:bg-dark-surface shadow-[0_4px_12px_-4px_rgba(38,56,89,0.1)] dark:shadow-[0_4px_12px_-4px_rgba(0,0,0,0.35)]">
+            <span class="material-symbols-outlined text-secondary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-tile dark:text-dark-on-surface tabular-nums">240</span>
+          </div>
+
+          <!-- Circular Settings Icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Settings" class="w-9 h-9 rounded-full bg-light-tile dark:bg-dark-surface text-light-accent dark:text-dark-accent flex items-center justify-center shadow-[0_4px_12px_-4px_rgba(38,56,89,0.1)] dark:shadow-[0_4px_12px_-4px_rgba(0,0,0,0.35)]">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- WELCOME SECTION -->
+      <section class="w-full flex items-center justify-between gap-md pt-xs" aria-label="Welcome">
+        <div class="flex flex-col gap-xs">
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-background dark:text-dark-on-background text-balance">Ready for a twist?</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted text-pretty">Your next word challenge awaits.</p>
+        </div>
+
+        <!-- Decorative Floating Letter Tiles -->
+        <div class="relative w-20 h-16 shrink-0" aria-hidden="true">
+          <div class="absolute top-0 left-0 -rotate-[10deg] w-8 h-8 rounded-sm bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_6px_14px_-4px_rgba(38,56,89,0.14)] dark:shadow-[0_6px_14px_-4px_rgba(0,0,0,0.45)]">
+            <span class="font-tile font-bold text-body-md select-none">T</span>
+          </div>
+          <div class="absolute top-2 right-0 rotate-[8deg] w-8 h-8 rounded-sm bg-secondary text-on-secondary flex items-center justify-center shadow-[0_6px_14px_-4px_rgba(255,164,91,0.35)]">
+            <span class="font-tile font-bold text-body-md select-none">W</span>
+          </div>
+          <div class="absolute bottom-0 left-6 -rotate-[4deg] w-8 h-8 rounded-sm bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_6px_14px_-4px_rgba(38,56,89,0.14)] dark:shadow-[0_6px_14px_-4px_rgba(0,0,0,0.45)]">
+            <span class="font-tile font-bold text-body-md select-none">I</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN PLAY CARD -->
+      <section class="w-full rounded-xl bg-light-tile dark:bg-dark-surface p-lg flex flex-col gap-lg shadow-[0_14px_32px_-8px_rgba(38,56,89,0.12)] dark:shadow-[0_14px_32px_-8px_rgba(0,0,0,0.45)]" aria-label="Continue Playing">
+        <div class="flex items-start justify-between gap-md">
+          <!-- Left: Level Info, Progress & Earned Stars -->
+          <div class="flex flex-col gap-sm flex-1">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-light-surface dark:bg-dark-tile text-light-accent dark:text-dark-accent font-label text-label-sm">Level 01</span>
+              <!-- Earned Stars -->
+              <div class="flex items-center gap-xs" aria-label="2 of 3 stars earned">
+                <span class="material-symbols-outlined text-secondary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-secondary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-light-muted dark:text-dark-muted text-body-md" aria-hidden="true">star</span>
+              </div>
+            </div>
+
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-tile dark:text-dark-on-surface">Continue Playing</h2>
+
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted tabular-nums">4 / 6 words found</span>
+              <div class="w-full max-w-[160px] h-2 rounded-full bg-light-surface dark:bg-dark-tile overflow-hidden">
+                <div class="h-full w-2/3 rounded-full bg-light-primary dark:bg-dark-primary"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Miniature 4x4 Letter-Grid Illustration -->
+          <div class="w-[104px] h-[104px] shrink-0 rounded-lg bg-light-surface dark:bg-dark-tile p-xs grid grid-cols-4 gap-xs" aria-hidden="true">
+            <div class="rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">S</span>
+            </div>
+            <div class="rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">T</span>
+            </div>
+            <div class="rounded-sm bg-light-tile dark:bg-dark-surface text-light-on-tile dark:text-dark-on-surface flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">M</span>
+            </div>
+            <div class="rounded-sm bg-light-tile dark:bg-dark-surface text-light-on-tile dark:text-dark-on-surface flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">L</span>
+            </div>
+
+            <div class="rounded-sm bg-light-tile dark:bg-dark-surface text-light-on-tile dark:text-dark-on-surface flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">P</span>
+            </div>
+            <div class="rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">A</span>
+            </div>
+            <div class="rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">R</span>
+            </div>
+            <div class="rounded-sm bg-light-tile dark:bg-dark-surface text-light-on-tile dark:text-dark-on-surface flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">N</span>
+            </div>
+
+            <div class="rounded-sm bg-light-tile dark:bg-dark-surface text-light-on-tile dark:text-dark-on-surface flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">C</span>
+            </div>
+            <div class="rounded-sm bg-secondary text-on-secondary flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">O</span>
+            </div>
+            <div class="rounded-sm bg-light-tile dark:bg-dark-surface text-light-on-tile dark:text-dark-on-surface flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">D</span>
+            </div>
+            <div class="rounded-sm bg-light-tile dark:bg-dark-surface text-light-on-tile dark:text-dark-on-surface flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">E</span>
+            </div>
+
+            <div class="rounded-sm bg-light-tile dark:bg-dark-surface text-light-on-tile dark:text-dark-on-surface flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">B</span>
+            </div>
+            <div class="rounded-sm bg-light-tile dark:bg-dark-surface text-light-on-tile dark:text-dark-on-surface flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">W</span>
+            </div>
+            <div class="rounded-sm bg-light-tile dark:bg-dark-surface text-light-on-tile dark:text-dark-on-surface flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">I</span>
+            </div>
+            <div class="rounded-sm bg-light-tile dark:bg-dark-surface text-light-on-tile dark:text-dark-on-surface flex items-center justify-center">
+              <span class="font-tile font-bold text-label-sm">K</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Coral CTA -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-md px-xl rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-headline text-title-md tracking-wide shadow-[0_10px_24px_-6px_rgba(255,107,94,0.35)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.45)] active:scale-[0.98] transition-transform duration-tile-shift">
+          <span data-design-text-token="title-md">PLAY NOW</span>
+        </button>
+      </section>
+
+      <!-- DAILY CHALLENGE CARD -->
+      
+
+      <!-- QUICK ACCESS SECTION -->
+      <section class="w-full grid grid-cols-2 gap-md items-stretch" aria-label="Quick Access">
+        <!-- Word Collection Card -->
+        <button type="button" class="h-full rounded-lg bg-light-tile dark:bg-dark-surface p-md flex flex-col items-start gap-sm text-left shadow-[0_8px_20px_-6px_rgba(38,56,89,0.08)] dark:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.35)]">
+          <div class="w-10 h-10 rounded-md bg-light-surface dark:bg-dark-tile text-light-accent dark:text-dark-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="body-md" class="font-headline text-body-md text-light-on-tile dark:text-dark-on-surface">Word Collection</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">18 words saved</span>
+          </div>
+        </button>
+
+        <!-- Achievements Card -->
+        <button type="button" class="h-full rounded-lg bg-light-tile dark:bg-dark-surface p-md flex flex-col items-start gap-sm text-left shadow-[0_8px_20px_-6px_rgba(38,56,89,0.08)] dark:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.35)]">
+          <div class="w-10 h-10 rounded-md bg-light-surface dark:bg-dark-tile text-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">emoji_events</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="body-md" class="font-headline text-body-md text-light-on-tile dark:text-dark-on-surface">Achievements</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted tabular-nums">3 / 12 unlocked</span>
+          </div>
+        </button>
+      </section>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="w-full bg-light-tile dark:bg-dark-surface border-t border-light-surface dark:border-dark-tile px-md py-sm grid grid-cols-4 items-center" aria-label="Main navigation">
+      <!-- Home (Active) -->
+      <button type="button" class="flex flex-col items-center gap-xs py-xs" aria-current="page">
+        <span class="px-md py-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-accent dark:text-dark-accent">Home</span>
+      </button>
+
+      <!-- Levels -->
+      <button type="button" class="flex flex-col items-center gap-xs py-xs text-light-muted dark:text-dark-muted">
+        <span class="px-md py-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Levels</span>
+      </button>
+
+      <!-- Collection -->
+      <button type="button" class="flex flex-col items-center gap-xs py-xs text-light-muted dark:text-dark-muted">
+        <span class="px-md py-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Collection</span>
+      </button>
+
+      <!-- Settings -->
+      <button type="button" class="flex flex-col items-center gap-xs py-xs text-light-muted dark:text-dark-muted">
+        <span class="px-md py-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">settings</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+      </button>
+    </nav>
+  </div>
+
+
+</body></html>

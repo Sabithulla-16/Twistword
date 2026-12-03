@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TwistWord — Onboarding 3: Every Move Changes the Board (Light)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="eae0d64c7892daae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'secondary': '#FFA45B',
+        'on-secondary': '#202B42',
+        'star-earned': '#FBBF24',
+        'light-star-unearned': '#D6D3D1',
+        'dark-star-unearned': '#62666D',
+        'light-background': '#FFF8F1',
+        'light-on-background': '#202B42',
+        'light-surface': '#FFE9D6',
+        'light-on-surface': '#202B42',
+        'light-tile': '#FFFFFF',
+        'light-on-tile': '#202B42',
+        'light-primary': '#FF6B5E',
+        'light-on-primary': '#202B42',
+        'light-accent': '#263859',
+        'light-on-accent': '#FFFFFF',
+        'light-completed': '#D9F3E5',
+        'light-on-completed': '#202B42',
+        'light-locked': '#EDEBE8',
+        'light-on-locked': '#5A657C',
+        'light-success': '#22A06B',
+        'light-on-success': '#17191C',
+        'light-error': '#E85B5B',
+        'light-on-error': '#17191C',
+        'light-muted': '#5A657C',
+        'dark-background': '#17191C',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#24282D',
+        'dark-on-surface': '#F8FAFC',
+        'dark-tile': '#30353C',
+        'dark-on-tile': '#F8FAFC',
+        'dark-primary': '#FF796E',
+        'dark-on-primary': '#17191C',
+        'dark-accent': '#F4F5EF',
+        'dark-on-accent': '#17191C',
+        'dark-completed': '#25483C',
+        'dark-on-completed': '#F8FAFC',
+        'dark-locked': '#303238',
+        'dark-on-locked': '#94A3B8',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#17191C',
+        'dark-error': '#F87171',
+        'dark-on-error': '#17191C',
+        'dark-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'tile': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Varela Round"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Varela Round"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'tile-letter': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'tile-shift': '450ms',
+        'loading-pulse': '1400ms',
+      },
+      transitionDelay: {
+        'tile-shift': '0ms',
+        'loading-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'loading-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background antialiased">
+  <main class="min-h-screen w-full max-w-[390px] mx-auto flex flex-col justify-between px-lg py-lg">
+    <!-- Common Header: Small TwistWord Logo + Skip -->
+    <header class="w-full flex items-center justify-between pt-sm">
+      <div class="flex items-center gap-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+        <span data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="title-md" class="font-display text-title-md font-bold text-light-accent dark:text-dark-accent tracking-tight">TwistWord</span>
+      </div>
+
+      <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="px-sm py-xs rounded-full text-light-muted dark:text-dark-muted hover:text-light-on-background dark:hover:text-dark-on-background transition-colors duration-tile-shift">
+        <span data-design-text-token="body-md" class="font-body text-body-md">Skip</span>
+      </button>
+    </header>
+
+    <!-- Center Content: Illustration + Copy -->
+    <section class="w-full flex flex-col items-center gap-lg my-auto py-md">
+      <!-- Illustration Stage (Fixed height for cross-page parity) -->
+      <div class="w-full h-[340px] rounded-xl bg-light-surface dark:bg-dark-surface px-md py-lg flex flex-col items-center justify-center gap-md shadow-[0_10px_28px_-8px_rgba(38,56,89,0.08)] dark:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.4)]">
+        <!-- Side-by-Side Before & After Gravity Grids -->
+        <div class="w-full flex items-center justify-center gap-sm">
+          <!-- Grid 1: Word Submitted (Used tiles disappearing) -->
+          <div class="flex flex-col items-center gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">1. Word Cleared</span>
+            <div class="grid grid-cols-3 gap-xs p-sm rounded-lg bg-light-background/60 dark:bg-dark-background/50">
+              <!-- Row 1 (Top tiles ready to fall) -->
+              <div class="relative w-9 h-9 rounded-sm bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_4px_10px_-3px_rgba(38,56,89,0.12)]">
+                <span data-design-text-token="body-md" class="font-tile font-bold text-body-md select-none">M</span>
+                <span class="material-symbols-outlined absolute -bottom-2.5 text-label-sm text-light-primary dark:text-dark-primary" aria-hidden="true">arrow_downward</span>
+              </div>
+              <div class="relative w-9 h-9 rounded-sm bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_4px_10px_-3px_rgba(38,56,89,0.12)]">
+                <span data-design-text-token="body-md" class="font-tile font-bold text-body-md select-none">R</span>
+                <span class="material-symbols-outlined absolute -bottom-2.5 text-label-sm text-light-primary dark:text-dark-primary" aria-hidden="true">arrow_downward</span>
+              </div>
+              <div class="relative w-9 h-9 rounded-sm bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_4px_10px_-3px_rgba(38,56,89,0.12)]">
+                <span data-design-text-token="body-md" class="font-tile font-bold text-body-md select-none">S</span>
+                <span class="material-symbols-outlined absolute -bottom-2.5 text-label-sm text-light-primary dark:text-dark-primary" aria-hidden="true">arrow_downward</span>
+              </div>
+
+              <!-- Row 2 (Submitted word "CAT" disappearing) -->
+              <div class="w-9 h-9 rounded-sm border-2 border-dashed border-light-primary/60 dark:border-dark-primary/60 bg-light-primary/10 dark:bg-dark-primary/10 text-light-muted dark:text-dark-muted flex items-center justify-center">
+                <span data-design-text-token="body-md" class="font-tile text-body-md select-none">C</span>
+              </div>
+              <div class="w-9 h-9 rounded-sm border-2 border-dashed border-light-primary/60 dark:border-dark-primary/60 bg-light-primary/10 dark:bg-dark-primary/10 text-light-muted dark:text-dark-muted flex items-center justify-center">
+                <span data-design-text-token="body-md" class="font-tile text-body-md select-none">A</span>
+              </div>
+              <div class="w-9 h-9 rounded-sm border-2 border-dashed border-light-primary/60 dark:border-dark-primary/60 bg-light-primary/10 dark:bg-dark-primary/10 text-light-muted dark:text-dark-muted flex items-center justify-center">
+                <span data-design-text-token="body-md" class="font-tile text-body-md select-none">T</span>
+              </div>
+
+              <!-- Row 3 (Bottom stable tiles) -->
+              <div class="w-9 h-9 rounded-sm bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_4px_10px_-3px_rgba(38,56,89,0.12)]">
+                <span data-design-text-token="body-md" class="font-tile font-bold text-body-md select-none">D</span>
+              </div>
+              <div class="w-9 h-9 rounded-sm bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_4px_10px_-3px_rgba(38,56,89,0.12)]">
+                <span data-design-text-token="body-md" class="font-tile font-bold text-body-md select-none">O</span>
+              </div>
+              <div class="w-9 h-9 rounded-sm bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_4px_10px_-3px_rgba(38,56,89,0.12)]">
+                <span data-design-text-token="body-md" class="font-tile font-bold text-body-md select-none">N</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Transition Arrow -->
+          <div class="flex items-center justify-center pt-lg">
+            <span class="w-7 h-7 rounded-full bg-secondary/25 text-light-accent dark:text-dark-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+
+          <!-- Grid 2: Gravity Drop (Remaining tiles fallen downward) -->
+          <div class="flex flex-col items-center gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">2. Tiles Fall</span>
+            <div class="grid grid-cols-3 gap-xs p-sm rounded-lg bg-light-background/60 dark:bg-dark-background/50">
+              <!-- Row 1 (Open spaces at top) -->
+              <div class="w-9 h-9 rounded-sm border-2 border-dashed border-secondary/50 bg-light-surface/30 dark:bg-dark-surface/30" aria-hidden="true"></div>
+              <div class="w-9 h-9 rounded-sm border-2 border-dashed border-secondary/50 bg-light-surface/30 dark:bg-dark-surface/30" aria-hidden="true"></div>
+              <div class="w-9 h-9 rounded-sm border-2 border-dashed border-secondary/50 bg-light-surface/30 dark:bg-dark-surface/30" aria-hidden="true"></div>
+
+              <!-- Row 2 (M, R, S fallen into place!) -->
+              <div class="w-9 h-9 rounded-sm bg-secondary text-on-secondary flex items-center justify-center shadow-[0_4px_10px_-3px_rgba(255,164,91,0.35)]">
+                <span data-design-text-token="body-md" class="font-tile font-bold text-body-md select-none">M</span>
+              </div>
+              <div class="w-9 h-9 rounded-sm bg-secondary text-on-secondary flex items-center justify-center shadow-[0_4px_10px_-3px_rgba(255,164,91,0.35)]">
+                <span data-design-text-token="body-md" class="font-tile font-bold text-body-md select-none">R</span>
+              </div>
+              <div class="w-9 h-9 rounded-sm bg-secondary text-on-secondary flex items-center justify-center shadow-[0_4px_10px_-3px_rgba(255,164,91,0.35)]">
+                <span data-design-text-token="body-md" class="font-tile font-bold text-body-md select-none">S</span>
+              </div>
+
+              <!-- Row 3 (Bottom stable tiles) -->
+              <div class="w-9 h-9 rounded-sm bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_4px_10px_-3px_rgba(38,56,89,0.12)]">
+                <span data-design-text-token="body-md" class="font-tile font-bold text-body-md select-none">D</span>
+              </div>
+              <div class="w-9 h-9 rounded-sm bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_4px_10px_-3px_rgba(38,56,89,0.12)]">
+                <span data-design-text-token="body-md" class="font-tile font-bold text-body-md select-none">O</span>
+              </div>
+              <div class="w-9 h-9 rounded-sm bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_4px_10px_-3px_rgba(38,56,89,0.12)]">
+                <span data-design-text-token="body-md" class="font-tile font-bold text-body-md select-none">N</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gravity Caption Pill -->
+        <div class="flex items-center gap-xs px-md py-xs rounded-full bg-light-tile dark:bg-dark-tile shadow-[0_6px_16px_-4px_rgba(38,56,89,0.12)] dark:shadow-[0_8px_16px_-4px_rgba(0,0,0,0.4)]">
+          <span class="material-symbols-outlined text-secondary text-body-md" aria-hidden="true">south</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-accent dark:text-dark-accent">Gravity shifts every column</span>
+        </div>
+      </div>
+
+      <!-- Title & Description -->
+      <div class="w-full text-center px-sm flex flex-col items-center gap-sm">
+        <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-background dark:text-dark-on-background text-balance">Every Move Changes the Board</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted max-w-[300px] text-pretty">Used letters disappear, new spaces open up, and the remaining tiles fall into place.</p>
+      </div>
+    </section>
+
+    <!-- Footer: 3 Pagination Indicators + Primary CTA -->
+    <footer class="w-full flex flex-col items-center gap-lg pb-sm">
+      <div class="flex items-center justify-center gap-sm" role="tablist" aria-label="Onboarding progress">
+        <span class="w-2 h-2 rounded-full bg-light-surface dark:bg-dark-surface" aria-label="Step 1 of 3"></span>
+        <span class="w-2 h-2 rounded-full bg-light-surface dark:bg-dark-surface" aria-label="Step 2 of 3"></span>
+        <span class="w-6 h-2 rounded-full bg-light-primary dark:bg-dark-primary" aria-label="Step 3 of 3, current"></span>
+      </div>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-md px-xl rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-headline text-title-md font-bold tracking-wide shadow-[0_10px_24px_-6px_rgba(255,107,94,0.35)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.45)] active:scale-[0.98] transition-transform duration-tile-shift">
+        <span data-design-text-token="title-md">Let&#39;s Play</span>
+      </button>
+    </footer>
+  </main>
+
+
+</body></html>

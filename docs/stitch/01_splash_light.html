@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TwistWord — Splash (Light)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="eae0d64c7892daae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'secondary': '#FFA45B',
+        'on-secondary': '#202B42',
+        'star-earned': '#FBBF24',
+        'light-star-unearned': '#D6D3D1',
+        'dark-star-unearned': '#62666D',
+        'light-background': '#FFF8F1',
+        'light-on-background': '#202B42',
+        'light-surface': '#FFE9D6',
+        'light-on-surface': '#202B42',
+        'light-tile': '#FFFFFF',
+        'light-on-tile': '#202B42',
+        'light-primary': '#FF6B5E',
+        'light-on-primary': '#202B42',
+        'light-accent': '#263859',
+        'light-on-accent': '#FFFFFF',
+        'light-completed': '#D9F3E5',
+        'light-on-completed': '#202B42',
+        'light-locked': '#EDEBE8',
+        'light-on-locked': '#5A657C',
+        'light-success': '#22A06B',
+        'light-on-success': '#17191C',
+        'light-error': '#E85B5B',
+        'light-on-error': '#17191C',
+        'light-muted': '#5A657C',
+        'dark-background': '#17191C',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#24282D',
+        'dark-on-surface': '#F8FAFC',
+        'dark-tile': '#30353C',
+        'dark-on-tile': '#F8FAFC',
+        'dark-primary': '#FF796E',
+        'dark-on-primary': '#17191C',
+        'dark-accent': '#F4F5EF',
+        'dark-on-accent': '#17191C',
+        'dark-completed': '#25483C',
+        'dark-on-completed': '#F8FAFC',
+        'dark-locked': '#303238',
+        'dark-on-locked': '#94A3B8',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#17191C',
+        'dark-error': '#F87171',
+        'dark-on-error': '#17191C',
+        'dark-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'tile': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Varela Round"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Varela Round"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'tile-letter': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'tile-shift': '450ms',
+        'loading-pulse': '1400ms',
+      },
+      transitionDelay: {
+        'tile-shift': '0ms',
+        'loading-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'loading-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    @keyframes tile-glide {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes progress-shimmer {
+      0%, 100% { opacity: 0.85; transform: translateX(-8%); }
+      50% { opacity: 1; transform: translateX(12%); }
+    }
+    .animate-tile-slow {
+      animation: tile-glide 4.2s ease-in-out infinite;
+    }
+    .animate-tile-slow-alt {
+      animation: tile-glide 4.8s ease-in-out 0.6s infinite;
+    }
+    .animate-loading-bar {
+      animation: progress-shimmer 1.8s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-tile-slow,
+      .animate-tile-slow-alt,
+      .animate-loading-bar {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background antialiased selection:bg-light-surface dark:selection:bg-dark-surface">
+  <main class="min-h-screen w-full max-w-[390px] mx-auto flex flex-col items-center justify-between px-lg py-2xl">
+    <!-- Top generous negative space -->
+    <div class="h-10 shrink-0" aria-hidden="true"></div>
+
+    <!-- Center Focal Composition: Floating Shifting Tiles + TwistWord Logo + Tagline -->
+    <section class="relative w-full flex flex-col items-center justify-center my-auto" aria-label="TwistWord Splash">
+      <div class="relative w-[326px] h-[390px] flex flex-col items-center justify-center">
+        <!-- Subtle Supporting Board Halo -->
+        <div class="absolute inset-x-6 top-10 bottom-10 rounded-xl bg-light-surface/65 dark:bg-dark-surface/80 pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Ghosted vacated tile slot (communicates tile just shifted) -->
+        <div class="absolute top-6 left-[120px] w-14 h-14 rounded-md border-2 border-dashed border-secondary/60 bg-light-surface/40 dark:bg-dark-surface/40 -rotate-3 pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Curved Shifting-Tile Motion Arcs (SVG) -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none text-secondary" viewBox="0 0 326 390" fill="none" aria-hidden="true">
+          <!-- Top arc: W shifting toward I -->
+          <path d="M 160 42 C 184 22, 222 24, 240 46" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5"></path>
+          <path d="M 234 45 L 242 48 L 241 39" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <!-- Bottom arc: S shifting toward T -->
+          <path d="M 78 332 C 102 356, 134 358, 156 340" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5"></path>
+          <path d="M 150 338 L 158 338 L 155 346" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+
+        <!-- Floating Tile 1: T (Top Left) -->
+        <div class="absolute top-4 left-5 -rotate-[9deg] animate-tile-slow">
+          <div data-component-id="tile-default" data-component-type="tile" data-component-variant="default" class="w-14 h-14 rounded-md bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_10px_24px_-6px_rgba(38,56,89,0.12),0_4px_10px_-2px_rgba(255,164,91,0.14)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <span data-design-text-token="tile-letter" class="font-tile text-tile-letter select-none">T</span>
+          </div>
+        </div>
+
+        <!-- Floating Tile 2: W (Top Center-Left, Coral corner pip) -->
+        <div class="absolute top-14 left-[104px] rotate-[6deg] animate-tile-slow-alt">
+          <div data-component-id="tile-default" data-component-type="tile" data-component-variant="default" class="relative w-14 h-14 rounded-md bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_10px_24px_-6px_rgba(38,56,89,0.12),0_4px_10px_-2px_rgba(255,164,91,0.14)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+            <span data-design-text-token="tile-letter" class="font-tile text-tile-letter select-none">W</span>
+          </div>
+        </div>
+
+        <!-- Floating Tile 3: I (Top Right) -->
+        <div class="absolute top-8 right-6 -rotate-[5deg] animate-tile-slow">
+          <div data-component-id="tile-default" data-component-type="tile" data-component-variant="default" class="w-14 h-14 rounded-md bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_10px_24px_-6px_rgba(38,56,89,0.12),0_4px_10px_-2px_rgba(255,164,91,0.14)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <span data-design-text-token="tile-letter" class="font-tile text-tile-letter select-none">I</span>
+          </div>
+        </div>
+
+        <!-- Central Custom Typographic Logo & Tagline -->
+        <div class="relative z-10 flex flex-col items-center text-center px-md py-lg">
+          <div class="flex items-center justify-center gap-xs mb-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+            <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-accent dark:bg-dark-accent" aria-hidden="true"></span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-accent dark:text-dark-accent tracking-tight leading-none select-none">
+            TwistWord
+          </h1>
+
+          <!-- Bold rounded coral-red twist underline under the wordmark -->
+          <div class="flex items-center justify-center gap-xs mt-sm" aria-hidden="true">
+            <span class="w-10 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+            <span class="w-3 h-1.5 rounded-full bg-secondary"></span>
+          </div>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="title-md" class="font-title text-title-md text-light-muted dark:text-dark-muted mt-md tracking-wide">
+            Words. Rules. Twists.
+          </p>
+        </div>
+
+        <!-- Floating Tile 4: S (Bottom Left) -->
+        <div class="absolute bottom-12 left-6 rotate-[8deg] animate-tile-slow-alt">
+          <div data-component-id="tile-default" data-component-type="tile" data-component-variant="default" class="w-14 h-14 rounded-md bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_10px_24px_-6px_rgba(38,56,89,0.12),0_4px_10px_-2px_rgba(255,164,91,0.14)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <span data-design-text-token="tile-letter" class="font-tile text-tile-letter select-none">S</span>
+          </div>
+        </div>
+
+        <!-- Floating Tile 5: T (Bottom Center-Right, Amber corner pip) -->
+        <div class="absolute bottom-5 left-[152px] -rotate-[7deg] animate-tile-slow">
+          <div data-component-id="tile-default" data-component-type="tile" data-component-variant="default" class="relative w-14 h-14 rounded-md bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_10px_24px_-6px_rgba(38,56,89,0.12),0_4px_10px_-2px_rgba(255,164,91,0.14)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="tile-letter" class="font-tile text-tile-letter select-none">T</span>
+          </div>
+        </div>
+
+        <!-- Floating Tile 6: O (Bottom Right) -->
+        <div class="absolute bottom-14 right-5 rotate-[10deg] animate-tile-slow-alt">
+          <div data-component-id="tile-default" data-component-type="tile" data-component-variant="default" class="w-14 h-14 rounded-md bg-light-tile dark:bg-dark-tile text-light-on-tile dark:text-dark-on-tile flex items-center justify-center shadow-[0_10px_24px_-6px_rgba(38,56,89,0.12),0_4px_10px_-2px_rgba(255,164,91,0.14)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <span data-design-text-token="tile-letter" class="font-tile text-tile-letter select-none">O</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Bottom Loading Indicator -->
+    <footer class="w-full flex flex-col items-center justify-center pb-sm">
+      <div data-component-id="loading-linear" data-component-type="loading" data-component-variant="linear" class="flex flex-col items-center gap-sm w-40">
+        <div role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Loading TwistWord" class="w-full h-2 rounded-full bg-light-surface dark:bg-dark-surface overflow-hidden">
+          <div class="h-full w-3/5 rounded-full bg-light-primary dark:bg-dark-primary animate-loading-bar"></div>
+        </div>
+        <span aria-live="polite" data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Loading</span>
+      </div>
+    </footer>
+  </main>
+
+
+</body></html>

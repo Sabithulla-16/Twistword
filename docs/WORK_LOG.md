@@ -72,3 +72,12 @@
 
 ### [2026-12-03 14:38] T0.2 — Stitch discovery
 ⏳ STARTED
+
+### [2026-12-03 14:41] T0.2 — Stitch discovery
+✅ DONE
+- Built: Discovered Stitch project `10107157930621559774` (24 screens + Design System); extracted 14 HTML files to `docs/stitch/`; wrote `docs/stitch/SCREEN_INDEX.md` and `docs/stitch/DESIGN_TOKENS.md`.
+- Verified: All 24 screen IDs indexed; design tokens (colors, typography, radii, spacing, shadows, motion) extracted.
+- Notes: Stitch `DESIGN_V2` screens provide full `htmlCode` with Tailwind tokens and dark-mode classes while `screenshot` objects are empty (`{}`). Stitch uses Fredoka + Varela Round and `#5A657C` muted light text (higher contrast than DESIGN_SPEC `#92909A`).
+
+### [2026-12-03 14:41] T0.3 — Create the Flutter project
+⏳ STARTED

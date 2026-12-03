@@ -9,7 +9,7 @@ Legend: 🎨 = fetch the Stitch screen first · 🧠 = pure logic · 🔗 = wiri
 ## PHASE 0 — SETUP
 
 - [x] **T0.1 Read the docs.** Read AGENTS.md, DESIGN_SPEC.md, GAME_LOGIC_SPEC.md, STITCH_WORKFLOW.md fully. Create the work log header. `git init`.
-- [ ] **T0.2 Stitch discovery.** Follow STITCH_WORKFLOW §1–2: list MCP tools, find project, index all screens, download screenshots + code to `docs/stitch/`, write `SCREEN_INDEX.md` and `DESIGN_TOKENS.md`.
+- [x] **T0.2 Stitch discovery.** Follow STITCH_WORKFLOW §1–2: list MCP tools, find project, index all screens, download screenshots + code to `docs/stitch/`, write `SCREEN_INDEX.md` and `DESIGN_TOKENS.md`.
 - [ ] **T0.3 Create the Flutter project** (`twistword`, Android only needed; package `com.twistword.app` unless the repo already exists). Portrait lock. Add dependencies: `flutter_riverpod`, `go_router`, `shared_preferences`, `audioplayers`, `equatable` (optional), `flutter_lints`. App name "TwistWord". Set min SDK sensibly.
 - [ ] **T0.4 Folder structure + assets registration.** Create the layout from AGENTS.md §7; register fonts/audio/dictionary/levels in `pubspec.yaml`; add `tool/` for asset-build scripts.
 

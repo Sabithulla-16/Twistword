@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TwistWord — Settings (Light)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="eae0d64c7892daae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'secondary': '#FFA45B',
+        'on-secondary': '#202B42',
+        'star-earned': '#FBBF24',
+        'light-star-unearned': '#D6D3D1',
+        'dark-star-unearned': '#62666D',
+        'light-background': '#FFF8F1',
+        'light-on-background': '#202B42',
+        'light-surface': '#FFE9D6',
+        'light-on-surface': '#202B42',
+        'light-tile': '#FFFFFF',
+        'light-on-tile': '#202B42',
+        'light-primary': '#FF6B5E',
+        'light-on-primary': '#202B42',
+        'light-accent': '#263859',
+        'light-on-accent': '#FFFFFF',
+        'light-completed': '#D9F3E5',
+        'light-on-completed': '#202B42',
+        'light-locked': '#EDEBE8',
+        'light-on-locked': '#5A657C',
+        'light-success': '#22A06B',
+        'light-on-success': '#17191C',
+        'light-error': '#E85B5B',
+        'light-on-error': '#17191C',
+        'light-muted': '#5A657C',
+        'dark-background': '#17191C',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#24282D',
+        'dark-on-surface': '#F8FAFC',
+        'dark-tile': '#30353C',
+        'dark-on-tile': '#F8FAFC',
+        'dark-primary': '#FF796E',
+        'dark-on-primary': '#17191C',
+        'dark-accent': '#F4F5EF',
+        'dark-on-accent': '#17191C',
+        'dark-completed': '#25483C',
+        'dark-on-completed': '#F8FAFC',
+        'dark-locked': '#303238',
+        'dark-on-locked': '#94A3B8',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#17191C',
+        'dark-error': '#F87171',
+        'dark-on-error': '#17191C',
+        'dark-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'tile': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Varela Round"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Varela Round"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'tile-letter': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'tile-shift': '450ms',
+        'loading-pulse': '1400ms',
+      },
+      transitionDelay: {
+        'tile-shift': '0ms',
+        'loading-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'loading-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto flex flex-col justify-between">
+    <!-- Scrollable Settings Content -->
+    <main class="flex flex-col gap-lg px-lg pt-lg pb-xl">
+      <!-- TOP HEADER -->
+      <header class="w-full flex items-center gap-md">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="w-9 h-9 rounded-full bg-light-tile dark:bg-dark-surface text-light-accent dark:text-dark-accent flex items-center justify-center shadow-[0_4px_12px_-4px_rgba(38,56,89,0.1)] dark:shadow-[0_4px_12px_-4px_rgba(0,0,0,0.35)] shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <div class="flex flex-col">
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-background dark:text-dark-on-background leading-tight">Settings</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted">Make the game yours.</p>
+        </div>
+      </header>
+
+      <!-- AUDIO SETTINGS CARD -->
+      <section class="w-full flex flex-col gap-sm" aria-labelledby="sound-heading">
+        <h2 id="sound-heading" data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted tracking-wider px-xs">SOUND &amp; FEEDBACK</h2>
+        <div class="w-full rounded-xl bg-light-tile dark:bg-dark-surface px-md py-xs flex flex-col divide-y divide-light-surface dark:divide-dark-tile shadow-[0_8px_20px_-6px_rgba(38,56,89,0.08)] dark:shadow-[0_10px_24px_-6px_rgba(0,0,0,0.4)]">
+          <!-- Sound Effects -->
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-9 h-9 rounded-md bg-light-surface dark:bg-dark-tile text-light-accent dark:text-dark-accent flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-headline text-body-md text-light-on-tile dark:text-dark-on-surface leading-tight">Sound Effects</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Game sounds and interactions.</span>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Sound Effects" class="toggle-switch w-12 h-7 rounded-full bg-light-primary dark:bg-dark-primary p-1 flex items-center justify-end transition-colors duration-tile-shift shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-tile shadow-sm"></span>
+            </button>
+          </div>
+
+          <!-- Background Music -->
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-9 h-9 rounded-md bg-light-surface dark:bg-dark-tile text-light-accent dark:text-dark-accent flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_note</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-headline text-body-md text-light-on-tile dark:text-dark-on-surface leading-tight">Background Music</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Music during gameplay.</span>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Toggle Background Music" class="toggle-switch w-12 h-7 rounded-full bg-light-locked dark:bg-dark-tile p-1 flex items-center justify-start transition-colors duration-tile-shift shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-tile shadow-sm"></span>
+            </button>
+          </div>
+
+          <!-- Vibration -->
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-9 h-9 rounded-md bg-light-surface dark:bg-dark-tile text-light-accent dark:text-dark-accent flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">vibration</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-headline text-body-md text-light-on-tile dark:text-dark-on-surface leading-tight">Vibration</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Feedback when selecting tiles.</span>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Vibration" class="toggle-switch w-12 h-7 rounded-full bg-light-primary dark:bg-dark-primary p-1 flex items-center justify-end transition-colors duration-tile-shift shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-tile shadow-sm"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPEARANCE CARD -->
+      <section class="w-full flex flex-col gap-sm" aria-labelledby="appearance-heading">
+        <h2 id="appearance-heading" data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted tracking-wider px-xs">APPEARANCE</h2>
+        <div class="w-full rounded-xl bg-light-tile dark:bg-dark-surface p-md flex flex-col gap-sm shadow-[0_8px_20px_-6px_rgba(38,56,89,0.08)] dark:shadow-[0_10px_24px_-6px_rgba(0,0,0,0.4)]">
+          <div class="flex items-center gap-sm">
+            <span class="w-9 h-9 rounded-md bg-light-surface dark:bg-dark-tile text-light-accent dark:text-dark-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-headline text-body-md text-light-on-tile dark:text-dark-on-surface leading-tight">Theme</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Choose Light, Dark, or System.</span>
+            </div>
+          </div>
+
+          <div class="w-full rounded-full bg-light-surface dark:bg-dark-tile p-xs grid grid-cols-3 gap-xs" role="radiogroup" aria-label="Theme selection">
+            <button type="button" role="radio" aria-checked="true" data-theme-choice="light" class="theme-option py-xs px-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm flex items-center justify-center gap-xs">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">light_mode</span>
+              <span data-design-text-token="label-sm">Light</span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-theme-choice="dark" class="theme-option py-xs px-sm rounded-full text-light-muted dark:text-dark-muted font-label text-label-sm flex items-center justify-center gap-xs">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">dark_mode</span>
+              <span data-design-text-token="label-sm">Dark</span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-theme-choice="system" class="theme-option py-xs px-sm rounded-full text-light-muted dark:text-dark-muted font-label text-label-sm flex items-center justify-center gap-xs">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">contrast</span>
+              <span data-design-text-token="label-sm">System</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAMEPLAY CARD -->
+      <section class="w-full flex flex-col gap-sm" aria-labelledby="gameplay-heading">
+        <h2 id="gameplay-heading" data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted tracking-wider px-xs">GAMEPLAY</h2>
+        <div class="w-full rounded-xl bg-light-tile dark:bg-dark-surface px-md py-xs flex flex-col divide-y divide-light-surface dark:divide-dark-tile shadow-[0_8px_20px_-6px_rgba(38,56,89,0.08)] dark:shadow-[0_10px_24px_-6px_rgba(0,0,0,0.4)]">
+          <!-- Show Word Definitions -->
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-9 h-9 rounded-md bg-light-surface dark:bg-dark-tile text-light-accent dark:text-dark-accent flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-headline text-body-md text-light-on-tile dark:text-dark-on-surface leading-tight">Show Word Definitions</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Display meanings of discovered words.</span>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Show Word Definitions" class="toggle-switch w-12 h-7 rounded-full bg-light-primary dark:bg-dark-primary p-1 flex items-center justify-end transition-colors duration-tile-shift shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-tile shadow-sm"></span>
+            </button>
+          </div>
+
+          <!-- Confirm Before Restarting -->
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-9 h-9 rounded-md bg-light-surface dark:bg-dark-tile text-light-accent dark:text-dark-accent flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-headline text-body-md text-light-on-tile dark:text-dark-on-surface leading-tight">Confirm Before Restarting</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Prevent accidental level restarts.</span>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Confirm Before Restarting" class="toggle-switch w-12 h-7 rounded-full bg-light-primary dark:bg-dark-primary p-1 flex items-center justify-end transition-colors duration-tile-shift shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-tile shadow-sm"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DATA & PROGRESS CARD -->
+      <section class="w-full flex flex-col gap-sm" aria-labelledby="data-heading">
+        <h2 id="data-heading" data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted tracking-wider px-xs">DATA &amp; PROGRESS</h2>
+        <div class="w-full rounded-xl bg-light-tile dark:bg-dark-surface p-md flex flex-col gap-sm shadow-[0_8px_20px_-6px_rgba(38,56,89,0.08)] dark:shadow-[0_10px_24px_-6px_rgba(0,0,0,0.4)]">
+          <button id="reset-trigger" type="button" class="w-full flex items-center justify-between gap-sm text-left">
+            <div class="flex items-center gap-sm">
+              <span class="w-9 h-9 rounded-md bg-light-surface dark:bg-dark-tile text-light-error dark:text-dark-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_outline</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-headline text-body-md text-light-error dark:text-dark-error leading-tight">Reset Game Progress</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Completed levels and earned stars will be lost.</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-light-muted dark:text-dark-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section class="w-full flex flex-col gap-sm" aria-labelledby="about-heading">
+        <h2 id="about-heading" data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted tracking-wider px-xs">ABOUT</h2>
+        <div class="w-full rounded-xl bg-light-tile dark:bg-dark-surface p-md flex flex-col gap-md shadow-[0_8px_20px_-6px_rgba(38,56,89,0.08)] dark:shadow-[0_10px_24px_-6px_rgba(0,0,0,0.4)]">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-xs">
+              <span class="font-headline font-bold text-title-md tracking-tight text-light-accent dark:text-dark-accent">Twist<span class="text-light-primary dark:text-dark-primary">W</span>ord</span>
+            </div>
+            <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-light-surface dark:bg-dark-tile font-label text-label-sm text-light-muted dark:text-dark-muted tabular-nums">Version 1.0.0</span>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted">A word game where the rules change every level.</p>
+
+          <div class="w-full flex flex-col divide-y divide-light-surface dark:divide-dark-tile border-t border-light-surface dark:border-dark-tile pt-xs">
+            <button type="button" class="py-sm flex items-center justify-between text-left">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-tile dark:text-dark-on-surface">Privacy Policy</span>
+              <span class="material-symbols-outlined text-title-md text-light-muted dark:text-dark-muted" aria-hidden="true">chevron_right</span>
+            </button>
+            <button type="button" class="py-sm flex items-center justify-between text-left">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-tile dark:text-dark-on-surface">Terms of Service</span>
+              <span class="material-symbols-outlined text-title-md text-light-muted dark:text-dark-muted" aria-hidden="true">chevron_right</span>
+            </button>
+            <button type="button" class="py-sm flex items-center justify-between text-left">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-tile dark:text-dark-on-surface">Credits</span>
+              <span class="material-symbols-outlined text-title-md text-light-muted dark:text-dark-muted" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION (Settings Active) -->
+    <nav class="w-full bg-light-tile dark:bg-dark-surface border-t border-light-surface dark:border-dark-tile px-md py-sm grid grid-cols-4 items-center" aria-label="Main navigation">
+      <!-- Home -->
+      <button type="button" class="flex flex-col items-center gap-xs py-xs text-light-muted dark:text-dark-muted">
+        <span class="px-md py-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </button>
+
+      <!-- Levels -->
+      <button type="button" class="flex flex-col items-center gap-xs py-xs text-light-muted dark:text-dark-muted">
+        <span class="px-md py-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Levels</span>
+      </button>
+
+      <!-- Collection -->
+      <button type="button" class="flex flex-col items-center gap-xs py-xs text-light-muted dark:text-dark-muted">
+        <span class="px-md py-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Collection</span>
+      </button>
+
+      <!-- Settings (Active) -->
+      <button type="button" class="flex flex-col items-center gap-xs py-xs" aria-current="page">
+        <span class="px-md py-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-accent dark:text-dark-accent">Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reset Progress Confirmation Modal (Hidden by default) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-md bg-light-on-background/45 dark:bg-dark-background/75">
+    <div role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" class="w-full max-w-[320px] rounded-xl bg-light-tile dark:bg-dark-surface p-lg flex flex-col items-center text-center gap-md shadow-[0_24px_48px_-12px_rgba(38,56,89,0.28)] dark:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.7)]">
+      <span class="w-12 h-12 rounded-full bg-light-surface dark:bg-dark-tile text-light-error dark:text-dark-error flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-lg-mobile" aria-hidden="true">warning</span>
+      </span>
+      <div class="flex flex-col gap-xs">
+        <h3 id="reset-modal-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-tile dark:text-dark-on-surface">Reset Game Progress?</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted">All completed levels and earned stars will be permanently lost.</p>
+      </div>
+      <div class="w-full grid grid-cols-2 gap-sm">
+        <button id="reset-cancel" type="button" class="py-sm px-md rounded-full bg-light-surface dark:bg-dark-tile text-light-accent dark:text-dark-accent font-headline text-body-md">Cancel</button>
+        <button id="reset-confirm" type="button" class="py-sm px-md rounded-full bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-headline text-body-md">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.toggle-switch').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var checked = btn.getAttribute('aria-checked') === 'true';
+          btn.setAttribute('aria-checked', String(!checked));
+          if (checked) {
+            btn.classList.remove('bg-light-primary', 'dark:bg-dark-primary', 'justify-end');
+            btn.classList.add('bg-light-locked', 'dark:bg-dark-tile', 'justify-start');
+          } else {
+            btn.classList.remove('bg-light-locked', 'dark:bg-dark-tile', 'justify-start');
+            btn.classList.add('bg-light-primary', 'dark:bg-dark-primary', 'justify-end');
+          }
+        });
+      });
+
+      var resetTrigger = document.getElementById('reset-trigger');
+      var resetModal = document.getElementById('reset-modal');
+      var resetCancel = document.getElementById('reset-cancel');
+      var resetConfirm = document.getElementById('reset-confirm');
+      if (resetTrigger && resetModal && resetCancel && resetConfirm) {
+        resetTrigger.addEventListener('click', function () { resetModal.classList.remove('hidden'); });
+        resetCancel.addEventListener('click', function () { resetModal.classList.add('hidden'); });
+        resetConfirm.addEventListener('click', function () { resetModal.classList.add('hidden'); });
+      }
+    })();
+  </script>
+
+
+</body></html>
