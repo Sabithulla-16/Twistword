@@ -226,3 +226,12 @@
 
 ### [2026-12-03 14:58] T2.10 — GameEngine
 ⏳ STARTED
+
+### [2026-12-03 14:59] T2.10 — GameEngine
+✅ DONE
+- Built: `lib/features/gameplay/engine/game_engine.dart` (`submit`, `hint`, `shuffle`, `undo`, `restart`, `snapshot`, goal evaluation), `test/features/gameplay/game_engine_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/gameplay/game_engine_test.dart` (3 passed).
+- Notes: none
+
+### [2026-12-03 14:59] T2.11 — Levels data
+⏳ STARTED

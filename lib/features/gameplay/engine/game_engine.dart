@@ -1,0 +1,269 @@
+import '../../../core/utils/seeded_random.dart';
+import '../models/models.dart';
+import 'board_generator.dart';
+import 'board_physics.dart';
+import 'dictionary.dart';
+import 'letter_generator.dart';
+import 'rules.dart';
+import 'scoring.dart';
+import 'selection_logic.dart';
+import 'solver.dart';
+
+/// Pure-Dart authoritative game engine for a single TwistWord level.
+class GameEngine {
+  GameEngine({
+    required this.level,
+    required this.dictionary,
+    GameSnapshot? resumeSnapshot,
+    Board? initialBoardOverride,
+  }) : rules = RuleSet(RuleRegistry.fromSpecs(level.rules)),
+       _generator = LetterGenerator(
+         rules: RuleSet(RuleRegistry.fromSpecs(level.rules)),
+         allowSpecials: level.chapter >= 2,
+       ) {
+    if (resumeSnapshot != null) {
+      _board = resumeSnapshot.board;
+      _score = resumeSnapshot.score;
+      _movesLeft = resumeSnapshot.movesLeft;
+      _foundWords.addAll(resumeSnapshot.foundWords);
+      _bestWord = resumeSnapshot.bestWord;
+      _bestWordScore = resumeSnapshot.bestWordScore;
+      _rng = SeededRandom(0)..state = resumeSnapshot.rngState;
+      _nextTileId = resumeSnapshot.nextTileId;
+      _hintsLeft = resumeSnapshot.hintsLeft;
+      _shufflesLeft = resumeSnapshot.shufflesLeft;
+      _undosLeft = resumeSnapshot.undosLeft;
+    } else if (initialBoardOverride != null) {
+      _board = initialBoardOverride;
+      _score = 0;
+      _movesLeft = level.maxMoves;
+      _bestWord = '';
+      _bestWordScore = 0;
+      _rng = SeededRandom(level.seed);
+      _nextTileId = initialBoardOverride.rows * initialBoardOverride.cols + 1;
+      _hintsLeft = GameConfig.hintsPerLevel;
+      _shufflesLeft = GameConfig.shufflesPerLevel;
+      _undosLeft = GameConfig.undosPerLevel;
+    } else {
+      _initFresh();
+    }
+  }
+
+  final LevelDef level;
+  final Dictionary dictionary;
+  final RuleSet rules;
+  final LetterGenerator _generator;
+
+  late Board _board;
+  late int _score;
+  late int _movesLeft;
+  final List<String> _foundWords = [];
+  late String _bestWord;
+  late int _bestWordScore;
+  late SeededRandom _rng;
+  late int _nextTileId;
+  late int _hintsLeft;
+  late int _shufflesLeft;
+  late int _undosLeft;
+  final List<GameSnapshot> _undoStack = [];
+
+  Board get board => _board;
+  int get score => _score;
+  int get movesLeft => _movesLeft;
+  List<String> get foundWords => List.unmodifiable(_foundWords);
+  String get bestWord => _bestWord;
+  int get bestWordScore => _bestWordScore;
+  int get hintsLeft => _hintsLeft;
+  int get shufflesLeft => _shufflesLeft;
+  int get undosLeft => _undosLeft;
+  bool get canUndo => _undosLeft > 0 && _undoStack.isNotEmpty;
+
+  int get starsPreview =>
+      GameConfig.starsForMovesLeft(_movesLeft, level.maxMoves);
+
+  GameStatus get status {
+    if (isGoalMet) return GameStatus.completed;
+    if (_movesLeft <= 0) return GameStatus.failed;
+    return GameStatus.playing;
+  }
+
+  bool get isGoalMet {
+    return switch (level.goal) {
+      ScoreGoal(:final target) => _score >= target,
+      WordsGoal(:final count, :final minLength) =>
+        _foundWords.where((w) => w.length >= minLength).length >= count,
+      CombinedGoal(:final targetScore, :final wordCount) =>
+        _score >= targetScore && _foundWords.length >= wordCount,
+    };
+  }
+
+  void _initFresh() {
+    final generated = BoardGenerator.generate(level, dictionary);
+    _board = generated.board;
+    _score = 0;
+    _movesLeft = level.maxMoves;
+    _foundWords.clear();
+    _bestWord = '';
+    _bestWordScore = 0;
+    _rng = SeededRandom(0)..state = generated.rngState;
+    _nextTileId = generated.nextTileId;
+    _hintsLeft = GameConfig.hintsPerLevel;
+    _shufflesLeft = GameConfig.shufflesPerLevel;
+    _undosLeft = GameConfig.undosPerLevel;
+    _undoStack.clear();
+  }
+
+  GameSnapshot snapshot() {
+    return GameSnapshot(
+      board: _board,
+      score: _score,
+      movesLeft: _movesLeft,
+      foundWords: List<String>.from(_foundWords),
+      bestWord: _bestWord,
+      bestWordScore: _bestWordScore,
+      rngState: _rng.state,
+      nextTileId: _nextTileId,
+      hintsLeft: _hintsLeft,
+      shufflesLeft: _shufflesLeft,
+      undosLeft: _undosLeft,
+    );
+  }
+
+  /// Deterministic submit pipeline per GAME_LOGIC_SPEC §7.
+  SubmitResult submit(List<Position> path) {
+    final word = SelectionLogic.wordFromPath(path, _board).toUpperCase();
+
+    if (path.length < GameConfig.minWordLength) {
+      return SubmitResult(
+        status: SubmitStatus.tooShort,
+        word: word,
+        gameStatus: status,
+      );
+    }
+
+    final violated = rules.firstViolatedRule(word);
+    if (violated != null) {
+      return SubmitResult(
+        status: SubmitStatus.ruleViolation,
+        word: word,
+        gameStatus: status,
+        violatedRuleId: violated.id,
+        violatedRuleTitle: violated.title,
+      );
+    }
+
+    if (!dictionary.contains(word)) {
+      return SubmitResult(
+        status: SubmitStatus.notAWord,
+        word: word,
+        gameStatus: status,
+      );
+    }
+
+    if (_foundWords.contains(word)) {
+      return SubmitResult(
+        status: SubmitStatus.duplicate,
+        word: word,
+        gameStatus: status,
+      );
+    }
+
+    // Valid word: push undo snapshot before mutating.
+    _undoStack.add(snapshot());
+
+    var usedSpecial = false;
+    for (final p in path) {
+      if (_board.tileAt(p)?.special == true) {
+        usedSpecial = true;
+        break;
+      }
+    }
+
+    final wordScore = Scoring.scorePath(path, _board, rules: rules);
+    _score += wordScore;
+    _movesLeft = (_movesLeft - 1).clamp(0, level.maxMoves);
+    _foundWords.add(word);
+    if (wordScore > _bestWordScore) {
+      _bestWord = word;
+      _bestWordScore = wordScore;
+    }
+
+    final physics = BoardPhysics.clearGravityAndRefill(
+      board: _board,
+      clearedPositions: path,
+      generator: _generator,
+      rng: _rng,
+      nextTileId: _nextTileId,
+      rules: rules,
+      dictionary: dictionary,
+      excludedWords: _foundWords.toSet(),
+    );
+
+    _board = physics.board;
+    _nextTileId = physics.nextTileId;
+
+    return SubmitResult(
+      status: SubmitStatus.valid,
+      word: word,
+      wordScore: wordScore,
+      clearedPositions: List<Position>.unmodifiable(path),
+      gravityMoves: physics.gravityMoves,
+      spawns: physics.spawns,
+      gameStatus: status,
+      reshuffled: physics.reshuffled,
+      usedSpecial: usedSpecial,
+    );
+  }
+
+  /// Returns the highest-scoring unfound word path without consuming a move.
+  SolvedWord? hint() {
+    if (_hintsLeft <= 0 || status != GameStatus.playing) return null;
+    final best = BoardSolver.bestWord(
+      _board,
+      rules,
+      dictionary,
+      excludedWords: _foundWords.toSet(),
+    );
+    if (best != null) {
+      _hintsLeft--;
+    }
+    return best;
+  }
+
+  /// Shuffles existing tiles randomly without consuming a move.
+  bool shuffle() {
+    if (_shufflesLeft <= 0 || status != GameStatus.playing) return false;
+    _board = BoardPhysics.shuffleBoard(
+      _board,
+      _rng,
+      rules,
+      dictionary,
+      excludedWords: _foundWords.toSet(),
+    );
+    _shufflesLeft--;
+    return true;
+  }
+
+  /// Restores the last snapshot (board, score, moves, foundWords, RNG, tileId).
+  /// Helper counters (hints/shuffles) are preserved; undo itself consumes 1 undo.
+  bool undo() {
+    if (!canUndo || status != GameStatus.playing) return false;
+    final prev = _undoStack.removeLast();
+    _board = prev.board;
+    _score = prev.score;
+    _movesLeft = prev.movesLeft;
+    _foundWords
+      ..clear()
+      ..addAll(prev.foundWords);
+    _bestWord = prev.bestWord;
+    _bestWordScore = prev.bestWordScore;
+    _rng = SeededRandom(0)..state = prev.rngState;
+    _nextTileId = prev.nextTileId;
+    _undosLeft--;
+    return true;
+  }
+
+  void restart() {
+    _initFresh();
+  }
+}
