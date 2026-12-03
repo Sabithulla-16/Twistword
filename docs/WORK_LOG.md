@@ -208,3 +208,12 @@
 
 ### [2026-12-03 14:56] T2.7 — Letter generator + board generator
 ⏳ STARTED
+
+### [2026-12-03 14:57] T2.7 — Letter generator + board generator
+✅ DONE
+- Built: `lib/features/gameplay/engine/letter_generator.dart`, `lib/features/gameplay/engine/board_generator.dart`, `test/features/gameplay/board_generator_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (42 passed).
+- Notes: Enforces 30–45% vowel ratio, ≤ 2 rare letters, ≤ 2 flavor restricted tiles, and chapter 2+ specials.
+
+### [2026-12-03 14:57] T2.9 — Gravity + refill + dead-board guard
+⏳ STARTED
