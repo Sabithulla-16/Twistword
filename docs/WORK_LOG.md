@@ -280,3 +280,12 @@
 
 ### [2026-12-03 15:06] T3.3 — Home Screen
 ⏳ STARTED
+
+### [2026-12-03 15:08] T3.3 — Home Screen
+✅ DONE
+- Built: `lib/features/home/progress_notifier.dart`, `lib/features/home/home_screen.dart` (header with stars/coins/settings, welcome + mini tiles, Continue Playing card with seed/resume mini-grid, Daily Challenge Coming Soon, Word Collection & Achievements Coming Soon), wired `/home` in `routes.dart`, `test/features/home/home_screen_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/home/home_screen_test.dart test/widget_test.dart` (7 passed across Light/Dark and 360×640, 390×844, 412×915).
+- Notes: none
+
+### [2026-12-03 15:08] T3.4 — Level Select & T3.5 Rule Intro Modal
+⏳ STARTED
