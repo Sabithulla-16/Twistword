@@ -31,7 +31,7 @@ Legend: 🎨 = fetch the Stitch screen first · 🧠 = pure logic · 🔗 = wiri
 - [x] **T2.6 Scoring 🧠.** Letter values, length multipliers, special-tile bonus, rule adjustments. Tests.
 - [x] **T2.7 Letter generator + board generator 🧠.** Weighted seeded generator, vowel ratio, rare-letter caps, specials; initial board generation with solver validation (§9–10).
 - [x] **T2.8 Solver 🧠.** Trie-pruned DFS honoring rules; `findAll`, `bestWord`; benchmark test.
-- [ ] **T2.9 Gravity + refill + dead-board guard 🧠.** Per-tile movement records for animation; guarantees no empty cells; auto-reshuffle fallback. Tests.
+- [x] **T2.9 Gravity + refill + dead-board guard 🧠.** Per-tile movement records for animation; guarantees no empty cells; auto-reshuffle fallback. Tests.
 - [ ] **T2.10 GameEngine 🧠.** `submit()` pipeline (§7), goals, stars, helpers (hint/shuffle/undo/restart), snapshots, `SubmitResult`. Tests incl. undo determinism.
 - [ ] **T2.11 Levels data 🧠.** `assets/levels/levels.json` with the 30 levels from GAME_LOGIC_SPEC §12 + loader + validation. Test: all levels parse and all rules resolve.
 - [ ] **T2.12 Balance simulation 🧠.** Test/tool that plays every level with a greedy bot over many seeds; report completion rate & moves-used; tune goals/moves until chapter 1 ≈ 90%+, chapter 2 ≈ 80%+, chapter 3 ≈ 70%+ greedy completion while remaining non-trivial. Log the final table.

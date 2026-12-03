@@ -217,3 +217,12 @@
 
 ### [2026-12-03 14:57] T2.9 — Gravity + refill + dead-board guard
 ⏳ STARTED
+
+### [2026-12-03 14:58] T2.9 — Gravity + refill + dead-board guard
+✅ DONE
+- Built: `lib/features/gameplay/engine/board_physics.dart` (`BoardPhysics.clearGravityAndRefill`, `shuffleBoard`), `test/features/gameplay/board_physics_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (43 passed).
+- Notes: none
+
+### [2026-12-03 14:58] T2.10 — GameEngine
+⏳ STARTED
