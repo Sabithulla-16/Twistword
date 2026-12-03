@@ -1,15 +1,50 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/audio/audio_service.dart';
 import '../core/theme/app_theme.dart';
 import '../features/settings/settings_notifier.dart';
 import 'routes.dart';
 
-class TwistWordApp extends ConsumerWidget {
+class TwistWordApp extends ConsumerStatefulWidget {
   const TwistWordApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TwistWordApp> createState() => _TwistWordAppState();
+}
+
+class _TwistWordAppState extends ConsumerState<TwistWordApp>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final audio = ref.read(audioServiceProvider);
+    switch (state) {
+      case AppLifecycleState.paused:
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.detached:
+        unawaited(audio.pauseMusic());
+      case AppLifecycleState.resumed:
+        unawaited(audio.resumeMusic());
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final themeMode = ref.watch(
       settingsNotifierProvider.select((s) => s.themeMode),
     );

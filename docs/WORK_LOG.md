@@ -377,3 +377,13 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T6.4 — Background Music Fix
 ⏳ STARTED
+✅ DONE
+- Root cause found: `assets/audio/bgm.wav` was only 4.0s at 0.12 peak amplitude (played at 0.25 volume -> ~0.03 effective), `AudioService` lacked Android `AudioContext` focus/coexistence configuration, and lacked lifecycle `pause()`/`resume()` without restarting.
+- Upgraded `tool/generate_audio.py` and regenerated `assets/audio/bgm.wav` as a 64.0s seamless looping ambient progression (`2,822,444` bytes, 22050 Hz, 16-bit mono).
+- Upgraded `AudioService` (`lib/core/audio/audio_service.dart`): dedicated `AudioPlayer`s with Android `AudioContext` (`music`/`game`/`gain` for BGM, `sonification`/`game`/`none` for SFX), configurable `musicVolume = 0.40`, `pauseMusic()`/`resumeMusic()`, composable `_duckReasons` (`pause`, `tts`), and bounded `debugLog`.
+- Wired `WidgetsBindingObserver` lifecycle pause/resume in `TwistWordApp` (`lib/app/app.dart`).
+- Added unit tests in `test/core/audio/audio_haptics_test.dart`; verified `dart format .`, `flutter analyze` (0 issues), `flutter test` (99/99 passed).
+
+---
+### T6.5 — Full Offline Dictionary Meanings (WordNet)
+⏳ STARTED

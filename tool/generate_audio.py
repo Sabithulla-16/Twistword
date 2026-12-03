@@ -65,19 +65,44 @@ def main() -> None:
     )
     write_wav("level_fail.wav", concat(tone(392.0, 0.14, 0.28), tone(329.63, 0.16, 0.26), tone(261.63, 0.26, 0.24)))
 
-    # Soft 4-second looping warm chord pad (C major 9)
-    dur = 4.0
+    # Soft 64-second seamless looping ambient puzzle track (Cmaj9 -> Am9 -> Fmaj7 -> G6)
+    dur = 64.0
     n = int(SAMPLE_RATE * dur)
-    bgm = []
-    freqs = [261.63, 329.63, 392.00, 493.88]
+    chords = [
+        [261.63, 329.63, 392.00, 493.88, 587.33],  # Cmaj9
+        [220.00, 261.63, 329.63, 392.00, 493.88],  # Am9
+        [174.61, 220.00, 261.63, 329.63, 440.00],  # Fmaj7
+        [196.00, 246.94, 293.66, 329.63, 440.00],  # G6
+    ]
+    bar_dur = 4.0
+    bgm = [0.0] * n
     for i in range(n):
         t = i / SAMPLE_RATE
-        # Smooth loop envelope
-        env = 0.5 - 0.5 * math.cos(2.0 * math.pi * t / dur)
-        val = sum(math.sin(2.0 * math.pi * f * t) for f in freqs) / len(freqs)
-        bgm.append(val * 0.12 * (0.4 + 0.6 * env))
+        bar_idx = int(t / bar_dur) % len(chords)
+        next_idx = (bar_idx + 1) % len(chords)
+        bar_t = (t % bar_dur) / bar_dur
+        # Smooth crossfade in last 25% of each 4s bar for seamless transitions
+        xfade = 0.0 if bar_t < 0.75 else (bar_t - 0.75) / 0.25
+        xfade = 0.5 - 0.5 * math.cos(math.pi * xfade)
+
+        c_now = chords[bar_idx]
+        c_nxt = chords[next_idx]
+        val_now = sum(
+            math.sin(2.0 * math.pi * f * t) * (0.7 + 0.3 * math.sin(2.0 * math.pi * 0.25 * t + k))
+            for k, f in enumerate(c_now)
+        ) / len(c_now)
+        val_nxt = sum(
+            math.sin(2.0 * math.pi * f * t) * (0.7 + 0.3 * math.sin(2.0 * math.pi * 0.25 * t + k))
+            for k, f in enumerate(c_nxt)
+        ) / len(c_nxt)
+
+        # Gentle bell-like pulse on beat 0 of each bar
+        beat_env = math.exp(-3.0 * (t % bar_dur))
+        shimmer = math.sin(2.0 * math.pi * (c_now[4] * 2.0) * t) * 0.12 * beat_env
+        sample = ((1.0 - xfade) * val_now + xfade * val_nxt) * 0.48 + shimmer
+        bgm[i] = sample
     write_wav("bgm.wav", bgm)
-    print(f"Generated 9 WAV files in {OUT_DIR}")
+    print(f"Generated 9 WAV files in {OUT_DIR} (bgm.wav = {dur}s)")
 
 
 if __name__ == "__main__":

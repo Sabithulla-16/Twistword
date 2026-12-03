@@ -35,8 +35,27 @@ void main() {
 
     await audio.playSfx(SoundEffect.tap);
     await audio.startMusic();
-    await audio.setMusicDucked(true);
+    await audio.pauseMusic();
+    await audio.resumeMusic();
+    await audio.setMusicDucked(true, reason: 'pause');
+    await audio.setMusicDucked(true, reason: 'tts');
+    expect(audio.isMusicDucked, isTrue);
+    await audio.setMusicDucked(false, reason: 'pause');
+    expect(audio.isMusicDucked, isTrue);
+    await audio.setMusicDucked(false, reason: 'tts');
+    expect(audio.isMusicDucked, isFalse);
     await audio.stopMusic();
     await audio.dispose();
+  });
+
+  test('AudioService syncWithSettings respects music setting', () async {
+    var musicOn = false;
+    final audio = AudioService(
+      isSfxEnabled: () => true,
+      isMusicEnabled: () => musicOn,
+      enabled: false,
+    );
+    await audio.syncWithSettings();
+    expect(audio.isMusicPlaying, isFalse);
   });
 }
