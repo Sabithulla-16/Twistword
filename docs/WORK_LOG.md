@@ -163,3 +163,12 @@
 
 ### [2026-12-03 14:52] T2.3 — Dictionary asset + build tool
 ⏳ STARTED
+
+### [2026-12-03 14:53] T2.3 — Dictionary asset + build tool
+✅ DONE
+- Built: `tool/blocklist.txt`, `tool/build_dictionary.py` (generated `assets/dictionary/words.txt` with 80,240 filtered 3–8 letter words from ENABLE), `assets/dictionary/definitions.json`, `lib/features/gameplay/engine/dictionary.dart` (`Dictionary` + `TrieNode` + `loadInIsolate`), `test/features/gameplay/dictionary_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (27 passed).
+- Notes: none
+
+### [2026-12-03 14:53] T2.4 — Rules engine
+⏳ STARTED

@@ -25,7 +25,7 @@ Legend: 🎨 = fetch the Stitch screen first · 🧠 = pure logic · 🔗 = wiri
 
 - [x] **T2.1 Models 🧠.** `Tile`, `Position`, `Board`, `LevelDef`, `Goal`, `RuleSpec`, `GameSnapshot`, `SubmitResult`, `GameConfig`. Equatable/immutable, JSON (de)serialization for snapshots + levels.
 - [x] **T2.2 Seeded RNG 🧠.** `SeededRandom` with serializable state; tests for determinism.
-- [ ] **T2.3 Dictionary asset + build tool 🧠.** `tool/build_dictionary.*`, `tool/blocklist.txt`, produce `assets/dictionary/words.txt` (3–8 letters). `Dictionary` + `Trie` loader (isolate). Optional `definitions.json` best-effort. Tests.
+- [x] **T2.3 Dictionary asset + build tool 🧠.** `tool/build_dictionary.*`, `tool/blocklist.txt`, produce `assets/dictionary/words.txt` (3–8 letters). `Dictionary` + `Trie` loader (isolate). Optional `definitions.json` best-effort. Tests.
 - [ ] **T2.4 Rules engine 🧠.** `LevelRule` interface + all 7 MVP rules + `RuleRegistry` + combination logic + tests for each (GAME_LOGIC_SPEC §4).
 - [ ] **T2.5 Selection logic 🧠.** Adjacency (4/8-dir), path add/backtrack/validate, restricted tiles, rule `canExtend`. Tests.
 - [ ] **T2.6 Scoring 🧠.** Letter values, length multipliers, special-tile bonus, rule adjustments. Tests.
