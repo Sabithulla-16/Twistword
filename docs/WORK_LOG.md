@@ -109,3 +109,12 @@
 
 ### [2026-12-03 14:45] T1.2 — Shared widgets
 ⏳ STARTED
+
+### [2026-12-03 14:47] T1.2 — Shared widgets
+✅ DONE
+- Built: `LetterTile`, `PrimaryButton`, `SecondaryButton`, `GameCard`, `ModalContainer`, `StarRow`, `GameProgressBar`, `AppBottomNav`, `AppHeader`, `ToggleTile`, `StatChip` + barrel `widgets.dart`; widget tests in `test/shared/widgets/shared_widgets_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (12 passed in Light and Dark themes).
+- Notes: none
+
+### [2026-12-03 14:47] T1.3 — Storage layer
+⏳ STARTED
