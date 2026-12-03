@@ -1,30 +1,46 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:twistword/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:twistword/app/app.dart';
+import 'package:twistword/app/routes.dart';
+import 'package:twistword/core/storage/storage_providers.dart';
+import 'package:twistword/features/settings/settings_notifier.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('TwistWordApp boots and respects themeMode from settings', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+        child: const TwistWordApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(find.text('Splash'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    final element = tester.element(find.byType(TwistWordApp));
+    final container = ProviderScope.containerOf(element);
+    await container
+        .read(settingsNotifierProvider.notifier)
+        .setThemeMode(ThemeMode.dark);
+    await tester.pumpAndSettle();
+
+    final materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(materialApp.themeMode, ThemeMode.dark);
+
+    // Navigate through ShellRoute bottom nav
+    container.read(routerProvider).go(AppRoutes.home);
+    await tester.pumpAndSettle();
+    expect(find.text('Home'), findsAtLeastNWidgets(1));
+
+    await tester.tap(find.text('Levels'));
+    await tester.pumpAndSettle();
+    expect(find.text('Level Select'), findsOneWidget);
   });
 }

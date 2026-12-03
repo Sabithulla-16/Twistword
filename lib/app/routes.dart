@@ -1,0 +1,114 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../shared/widgets/app_bottom_nav.dart';
+
+abstract final class AppRoutes {
+  static const String splash = '/splash';
+  static const String onboarding = '/onboarding';
+  static const String home = '/home';
+  static const String levels = '/levels';
+  static const String collection = '/collection';
+  static const String settings = '/settings';
+  static const String game = '/game';
+  static const String complete = '/complete';
+  static const String failed = '/failed';
+
+  static String gameLevel(int levelId) => '/game/$levelId';
+}
+
+final routerProvider = Provider<GoRouter>((ref) {
+  return GoRouter(
+    initialLocation: AppRoutes.splash,
+    routes: [
+      GoRoute(
+        path: AppRoutes.splash,
+        builder: (context, state) => const _PlaceholderPage(title: 'Splash'),
+      ),
+      GoRoute(
+        path: AppRoutes.onboarding,
+        builder: (context, state) =>
+            const _PlaceholderPage(title: 'Onboarding'),
+      ),
+      ShellRoute(
+        builder: (context, state, child) {
+          final loc = state.matchedLocation;
+          final index = switch (loc) {
+            AppRoutes.levels => 1,
+            AppRoutes.collection => 2,
+            AppRoutes.settings => 3,
+            _ => 0,
+          };
+          return Scaffold(
+            body: child,
+            bottomNavigationBar: AppBottomNav(
+              currentIndex: index,
+              onTap: (i) {
+                switch (i) {
+                  case 0:
+                    context.go(AppRoutes.home);
+                  case 1:
+                    context.go(AppRoutes.levels);
+                  case 2:
+                    context.go(AppRoutes.collection);
+                  case 3:
+                    context.go(AppRoutes.settings);
+                }
+              },
+            ),
+          );
+        },
+        routes: [
+          GoRoute(
+            path: AppRoutes.home,
+            builder: (context, state) => const _PlaceholderPage(title: 'Home'),
+          ),
+          GoRoute(
+            path: AppRoutes.levels,
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'Level Select'),
+          ),
+          GoRoute(
+            path: AppRoutes.collection,
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'Collection'),
+          ),
+          GoRoute(
+            path: AppRoutes.settings,
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'Settings'),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '${AppRoutes.game}/:levelId',
+        builder: (context, state) {
+          final id = state.pathParameters['levelId'] ?? '1';
+          return _PlaceholderPage(title: 'Game $id');
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.complete,
+        builder: (context, state) =>
+            const _PlaceholderPage(title: 'Level Complete'),
+      ),
+      GoRoute(
+        path: AppRoutes.failed,
+        builder: (context, state) =>
+            const _PlaceholderPage(title: 'Level Failed'),
+      ),
+    ],
+  );
+});
+
+class _PlaceholderPage extends StatelessWidget {
+  const _PlaceholderPage({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(body: Center(child: Text(title)));
+  }
+}

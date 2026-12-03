@@ -127,3 +127,12 @@
 
 ### [2026-12-03 14:48] T1.4 — App shell
 ⏳ STARTED
+
+### [2026-12-03 14:49] T1.4 — App shell
+✅ DONE
+- Built: `lib/features/settings/settings_notifier.dart`, `lib/app/routes.dart` (GoRouter + ShellRoute with `AppBottomNav`), `lib/app/app.dart` (`TwistWordApp`), `lib/main.dart` (SharedPreferences + ProviderScope bootstrap), updated `test/widget_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (16 passed).
+- Notes: Temporary placeholder pages in `routes.dart` will be replaced in Phase 3.
+
+### [2026-12-03 14:49] T1.5 — Audio + haptics services
+⏳ STARTED
