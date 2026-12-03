@@ -154,3 +154,12 @@
 
 ### [2026-12-03 14:51] T2.2 — Seeded RNG
 ⏳ STARTED
+
+### [2026-12-03 14:52] T2.2 — Seeded RNG
+✅ DONE
+- Built: `lib/core/utils/seeded_random.dart` (`SeededRandom` using mulberry32 with serializable 32-bit state); `test/core/utils/seeded_random_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (25 passed).
+- Notes: none
+
+### [2026-12-03 14:52] T2.3 — Dictionary asset + build tool
+⏳ STARTED
