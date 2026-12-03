@@ -181,3 +181,12 @@
 
 ### [2026-12-03 14:54] T2.5 — Selection logic
 ⏳ STARTED
+
+### [2026-12-03 14:55] T2.5 — Selection logic
+✅ DONE
+- Built: `lib/features/gameplay/engine/selection_logic.dart` (`SelectionLogic.tapTile`, `dragEnter`, `wordFromPath`), `test/features/gameplay/selection_logic_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (36 passed).
+- Notes: none
+
+### [2026-12-03 14:55] T2.6 — Scoring
+⏳ STARTED
