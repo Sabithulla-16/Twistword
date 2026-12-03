@@ -316,3 +316,12 @@
 
 ### [2026-12-03 15:16] T3.10 & T3.11 — Settings & Collection Tab
 ⏳ STARTED
+
+### [2026-12-03 15:17] T3.10 & T3.11 — Settings & Collection Tab
+✅ DONE
+- Built: `lib/features/settings/settings_screen.dart` (SFX/Music/Vibration, Light/Dark/System theme, Definitions/Confirm Restart toggles, Reset Progress confirm modal, About/Privacy/Terms/Credits modals), `lib/features/collection/collection_screen.dart` (Coming Soon with real word count & recent words), removed `_PlaceholderPage` from `routes.dart`, `test/features/settings/settings_collection_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/settings/settings_collection_test.dart test/widget_test.dart` (4 passed).
+- Notes: Phase 3 complete.
+
+### [2026-12-03 15:17] T4.1–T4.5 — Integration & End-to-End Flow
+⏳ STARTED

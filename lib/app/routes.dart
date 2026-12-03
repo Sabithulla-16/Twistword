@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/collection/collection_screen.dart';
 import '../features/gameplay/screens/game_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/level_complete/level_complete_screen.dart';
 import '../features/level_failed/level_failed_screen.dart';
 import '../features/level_select/level_select_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../shared/widgets/app_bottom_nav.dart';
 
@@ -77,13 +79,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: AppRoutes.collection,
-            builder: (context, state) =>
-                const _PlaceholderPage(title: 'Collection'),
+            builder: (context, state) => const CollectionScreen(),
           ),
           GoRoute(
             path: AppRoutes.settings,
-            builder: (context, state) =>
-                const _PlaceholderPage(title: 'Settings'),
+            builder: (context, state) => const SettingsScreen(),
           ),
         ],
       ),
@@ -97,7 +97,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.settingsStandalone,
-        builder: (context, state) => const _PlaceholderPage(title: 'Settings'),
+        builder: (context, state) => const SettingsScreen(standalone: true),
       ),
       GoRoute(
         path: AppRoutes.complete,
@@ -110,14 +110,3 @@ final routerProvider = Provider<GoRouter>((ref) {
     ],
   );
 });
-
-class _PlaceholderPage extends StatelessWidget {
-  const _PlaceholderPage({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text(title)));
-  }
-}
