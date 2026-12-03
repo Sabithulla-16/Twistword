@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../features/gameplay/screens/game_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/level_complete/level_complete_screen.dart';
+import '../features/level_failed/level_failed_screen.dart';
 import '../features/level_select/level_select_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/splash/splash_screen.dart';
@@ -89,7 +91,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '${AppRoutes.game}/:levelId',
         builder: (context, state) {
           final id = int.tryParse(state.pathParameters['levelId'] ?? '1') ?? 1;
-          return GameScreen(levelId: id);
+          final autoHint = state.uri.queryParameters['hint'] == '1';
+          return GameScreen(levelId: id, autoHint: autoHint);
         },
       ),
       GoRoute(
@@ -98,13 +101,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.complete,
-        builder: (context, state) =>
-            const _PlaceholderPage(title: 'Level Complete'),
+        builder: (context, state) => const LevelCompleteScreen(),
       ),
       GoRoute(
         path: AppRoutes.failed,
-        builder: (context, state) =>
-            const _PlaceholderPage(title: 'Level Failed'),
+        builder: (context, state) => const LevelFailedScreen(),
       ),
     ],
   );

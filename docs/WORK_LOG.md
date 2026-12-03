@@ -307,3 +307,12 @@
 
 ### [2026-12-03 15:14] T3.8 & T3.9 — Level Complete & Level Failed
 ⏳ STARTED
+
+### [2026-12-03 15:16] T3.8 & T3.9 — Level Complete & Level Failed
+✅ DONE
+- Built: `lib/features/level_complete/level_complete_screen.dart` (animated stars, coins, score summary, single-fire persistence, next/replay/level-select), `lib/features/level_failed/level_failed_screen.dart` (encouraging progress card, rule-aware strategy tip, try again / get a hint / level select), wired in `routes.dart`, `test/features/level_complete/level_result_screens_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/level_complete/level_result_screens_test.dart` (4 passed).
+- Notes: none
+
+### [2026-12-03 15:16] T3.10 & T3.11 — Settings & Collection Tab
+⏳ STARTED

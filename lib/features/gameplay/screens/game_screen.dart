@@ -18,10 +18,16 @@ import '../widgets/word_preview_bar.dart';
 
 /// Main non-scrolling Gameplay Screen matching Stitch `06_gameplay_light/dark.html`.
 class GameScreen extends ConsumerStatefulWidget {
-  const GameScreen({super.key, required this.levelId, this.autoStart = true});
+  const GameScreen({
+    super.key,
+    required this.levelId,
+    this.autoStart = true,
+    this.autoHint = false,
+  });
 
   final int levelId;
   final bool autoStart;
+  final bool autoHint;
 
   @override
   ConsumerState<GameScreen> createState() => _GameScreenState();
@@ -39,7 +45,9 @@ class _GameScreenState extends ConsumerState<GameScreen>
     if (widget.autoStart) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        ref.read(gameControllerProvider.notifier).startLevel(widget.levelId);
+        ref
+            .read(gameControllerProvider.notifier)
+            .startLevel(widget.levelId, autoHint: widget.autoHint);
       });
     }
   }
