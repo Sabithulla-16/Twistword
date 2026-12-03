@@ -41,6 +41,6 @@ void main() {
 
     await tester.tap(find.text('Levels'));
     await tester.pumpAndSettle();
-    expect(find.text('Level Select'), findsOneWidget);
+    expect(find.text('Choose Your Level'), findsOneWidget);
   });
 }

@@ -14,6 +14,7 @@ import '../../shared/widgets/widgets.dart';
 import '../gameplay/controller/game_assets.dart';
 import '../gameplay/engine/board_generator.dart';
 import '../gameplay/models/models.dart';
+import '../rule_intro/rule_intro_modal.dart';
 import 'progress_notifier.dart';
 
 /// Main Home / Menu screen matching Stitch `03_home_light/dark.html`.
@@ -151,7 +152,18 @@ class HomeScreen extends ConsumerWidget {
                 assets: assets,
                 onPlay: () {
                   ref.read(audioServiceProvider).playSfx(SoundEffect.button);
-                  context.push(AppRoutes.gameLevel(targetLevelId));
+                  if (levelDef != null) {
+                    launchLevelWithRuleIntro(
+                      context,
+                      ref,
+                      levelDef,
+                      isResuming:
+                          activeSave != null &&
+                          activeSave.levelId == targetLevelId,
+                    );
+                  } else {
+                    context.push(AppRoutes.gameLevel(targetLevelId));
+                  }
                 },
               ),
               const SizedBox(height: AppSpacing.md),

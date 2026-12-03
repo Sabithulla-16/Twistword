@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/home/home_screen.dart';
+import '../features/level_select/level_select_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../shared/widgets/app_bottom_nav.dart';
@@ -68,8 +69,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: AppRoutes.levels,
-            builder: (context, state) =>
-                const _PlaceholderPage(title: 'Level Select'),
+            builder: (context, state) => const LevelSelectScreen(),
           ),
           GoRoute(
             path: AppRoutes.collection,

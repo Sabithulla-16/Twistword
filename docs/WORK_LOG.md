@@ -289,3 +289,12 @@
 
 ### [2026-12-03 15:08] T3.4 — Level Select & T3.5 Rule Intro Modal
 ⏳ STARTED
+
+### [2026-12-03 15:11] T3.4 — Level Select & T3.5 Rule Intro Modal
+✅ DONE
+- Built: `lib/features/rule_intro/rule_intro_modal.dart` (`RuleIntroModal`, `launchLevelWithRuleIntro`), `lib/features/level_select/level_select_screen.dart` (3 chapters, 3-col grid, Completed/Current/Locked states, shake on locked tap, auto-scroll to current), wired `/levels` in `routes.dart`, `test/features/level_select/level_select_test.dart`, `test/features/rule_intro/rule_intro_modal_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` on Level Select, Rule Intro, and widget_test (9 passed across Light/Dark and 360×640, 390×844, 412×915).
+- Notes: none
+
+### [2026-12-03 15:11] T3.6 — Game Screen
+⏳ STARTED
