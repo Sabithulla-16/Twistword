@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/audio/audio_service.dart';
+import '../../../core/dictionary/definition_repository.dart';
 import '../../../core/haptics/haptics_service.dart';
 import '../../../core/storage/game_save_repository.dart';
 import '../../../core/storage/storage_models.dart';
@@ -50,6 +51,7 @@ class GameUiState extends Equatable {
     this.lastResult,
     this.feedbackMessage,
     this.definitionToast,
+    this.activeDefinition,
     this.isCurrentWordValid = false,
     this.validityStatus = WordValidityStatus.empty,
     this.violatedRuleTitle,
@@ -77,6 +79,7 @@ class GameUiState extends Equatable {
   final SubmitResult? lastResult;
   final String? feedbackMessage;
   final String? definitionToast;
+  final WordDefinition? activeDefinition;
   final bool isCurrentWordValid;
   final WordValidityStatus validityStatus;
   final String? violatedRuleTitle;
@@ -113,6 +116,7 @@ class GameUiState extends Equatable {
     bool clearFeedback = false,
     String? definitionToast,
     bool clearDefinition = false,
+    WordDefinition? activeDefinition,
     bool? isCurrentWordValid,
     WordValidityStatus? validityStatus,
     String? violatedRuleTitle,
@@ -145,6 +149,9 @@ class GameUiState extends Equatable {
       definitionToast: clearDefinition
           ? null
           : (definitionToast ?? this.definitionToast),
+      activeDefinition: clearDefinition
+          ? null
+          : (activeDefinition ?? this.activeDefinition),
       isCurrentWordValid: isCurrentWordValid ?? this.isCurrentWordValid,
       validityStatus: validityStatus ?? this.validityStatus,
       violatedRuleTitle: clearViolatedRule
@@ -176,6 +183,7 @@ class GameUiState extends Equatable {
     lastResult,
     feedbackMessage,
     definitionToast,
+    activeDefinition,
     isCurrentWordValid,
     validityStatus,
     violatedRuleTitle,
@@ -188,9 +196,13 @@ class GameController extends Notifier<GameUiState> {
   GameEngine? _engine;
   Dictionary? _dictionary;
   Future<void> Function(Duration)? _delayOverride;
+  Timer? _definitionTimer;
 
   @override
-  GameUiState build() => const GameUiState();
+  GameUiState build() {
+    ref.onDispose(() => _definitionTimer?.cancel());
+    return const GameUiState();
+  }
 
   /// Allows tests to inject a fast/zero delay for animation locking.
   void setDelayOverride(Future<void> Function(Duration)? fn) {
@@ -325,6 +337,10 @@ class GameController extends Notifier<GameUiState> {
       }
     }
 
+    if (path.isNotEmpty && state.activeDefinition != null) {
+      _definitionTimer?.cancel();
+    }
+
     state = state.copyWith(
       selectedPath: List.unmodifiable(path),
       hintPath: const [],
@@ -334,7 +350,14 @@ class GameController extends Notifier<GameUiState> {
       clearViolatedRule: result.violatedRuleTitle == null,
       potentialScore: result.potentialScore,
       clearFeedback: true,
+      clearDefinition: path.isNotEmpty,
     );
+  }
+
+  void dismissDefinition() {
+    _definitionTimer?.cancel();
+    if (state.activeDefinition == null && state.definitionToast == null) return;
+    state = state.copyWith(clearDefinition: true);
   }
 
   Future<void> submit() async {
@@ -371,12 +394,27 @@ class GameController extends Notifier<GameUiState> {
     _audio.playSfx(SoundEffect.valid);
     _haptics.light();
 
+    _definitionTimer?.cancel();
+    WordDefinition? activeDef;
     String? defToast;
     if (ref.read(settingsNotifierProvider).showDefinitions) {
-      final def = _dictionary?.definitionOf(result.word);
-      if (def != null) {
-        defToast = '${result.word}: $def';
+      final repo = ref.read(definitionRepositoryProvider);
+      if (repo.isLoaded) {
+        activeDef = repo.lookupOrFallback(result.word);
+      } else {
+        final legacy = _dictionary?.definitionOf(result.word);
+        activeDef = WordDefinition(
+          word: result.word.toUpperCase(),
+          pos: 'word',
+          meaning: legacy ?? 'A valid English word.',
+        );
       }
+      defToast = '${activeDef.word}: ${activeDef.meaning}';
+      _definitionTimer = Timer(const Duration(seconds: 8), () {
+        if (state.activeDefinition?.word == activeDef?.word) {
+          dismissDefinition();
+        }
+      });
     }
 
     state = state.copyWith(
@@ -400,7 +438,8 @@ class GameController extends Notifier<GameUiState> {
           ? 'No moves, board reshuffled!'
           : '+${result.wordScore}',
       definitionToast: defToast,
-      clearDefinition: defToast == null,
+      activeDefinition: activeDef,
+      clearDefinition: activeDef == null,
     );
 
     await _wait(AppMotion.tileShift);

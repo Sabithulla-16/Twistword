@@ -3,10 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/routes.dart';
-import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/colors.dart';
 import '../../pause/pause_modal.dart';
 import '../../rule_intro/rule_intro_modal.dart';
 import '../controller/game_controller.dart';
@@ -14,6 +11,7 @@ import '../models/models.dart';
 import '../widgets/game_action_row.dart';
 import '../widgets/game_board_widget.dart';
 import '../widgets/game_header_bar.dart';
+import '../widgets/meaning_card.dart';
 import '../widgets/word_preview_bar.dart';
 
 /// Main non-scrolling Gameplay Screen matching Stitch `06_gameplay_light/dark.html`.
@@ -104,7 +102,6 @@ class _GameScreenState extends ConsumerState<GameScreen>
 
   @override
   Widget build(BuildContext context) {
-    final c = context.twistColors;
     final state = ref.watch(gameControllerProvider);
 
     ref.listen<ControllerPhase>(gameControllerProvider.select((s) => s.phase), (
@@ -163,31 +160,17 @@ class _GameScreenState extends ConsumerState<GameScreen>
                       ),
                       const SizedBox(height: AppSpacing.xs),
 
-                      // Definition toast if present
-                      if (state.definitionToast != null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                          child: Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.sm + 2,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: c.completed,
-                              borderRadius: AppRadius.mdAll,
-                            ),
-                            child: Text(
-                              state.definitionToast!,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              textAlign: TextAlign.center,
-                              style: AppTextStyles.labelSm.copyWith(
-                                color: c.onCompleted,
-                              ),
-                            ),
-                          ),
-                        ),
+                      // Reserved fixed-height meaning card slot (no layout shift)
+                      MeaningCardSlot(
+                        definition: state.activeDefinition,
+                        visible:
+                            state.phase == ControllerPhase.playing ||
+                            state.phase == ControllerPhase.animating,
+                        onDismiss: () => ref
+                            .read(gameControllerProvider.notifier)
+                            .dismissDefinition(),
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
 
                       // 6x6 Letter Grid gets highest priority
                       Expanded(

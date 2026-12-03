@@ -397,3 +397,12 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T6.6 — Meaning Card During Gameplay
 ⏳ STARTED
+✅ DONE
+- Created `MeaningCardSlot` (`lib/features/gameplay/widgets/meaning_card.dart`) with fixed `68.0` reserved height (zero board layout shift), bold word, POS chip, 2-line meaning, speaker icon button, dismiss `X`, and modal visibility gating.
+- Wired `activeDefinition` and 8-second auto-hide timer into `GameController` (`lib/features/gameplay/controller/game_controller.dart`), clearing immediately on new selection or dismiss, and using `DefinitionRepository.lookupOrFallback`.
+- Replaced the conditional toast in `GameScreen` with `MeaningCardSlot`; verified no overflow/scrolling at 360×640, 390×844, 412×915 in light and dark themes.
+- Added `test/features/gameplay/meaning_card_test.dart`; verified `dart format .`, `flutter analyze` (0 issues), `flutter test` (101/101 passed).
+
+---
+### T6.7 — Voice Reading (TTS)
+⏳ STARTED
