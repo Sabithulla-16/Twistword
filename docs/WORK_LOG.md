@@ -271,3 +271,12 @@
 
 ### [2026-12-03 15:04] T3.2 — Onboarding
 ⏳ STARTED
+
+### [2026-12-03 15:06] T3.2 — Onboarding
+✅ DONE
+- Built: `lib/features/onboarding/onboarding_screen.dart` (3-page PageView with Flutter-drawn tile/rule/gravity illustrations, dots, Skip, Next, Let's Play), wired `/onboarding` in `lib/app/routes.dart`, `test/features/onboarding/onboarding_screen_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/onboarding/onboarding_screen_test.dart` (7 passed).
+- Notes: none
+
+### [2026-12-03 15:06] T3.3 — Home Screen
+⏳ STARTED
