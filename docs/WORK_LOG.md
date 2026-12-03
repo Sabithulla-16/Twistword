@@ -118,3 +118,12 @@
 
 ### [2026-12-03 14:47] T1.3 — Storage layer
 ⏳ STARTED
+
+### [2026-12-03 14:48] T1.3 — Storage layer
+✅ DONE
+- Built: `storage_models.dart` (versioned JSON `AppSaveData`, `AppSettings`, `PlayerProgress`, `LevelProgress`, `PlayerStats`, `ActiveGameSave`), `app_storage_store.dart`, `settings_repository.dart`, `progress_repository.dart`, `game_save_repository.dart`, `storage_providers.dart`; unit tests in `test/core/storage/storage_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (16 passed).
+- Notes: none
+
+### [2026-12-03 14:48] T1.4 — App shell
+⏳ STARTED
