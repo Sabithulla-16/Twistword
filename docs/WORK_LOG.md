@@ -262,3 +262,12 @@
 
 ### [2026-12-03 15:02] T3.1 — Splash Screen
 ⏳ STARTED
+
+### [2026-12-03 15:04] T3.1 — Splash Screen
+✅ DONE
+- Built: `lib/features/splash/splash_screen.dart` (Stitch floating tiles + arcs + TwistWord wordmark + loading bar, isolate dictionary build, levels load, audio sync, Retry on error), wired `/splash` in `lib/app/routes.dart`, `test/features/splash/splash_screen_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/splash/splash_screen_test.dart test/widget_test.dart` (8 passed).
+- Notes: none
+
+### [2026-12-03 15:04] T3.2 — Onboarding
+⏳ STARTED

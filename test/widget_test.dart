@@ -20,16 +20,16 @@ void main() {
         child: const TwistWordApp(),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text('Splash'), findsOneWidget);
+    expect(find.text('TwistWord'), findsOneWidget);
 
     final element = tester.element(find.byType(TwistWordApp));
     final container = ProviderScope.containerOf(element);
     await container
         .read(settingsNotifierProvider.notifier)
         .setThemeMode(ThemeMode.dark);
-    await tester.pumpAndSettle();
+    await tester.pump();
 
     final materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(materialApp.themeMode, ThemeMode.dark);
