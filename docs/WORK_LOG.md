@@ -145,3 +145,12 @@
 
 ### [2026-12-03 14:50] T2.1 — Models (pure Dart)
 ⏳ STARTED
+
+### [2026-12-03 14:51] T2.1 — Models (pure Dart)
+✅ DONE
+- Built: `game_config.dart`, `tile.dart`, `board.dart`, `level_def.dart`, `game_snapshot.dart`, `submit_result.dart`, `models.dart`; unit tests in `test/features/gameplay/models_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (22 passed).
+- Notes: Pure Dart models with zero Flutter imports.
+
+### [2026-12-03 14:51] T2.2 — Seeded RNG
+⏳ STARTED
