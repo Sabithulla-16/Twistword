@@ -1,0 +1,305 @@
+# TwistWord — GAME LOGIC SPEC
+
+Exact algorithms and data for the pure-Dart engine (`lib/features/gameplay/engine/` + `models/`). No Flutter imports in this layer. All numbers below live in one `GameConfig` class so they can be tuned.
+
+---
+
+## 1. Core models
+
+```dart
+enum TileState { normal, selected, restricted, special }   // valid/invalid are transient UI feedback, not stored state
+
+class Tile {
+  final int id;          // unique per tile instance (stable across gravity, used for animation keys)
+  final String letter;   // single uppercase A-Z
+  final bool special;    // peach highlight tile (bonus), see §8
+}
+
+class Position { final int row, col; }   // row 0 = top, col 0 = left
+
+class Board {                              // 6x6 default
+  final int rows, cols;
+  final List<List<Tile?>> cells;           // null = empty (only transiently during clear/gravity)
+}
+
+class GameSnapshot {                       // everything needed for undo
+  Board board; int score; int movesLeft; List<String> foundWords;
+  int rngState; int nextTileId; int hintsLeft, shufflesLeft, undosLeft;
+}
+```
+
+Level definition (data, not code):
+
+```dart
+class LevelDef {
+  final int id;                 // 1..30 (global)
+  final int chapter;            // 1..3
+  final String? introRuleId;    // set if this level introduces a NEW rule → show Rule Intro popup
+  final List<RuleSpec> rules;   // 0..n rules active (RuleSpec = id + params)
+  final Goal goal;              // see §6
+  final int maxMoves;
+  final int seed;               // deterministic board generation
+  final int gridSize;           // 6 for MVP
+}
+```
+
+Levels live in `assets/levels/levels.json` (or a Dart const list) and are validated at startup in debug.
+
+---
+
+## 2. Dictionary
+
+- Source: open word list (ENABLE or similar). Build script `tool/build_dictionary.dart` (or `.py`) produces `assets/dictionary/words.txt`.
+- Filter: lowercase `a–z` only, length **3–8**, one word per line, sorted.
+- Remove offensive words with `tool/blocklist.txt` (slurs, explicit terms). Keep the blocklist file in the repo.
+- Load in an isolate at splash → build a **Trie** (`Map<int, TrieNode>` or array children) → expose `Dictionary.contains(word)` and `Trie` for the solver.
+- Optional definitions: `assets/dictionary/definitions.json` (word → short meaning). Best-effort: if a definition is missing, show nothing. Controlled by the "Show Word Definitions" setting.
+- Max selectable word length = 8 (= dictionary max).
+
+---
+
+## 3. Selection & adjacency
+
+- **Adjacency:** default 8-direction. If the `NoDiagonal` rule is active → 4-direction only.
+- A path is a list of positions, each adjacent to the previous, **no tile used twice**.
+- **Tap** an unselected adjacent tile → append. **Tap the last selected tile** → remove it (backtrack). **Tap a non-adjacent tile** → ignore (light haptic + tiny shake). **Tap the first tile of a path ≥ 2** → ignore.
+- **Drag**: pointer moves over tiles; entering an adjacent unselected tile appends; entering the previous tile (second to last) backtracks. Use a hit radius ~60% of the tile to avoid diagonal mis-triggers. Releasing does NOT submit.
+- **Restricted tiles** (e.g. letter E under NoLetter-E) cannot be selected: ignore the tap, play a soft "blocked" feedback.
+- Rules may further restrict *next-tile validity* via `canExtend` (e.g. DownwardOnly).
+- Word preview shows the letters + the **potential score** (§5) live, even if the word isn't valid yet (show potential only when the word is valid; otherwise show "—").
+- A "clear selection" control (✕ on the preview) empties the path.
+
+---
+
+## 4. Rule engine
+
+```dart
+abstract class LevelRule {
+  String get id;
+  String get title;            // "NO LETTER E"
+  String get description;      // one-sentence explanation
+  String get validExample;     // "STAR"
+  String get invalidExample;   // "TREE"
+  bool isTileRestricted(Tile t, Board b)            => false;   // muted & unselectable
+  bool canExtend(List<Position> path, Position next, Board b) => true; // path-level constraint
+  bool isWordAllowed(String word)                   => true;    // word-level constraint (checked on submit, and live)
+  int  adjustScore(String word, int score)          => score;   // optional modifier
+  bool get disablesDiagonals                        => false;
+}
+```
+
+A level's effective validity = **ALL** active rules pass (logical AND). `RuleRegistry` maps `id → factory(params)`. Adding a rule = one new file + one registry line + (optionally) a level using it.
+
+### MVP rule catalog
+
+| Rule id | Params | Behaviour | Title shown |
+|---|---|---|---|
+| `no_letter` | `letter` | Tiles with that letter are restricted; words containing it are invalid. | NO LETTER E |
+| `min_length` | `n` | Words shorter than n are invalid. | MIN LENGTH 4 |
+| `exact_length` | `n` | Only words of exactly n letters are valid. | EXACTLY 5 LETTERS |
+| `downward_only` | – | Each next tile must be in a **strictly lower row** than the previous (row+1) and adjacent (diagonal-down allowed unless NoDiagonal also active). Max word length therefore ≤ grid rows. | DOWNWARD ONLY |
+| `no_diagonal` | – | 4-direction adjacency only. | NO DIAGONALS |
+| `min_vowels` | `n` | Word needs ≥ n vowels (A E I O U). | AT LEAST 2 VOWELS |
+| `must_contain` | `letter` | Word must contain that letter. | MUST USE "R" |
+
+Combos (chapter 3) simply list 2 rules. Make sure the Rule Banner can show multiple rules (stack/chips) and the Rule Intro popup can show multiple.
+
+**Rule Intro popup** shows when `LevelDef.introRuleId != null` **and** the player hasn't seen that rule intro yet (persist `seenRuleIntros` set). It does NOT show on replays unless the level is the first time for that rule. Provide an info (ⓘ) button on the Game Screen rule banner to re-open the rule explanation any time.
+
+---
+
+## 5. Scoring
+
+```
+base      = sum(letterValue[c]) * GameConfig.letterScale          // letterScale = 5
+lengthMul = {3: 1.0, 4: 1.5, 5: 2.0, 6: 3.0, 7: 4.0, 8: 5.0}
+score     = round(base * lengthMul[len])
+score     = rule.adjustScore(...)  for each active rule (default no change)
+```
+
+Letter values (Scrabble-like): A1 B3 C3 D2 E1 F4 G2 H4 I1 J8 K5 L1 M3 N1 O1 P3 Q10 R1 S1 T1 U1 V4 W4 X8 Y4 Z10.
+
+Example: `STAR` = (1+1+1+1)=4 ×5 = 20 × 1.5 = **30**.
+
+**Special (peach) tile:** a word containing a special tile gets **+50% score** (applied after length multiplier). Specials are placed at generation (0–2 per board) and on refill with probability `specialChance = 0.04` (only from chapter 2 onward; chapter 1 has none).
+
+---
+
+## 6. Goals, moves, stars
+
+```dart
+sealed class Goal { }
+class ScoreGoal(int target)
+class WordsGoal(int count, {int minLength = 3})
+class CombinedGoal(int targetScore, int wordCount)
+```
+
+- **A move = one valid word submission.** Invalid words, rule violations and already-found words **do not** consume a move.
+- A word can only be found **once per level** (duplicate → "Already found" feedback, no move used).
+- Level **completes immediately** when the goal is met (after the animations of that submission finish).
+- Level **fails** when `movesLeft == 0` and the goal isn't met.
+- **Stars (on completion):** 3★ if `movesLeft >= ceil(maxMoves * 0.5)`; 2★ if `movesLeft >= ceil(maxMoves * 0.25)`; else 1★. Show the 3-star progress indicator in the header live, based on the moves left (stars drop as moves are used), so players see what they're playing for.
+- Best stars per level only ever increase. Best score keeps the max.
+- **Coins:** on completion award `10 × starsEarned` the first time a star tier is reached for that level (pay only the improvement over previous best). Coins are cosmetic in the MVP (displayed on Home and Level Complete). The **Home "star currency"** = total stars earned.
+
+---
+
+## 7. Submit pipeline (single, deterministic function)
+
+`GameEngine.submit()`:
+
+1. Path length ≥ 3? else → `invalid(tooShort)`.
+2. Build word string. All active rules `isWordAllowed`? else → `invalid(ruleViolation, ruleId)`.
+3. `dictionary.contains(word)`? else → `invalid(notAWord)`.
+4. Already in `foundWords`? else → `invalid(duplicate)`.
+5. Push **snapshot** to undo stack (before mutating).
+6. Compute score; `score += s`; `movesLeft -= 1`; add word to `foundWords`; track best word.
+7. Remove used tiles (set cells to null).
+8. **Gravity:** for each column, tiles fall down to fill gaps (stable order preserved). Record per-tile movement list `(tileId, from, to)` for animations.
+9. **Refill:** for each column, fill the empty top cells with new tiles from `LetterGenerator` (seeded, §9). Record spawn list for animations.
+10. **Dead-board guard:** run the solver on the new board under current rules; if fewer than `minPlayableWords` (=3) valid words are available, redo the refill with the next RNG draws (max 10 tries); if still dead → `autoShuffle` the board letters (free, flagged in result so UI can show a toast "No moves, board reshuffled").
+11. Evaluate goal: if met → `completed`; else if `movesLeft == 0` → `failed`; else → `playing`.
+12. Return a `SubmitResult` containing: status, wordScore, cleared positions, gravity moves, spawns, goal/fail state, flags (reshuffled, usedSpecial). The UI animates from this result; the engine state is already final.
+
+---
+
+## 8. Helpers
+
+- **Hint:** run solver, pick the **highest-scoring** valid word not in `foundWords`; auto-select its path with a pulsing highlight (does NOT submit and does not use a move). Limit **3 per level**. If no word exists (shouldn't happen) → toast.
+- **Shuffle:** permute the existing letters/tiles randomly (seeded RNG), ensure result has ≥ `minPlayableWords` words (retry up to 20 times). Limit **2 per level**. Doesn't consume a move. Clears the current selection.
+- **Undo:** pop the last snapshot (restores board, score, moves, found words, RNG state, tile id counter). Limit **3 per level**; doesn't restore helper counters (undo itself consumes one undo). Disabled when the stack is empty.
+- Buttons show remaining counts as small badges. A disabled button state when 0 left.
+- **Restart:** resets to the level's initial state (same seed → identical starting board).
+
+---
+
+## 9. Deterministic randomness
+
+- Implement a tiny serializable PRNG (e.g. **mulberry32** or xorshift32) in `core/utils/seeded_random.dart`. `state` is a single int, so snapshots can store/restore it. **Don't use `dart:math Random` in the engine.**
+- `LetterGenerator`: weighted by English letter frequency (E 12.7, T 9.1, A 8.2, O 7.5, I 7.0, N 6.7, S 6.3, H 6.1, R 6.0, D 4.3, L 4.0, U 2.8, C 2.8, M 2.4, W 2.4, F 2.2, G 2.0, Y 2.0, P 1.9, B 1.5, V 1.0, K 0.8, J 0.15, X 0.15, Q 0.1, Z 0.07). **Q is always generated as part of nothing special: treat "Q" as a normal tile, but cap Q/J/X/Z to at most 2 on the board.** Reduce the weight of any letter restricted by `no_letter` to ~0 for *generated* tiles (so the board isn't full of dead tiles), but allow ≤ 2 restricted tiles for flavour at level start so the "restricted" visual appears.
+- Guarantee vowel ratio on the board between 30% and 45% (re-draw otherwise).
+
+---
+
+## 10. Initial board generation (per level)
+
+```
+generateBoard(levelDef):
+  rng = SeededRandom(levelDef.seed)
+  for attempt in 0..50:
+     board = fill grid via LetterGenerator(rng)
+     apply vowel ratio + rare-letter caps
+     words = solver.findAll(board, rules)
+     if words.length >= minWords(level) && maxWordScore(words) >= someFraction of goal:
+         return board
+  fallback: best attempt seen
+```
+
+`minWords(level)` ≥ 12 for chapter 1, ≥ 8 for later chapters/rules with heavy restrictions. **Solvability check (at build/test time):** a test iterates all 30 levels and asserts that a greedy solver (always play the best available word) can complete the goal within `maxMoves` in most seeds — and that the goal is **not** trivially reachable in half the moves. Use this test to tune `target`/`maxMoves` in `levels.json`, and log final tuning results.
+
+---
+
+## 11. Solver
+
+- Input: board, rules, trie. Output: all valid words with their paths (or best/first N).
+- DFS from each cell, extend through allowed neighbours (adjacency + `canExtend` + restricted tiles), prune using trie prefix existence, stop at length 8 (or rule max).
+- Dedupe by word string (keep highest-scoring path).
+- Must run < ~150 ms for a 6×6 board on mid-range Android in an isolate; benchmark in a test with a generous bound on desktop.
+
+---
+
+## 12. Level plan (30 levels, 3 chapters) — starting values, tune with the solver test
+
+Chapter 1 — **Word Beginnings** (levels 1–10). Chapter 2 — **Twist Tinkerer** (11–20). Chapter 3 — **Rule Benders** (21–30). Chapters unlock when the previous chapter's last level is completed (levels unlock sequentially).
+
+| # | Rules | Goal | Moves | Intro rule? |
+|---|---|---|---|---|
+| 1 | – | Score 100 | 8 | – |
+| 2 | – | Score 150 | 8 | – |
+| 3 | min_length 4 | Score 150 | 8 | ✅ min_length |
+| 4 | min_length 4 | Score 200 | 8 | |
+| 5 | no_letter E | Score 150 | 8 | ✅ no_letter |
+| 6 | no_letter E | Score 200 | 8 | |
+| 7 | no_diagonal | Score 200 | 8 | ✅ no_diagonal |
+| 8 | no_diagonal | Words 6 | 8 | |
+| 9 | no_letter A | Score 220 | 8 | ✅ (new letter) |
+| 10 | no_letter E + min_length 4 (boss) | Score 250 | 9 | ✅ combo |
+| 11 | downward_only | Score 120 | 9 | ✅ downward_only |
+| 12 | downward_only | Words 6 | 9 | |
+| 13 | min_vowels 2 | Score 220 | 8 | ✅ min_vowels |
+| 14 | min_vowels 2 | Words 7 | 8 | |
+| 15 | exact_length 5 | Score 200 | 9 | ✅ exact_length |
+| 16 | exact_length 5 | Words 5 | 9 | |
+| 17 | must_contain R | Score 220 | 9 | ✅ must_contain |
+| 18 | must_contain S | Score 240 | 9 | |
+| 19 | no_letter T | Score 260 | 9 | ✅ (new letter) |
+| 20 | downward_only + no_diagonal (boss) | Score 150 | 10 | ✅ combo |
+| 21 | no_letter E + no_diagonal | Score 260 | 9 | ✅ combo |
+| 22 | min_length 5 + no_letter S | Score 280 | 9 | ✅ combo |
+| 23 | must_contain A + min_vowels 2 | Combined 250 + 6 words | 9 | ✅ combo |
+| 24 | exact_length 4 + no_diagonal | Words 8 | 10 | ✅ combo |
+| 25 | downward_only + min_vowels 2 | Score 140 | 10 | ✅ combo |
+| 26 | no_letter E + must_contain R | Score 280 | 9 | ✅ combo |
+| 27 | exact_length 5 + must_contain T | Words 6 | 10 | ✅ combo |
+| 28 | no_diagonal + min_length 4 + no_letter A | Score 300 | 10 | ✅ triple |
+| 29 | downward_only + no_letter E | Score 160 | 10 | ✅ combo |
+| 30 | no_letter E + no_diagonal + min_vowels 2 (final boss) | Combined 320 + 7 words | 11 | ✅ triple |
+
+Level seeds: `seed = 1000 + levelId * 7919`.
+
+---
+
+## 13. Persistence schema (versioned JSON in `shared_preferences`)
+
+```json
+{
+  "version": 1,
+  "onboardingDone": false,
+  "settings": {
+    "sfx": true, "music": true, "vibration": true,
+    "themeMode": "system", "showDefinitions": true, "confirmRestart": true
+  },
+  "progress": {
+    "highestUnlockedLevel": 1,
+    "levels": { "1": { "stars": 3, "bestScore": 180, "completedAt": "ISO" } },
+    "totalStars": 0, "coins": 0,
+    "seenRuleIntros": ["no_letter"],
+    "wordCollection": ["star", "stone"],
+    "stats": { "wordsFound": 0, "bestWord": "", "bestWordScore": 0, "levelsCompleted": 0 }
+  }
+}
+```
+
+- Writes are debounced/atomic; failures are caught and logged. Corrupt/unknown version → migrate or fall back to defaults without crashing.
+- **In-progress game save:** persist the current level's snapshot on every move and when the app is backgrounded, so killing the app and relaunching offers **resume** (Home "Continue" card resumes the in-progress level; otherwise starts the highest unlocked level). Clear it on complete/fail/restart.
+- **Reset Game Progress** wipes progress/stats/in-progress save but keeps settings; requires a confirm dialog.
+- The `wordCollection` list powers a future Collection screen; in MVP it just accumulates and the Collection tab shows a "Coming Soon" state with a count of words found.
+
+---
+
+## 14. Game-flow state machine (controller)
+
+```
+idle → loading → playing ⇄ animating → (completed | failed)
+playing → paused → playing
+any → disposed
+```
+
+- `animating` locks input. The controller exposes `status`, `board`, `selectedPath`, `score`, `movesLeft`, `foundWords`, `lastResult` (for transient feedback), `helpers` counters, `stars preview`.
+- Pause = stop accepting input, show Pause modal. App lifecycle `paused` → auto-open Pause + save snapshot.
+- Back button on Game Screen = opens Pause modal (never exits directly).
+
+---
+
+## 15. Required unit tests (minimum)
+
+- Adjacency 4/8-dir; path validation; backtracking.
+- Each rule: restriction, word validity, `canExtend` edge cases (esp. downward_only and combos).
+- Scoring table + special tile bonus + rounding.
+- Gravity & refill: no nulls left, tile ids stable, column order preserved.
+- Submit pipeline: invalid word doesn't consume a move; duplicate rejected; completion/fail transitions; star thresholds.
+- Undo restores exact state incl. RNG (replay after undo gives identical refill).
+- Determinism: same seed → identical initial board and identical sequence.
+- Solver finds known words on a crafted board; respects rules; time bound.
+- Persistence: round-trip, corrupt data fallback, reset.
+- All 30 levels: boards generate, have ≥ `minWords`, goals reachable by greedy solver within `maxMoves` for ≥ 80% of simulated plays.
