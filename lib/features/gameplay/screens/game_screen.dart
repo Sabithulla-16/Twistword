@@ -1,0 +1,235 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../app/routes.dart';
+import '../../../core/theme/app_radius.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_text_styles.dart';
+import '../../../core/theme/colors.dart';
+import '../../pause/pause_modal.dart';
+import '../../rule_intro/rule_intro_modal.dart';
+import '../controller/game_controller.dart';
+import '../models/models.dart';
+import '../widgets/game_action_row.dart';
+import '../widgets/game_board_widget.dart';
+import '../widgets/game_header_bar.dart';
+import '../widgets/word_preview_bar.dart';
+
+/// Main non-scrolling Gameplay Screen matching Stitch `06_gameplay_light/dark.html`.
+class GameScreen extends ConsumerStatefulWidget {
+  const GameScreen({super.key, required this.levelId, this.autoStart = true});
+
+  final int levelId;
+  final bool autoStart;
+
+  @override
+  ConsumerState<GameScreen> createState() => _GameScreenState();
+}
+
+class _GameScreenState extends ConsumerState<GameScreen>
+    with WidgetsBindingObserver {
+  bool _pauseDialogOpen = false;
+  bool _navigatedResult = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    if (widget.autoStart) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ref.read(gameControllerProvider.notifier).startLevel(widget.levelId);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive) {
+      final ctrl = ref.read(gameControllerProvider.notifier);
+      ctrl.saveSnapshotNow();
+      if (state == AppLifecycleState.paused) {
+        _openPauseModal();
+      }
+    }
+  }
+
+  Future<void> _openPauseModal() async {
+    if (_pauseDialogOpen || !mounted) return;
+    final phase = ref.read(gameControllerProvider).phase;
+    if (phase != ControllerPhase.playing && phase != ControllerPhase.paused) {
+      return;
+    }
+    _pauseDialogOpen = true;
+    ref.read(gameControllerProvider.notifier).pause();
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.transparent,
+      builder: (_) => const PauseModal(),
+    );
+    _pauseDialogOpen = false;
+  }
+
+  Future<void> _openRuleInfo() async {
+    final level = ref.read(gameControllerProvider).level;
+    if (level == null || level.rules.isEmpty) return;
+    await showDialog<bool>(
+      context: context,
+      barrierDismissible: true,
+      barrierColor: Colors.transparent,
+      builder: (_) => RuleIntroModal(
+        level: level,
+        primaryLabel: 'GOT IT',
+        secondaryLabel: 'Close',
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.twistColors;
+    final state = ref.watch(gameControllerProvider);
+
+    ref.listen<ControllerPhase>(gameControllerProvider.select((s) => s.phase), (
+      prev,
+      next,
+    ) {
+      if (!mounted || _navigatedResult) return;
+      if (next == ControllerPhase.completed) {
+        _navigatedResult = true;
+        context.go(AppRoutes.complete);
+      } else if (next == ControllerPhase.failed) {
+        _navigatedResult = true;
+        context.go(AppRoutes.failed);
+      }
+    });
+
+    final level = state.level;
+    final board = state.board;
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) {
+          _openPauseModal();
+        }
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: (level == null || board == null)
+              ? const Center(child: CircularProgressIndicator())
+              : Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.sm,
+                  ),
+                  child: Column(
+                    children: [
+                      GameHeaderBar(
+                        level: level,
+                        rules: state.rules,
+                        score: state.score,
+                        movesLeft: state.movesLeft,
+                        foundWordsCount: state.foundWords.length,
+                        foundQualifyingWordsCount: state.foundWords
+                            .where(
+                              (w) =>
+                                  w.length >=
+                                  (level.goal is WordsGoal
+                                      ? (level.goal as WordsGoal).minLength
+                                      : 3),
+                            )
+                            .length,
+                        starsPreview: state.starsPreview,
+                        onPause: _openPauseModal,
+                        onRuleInfo: _openRuleInfo,
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+
+                      // Definition toast if present
+                      if (state.definitionToast != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                          child: Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.sm + 2,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: c.completed,
+                              borderRadius: AppRadius.mdAll,
+                            ),
+                            child: Text(
+                              state.definitionToast!,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
+                              style: AppTextStyles.labelSm.copyWith(
+                                color: c.onCompleted,
+                              ),
+                            ),
+                          ),
+                        ),
+
+                      // 6x6 Letter Grid gets highest priority
+                      Expanded(
+                        child: GameBoardWidget(
+                          board: board,
+                          rules: state.rules,
+                          selectedPath: state.selectedPath,
+                          hintPath: state.hintPath,
+                          locked: state.phase != ControllerPhase.playing,
+                          onTapTile: (pos) => ref
+                              .read(gameControllerProvider.notifier)
+                              .selectTile(pos),
+                          onDragEnter: (pos) => ref
+                              .read(gameControllerProvider.notifier)
+                              .dragEnter(pos),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+
+                      WordPreviewBar(
+                        word: state.currentWord,
+                        potentialScore: state.potentialScore,
+                        isValid: state.isCurrentWordValid,
+                        feedbackMessage: state.feedbackMessage,
+                        onClear: () => ref
+                            .read(gameControllerProvider.notifier)
+                            .clearSelection(),
+                        onSubmit: () =>
+                            ref.read(gameControllerProvider.notifier).submit(),
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+
+                      GameActionRow(
+                        hintsLeft: state.hintsLeft,
+                        shufflesLeft: state.shufflesLeft,
+                        undosLeft: state.undosLeft,
+                        canUndo: state.canUndo,
+                        locked: state.phase != ControllerPhase.playing,
+                        onHint: () =>
+                            ref.read(gameControllerProvider.notifier).hint(),
+                        onShuffle: () =>
+                            ref.read(gameControllerProvider.notifier).shuffle(),
+                        onUndo: () =>
+                            ref.read(gameControllerProvider.notifier).undo(),
+                      ),
+                    ],
+                  ),
+                ),
+        ),
+      ),
+    );
+  }
+}

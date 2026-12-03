@@ -298,3 +298,12 @@
 
 ### [2026-12-03 15:11] T3.6 — Game Screen
 ⏳ STARTED
+
+### [2026-12-03 15:14] T3.6 & T3.7 — Game Screen & Pause Modal
+✅ DONE
+- Built: `game_board_widget.dart` (tap+drag, path painter, AnimatedPositioned gravity, restricted/special/hinted states), `game_header_bar.dart` (pause, level, live stars, rule banner with ⓘ, all 3 goal types, low-moves warning), `word_preview_bar.dart`, `game_action_row.dart`, `game_screen.dart` (non-scrolling, PopScope, lifecycle pause/autosave, definition toast), `pause_modal.dart`, wired in `routes.dart`, `test/features/gameplay/game_screen_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/gameplay/game_screen_test.dart` (7 passed across Light/Dark and 360×640, 390×844, 412×915).
+- Notes: none
+
+### [2026-12-03 15:14] T3.8 & T3.9 — Level Complete & Level Failed
+⏳ STARTED

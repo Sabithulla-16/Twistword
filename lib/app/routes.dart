@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/gameplay/screens/game_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/level_select/level_select_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
@@ -15,6 +16,7 @@ abstract final class AppRoutes {
   static const String levels = '/levels';
   static const String collection = '/collection';
   static const String settings = '/settings';
+  static const String settingsStandalone = '/settings-modal';
   static const String game = '/game';
   static const String complete = '/complete';
   static const String failed = '/failed';
@@ -86,9 +88,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '${AppRoutes.game}/:levelId',
         builder: (context, state) {
-          final id = state.pathParameters['levelId'] ?? '1';
-          return _PlaceholderPage(title: 'Game $id');
+          final id = int.tryParse(state.pathParameters['levelId'] ?? '1') ?? 1;
+          return GameScreen(levelId: id);
         },
+      ),
+      GoRoute(
+        path: AppRoutes.settingsStandalone,
+        builder: (context, state) => const _PlaceholderPage(title: 'Settings'),
       ),
       GoRoute(
         path: AppRoutes.complete,
