@@ -136,3 +136,12 @@
 
 ### [2026-12-03 14:49] T1.5 — Audio + haptics services
 ⏳ STARTED
+
+### [2026-12-03 14:50] T1.5 — Audio + haptics services
+✅ DONE
+- Built: `lib/core/audio/audio_service.dart` (`AudioService`, `SoundEffect`, `audioServiceProvider`), `lib/core/haptics/haptics_service.dart` (`HapticsService`, `hapticsServiceProvider`), `test/core/audio/audio_haptics_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (18 passed).
+- Notes: Audio assets will be synthesized in Phase 5 (T5.2); service handles missing assets safely.
+
+### [2026-12-03 14:50] T2.1 — Models (pure Dart)
+⏳ STARTED

@@ -19,7 +19,7 @@ Legend: 🎨 = fetch the Stitch screen first · 🧠 = pure logic · 🔗 = wiri
 - [x] **T1.2 Shared widgets** (each with widget tests, both themes): `LetterTile` (states: normal/selected/valid/invalid/restricted/special; animated), `PrimaryButton`, `SecondaryButton`, `GameCard`, `ModalContainer` (scrim + animated card), `StarRow` (0–3 stars, sizes), `GameProgressBar`, `AppBottomNav` (Home/Levels/Collection/Settings), `AppHeader`, `ToggleTile`, `StatChip` (stars/coins).
 - [x] **T1.3 Storage layer 🧠.** `SettingsRepository`, `ProgressRepository`, `GameSaveRepository` (in-progress snapshot) over `shared_preferences`, versioned JSON, corruption-safe, with unit tests (round-trip, reset, migration fallback).
 - [x] **T1.4 App shell 🔗.** `app.dart`, `routes.dart` (go_router: `/splash`, `/onboarding`, `/home`, `/levels`, `/collection`, `/settings`, `/game/:levelId`, `/complete`, `/failed`), `ShellRoute` for bottom-nav screens, global theme mode from settings, providers bootstrap. Placeholder pages are allowed ONLY temporarily in this task; they must all be replaced by Phase 3.
-- [ ] **T1.5 Audio + haptics services.** `AudioService` (sfx pool + looping music, respects settings, safe if assets missing) and `HapticsService` (respects the vibration setting). Provide Riverpod providers.
+- [x] **T1.5 Audio + haptics services.** `AudioService` (sfx pool + looping music, respects settings, safe if assets missing) and `HapticsService` (respects the vibration setting). Provide Riverpod providers.
 
 ## PHASE 2 — GAME ENGINE (pure Dart, unit-tested)
 
