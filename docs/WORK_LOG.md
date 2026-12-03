@@ -199,3 +199,12 @@
 
 ### [2026-12-03 14:55] T2.8 — Solver
 ⏳ STARTED
+
+### [2026-12-03 14:56] T2.8 — Solver
+✅ DONE
+- Built: `lib/features/gameplay/engine/solver.dart` (`BoardSolver.findAll`, `bestWord`, `hasAtLeast`), `test/features/gameplay/solver_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/gameplay/solver_test.dart` (2 passed, including 6×6 full-dictionary benchmark).
+- Notes: Implemented T2.8 before T2.7 so BoardGenerator can validate initial boards with BoardSolver.
+
+### [2026-12-03 14:56] T2.7 — Letter generator + board generator
+⏳ STARTED

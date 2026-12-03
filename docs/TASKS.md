@@ -30,7 +30,7 @@ Legend: 🎨 = fetch the Stitch screen first · 🧠 = pure logic · 🔗 = wiri
 - [x] **T2.5 Selection logic 🧠.** Adjacency (4/8-dir), path add/backtrack/validate, restricted tiles, rule `canExtend`. Tests.
 - [x] **T2.6 Scoring 🧠.** Letter values, length multipliers, special-tile bonus, rule adjustments. Tests.
 - [ ] **T2.7 Letter generator + board generator 🧠.** Weighted seeded generator, vowel ratio, rare-letter caps, specials; initial board generation with solver validation (§9–10).
-- [ ] **T2.8 Solver 🧠.** Trie-pruned DFS honoring rules; `findAll`, `bestWord`; benchmark test.
+- [x] **T2.8 Solver 🧠.** Trie-pruned DFS honoring rules; `findAll`, `bestWord`; benchmark test.
 - [ ] **T2.9 Gravity + refill + dead-board guard 🧠.** Per-tile movement records for animation; guarantees no empty cells; auto-reshuffle fallback. Tests.
 - [ ] **T2.10 GameEngine 🧠.** `submit()` pipeline (§7), goals, stars, helpers (hint/shuffle/undo/restart), snapshots, `SubmitResult`. Tests incl. undo determinism.
 - [ ] **T2.11 Levels data 🧠.** `assets/levels/levels.json` with the 30 levels from GAME_LOGIC_SPEC §12 + loader + validation. Test: all levels parse and all rules resolve.
