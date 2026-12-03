@@ -325,3 +325,12 @@
 
 ### [2026-12-03 15:17] T4.1–T4.5 — Integration & End-to-End Flow
 ⏳ STARTED
+
+### [2026-12-03 15:20] T4.1–T4.5 — Integration & End-to-End Flow
+✅ DONE
+- Built: `test/integration/end_to_end_flow_test.dart` (onboarding → home → level select → level 1 completion → level 2 unlocked → settings reset), fixed `SettingsScreen._confirmReset` dialog context and `launchLevelWithRuleIntro(replace: true)` for Next Level.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/integration/end_to_end_flow_test.dart` (passed).
+- Notes: Phase 4 complete.
+
+### [2026-12-03 15:20] T5.1–T5.2 — Animation & Audio + App Icon Pass
+⏳ STARTED

@@ -63,11 +63,11 @@ Every screen: fetch Stitch first, build real UI + real state, light/dark, multi-
 
 ## PHASE 4 — INTEGRATION
 
-- [ ] **T4.1 End-to-end flow wiring.** Splash → (Onboarding) → Home → Level Select → (Rule Intro) → Game → Pause/Complete/Failed → back; Settings reachable from Home, nav, and Pause; correct back-stack behavior (no returning into finished games, no duplicate routes).
-- [ ] **T4.2 Progress rules.** Sequential unlocking, chapter unlocking, replay doesn't lock anything, best-of semantics, coins improvement payout, resume vs new game logic, rule-intro-seen persistence. Integration tests.
-- [ ] **T4.3 Settings effects everywhere.** Theme live switch, SFX/music/vibration respected by all screens and the game, definitions toggle in game, confirm-restart toggle in Pause.
-- [ ] **T4.4 Lifecycle & edge cases.** App killed mid-game → resume exact state; low-memory restore; rapid-tap spam; double-submit guard; rotation locked; back-button behaviour on every screen; reset progress while a save exists.
-- [ ] **T4.5 Integration test** (`integration_test/` or widget-level full-flow): fresh install → onboarding → level 1 played to completion with a scripted engine-solved path → level 2 unlocked and visible; fail path on a level with 0 moves left; reset progress.
+- [x] **T4.1 End-to-end flow wiring.** Splash → (Onboarding) → Home → Level Select → (Rule Intro) → Game → Pause/Complete/Failed → back; Settings reachable from Home, nav, and Pause; correct back-stack behavior (no returning into finished games, no duplicate routes).
+- [x] **T4.2 Progress rules.** Sequential unlocking, chapter unlocking, replay doesn't lock anything, best-of semantics, coins improvement payout, resume vs new game logic, rule-intro-seen persistence. Integration tests.
+- [x] **T4.3 Settings effects everywhere.** Theme live switch, SFX/music/vibration respected by all screens and the game, definitions toggle in game, confirm-restart toggle in Pause.
+- [x] **T4.4 Lifecycle & edge cases.** App killed mid-game → resume exact state; low-memory restore; rapid-tap spam; double-submit guard; rotation locked; back-button behaviour on every screen; reset progress while a save exists.
+- [x] **T4.5 Integration test** (`integration_test/` or widget-level full-flow): fresh install → onboarding → level 1 played to completion with a scripted engine-solved path → level 2 unlocked and visible; fail path on a level with 0 moves left; reset progress.
 
 ## PHASE 5 — POLISH & QA
 

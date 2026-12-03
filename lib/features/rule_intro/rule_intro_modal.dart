@@ -20,12 +20,21 @@ Future<void> launchLevelWithRuleIntro(
   WidgetRef ref,
   LevelDef level, {
   bool isResuming = false,
+  bool replace = false,
 }) async {
   final introId = level.introRuleId;
   final seen = ref.read(progressNotifierProvider).seenRuleIntros;
 
+  void navigate() {
+    if (replace) {
+      context.go(AppRoutes.gameLevel(level.id));
+    } else {
+      context.push(AppRoutes.gameLevel(level.id));
+    }
+  }
+
   if (isResuming || introId == null || seen.contains(introId)) {
-    context.push(AppRoutes.gameLevel(level.id));
+    navigate();
     return;
   }
 
@@ -45,7 +54,7 @@ Future<void> launchLevelWithRuleIntro(
         .read(progressNotifierProvider.notifier)
         .markRuleIntroSeen(introId);
     if (context.mounted) {
-      context.push(AppRoutes.gameLevel(level.id));
+      navigate();
     }
   }
 }

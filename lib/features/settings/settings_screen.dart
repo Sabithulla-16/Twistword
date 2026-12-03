@@ -301,8 +301,8 @@ class SettingsScreen extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       barrierColor: Colors.transparent,
-      builder: (_) => ModalContainer(
-        onDismiss: () => Navigator.of(context).pop(false),
+      builder: (ctx) => ModalContainer(
+        onDismiss: () => Navigator.of(ctx).pop(false),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -322,13 +322,13 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: AppSpacing.lg),
             PrimaryButton(
               label: 'Cancel',
-              onPressed: () => Navigator.of(context).pop(false),
+              onPressed: () => Navigator.of(ctx).pop(false),
             ),
             const SizedBox(height: AppSpacing.sm),
             SecondaryButton(
               label: 'Reset',
               isDestructive: true,
-              onPressed: () => Navigator.of(context).pop(true),
+              onPressed: () => Navigator.of(ctx).pop(true),
             ),
           ],
         ),

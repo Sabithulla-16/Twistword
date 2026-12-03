@@ -237,7 +237,12 @@ class _LevelCompleteScreenState extends ConsumerState<LevelCompleteScreen> {
                     final nextId = level.id + 1;
                     final nextLevel = assets?.levelById(nextId);
                     if (nextLevel != null) {
-                      launchLevelWithRuleIntro(context, ref, nextLevel);
+                      launchLevelWithRuleIntro(
+                        context,
+                        ref,
+                        nextLevel,
+                        replace: true,
+                      );
                     } else {
                       context.go(AppRoutes.gameLevel(nextId));
                     }
@@ -282,11 +287,17 @@ class _SummaryRow extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(label, style: AppTextStyles.bodyMd.copyWith(color: c.muted)),
-        Text(
-          value,
-          style: AppTextStyles.bodyMd.copyWith(
-            color: c.onCard,
-            fontWeight: FontWeight.w700,
+        const SizedBox(width: AppSpacing.sm),
+        Flexible(
+          child: Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.end,
+            style: AppTextStyles.bodyMd.copyWith(
+              color: c.onCard,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ],
