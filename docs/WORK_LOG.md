@@ -33,6 +33,7 @@
 | 1 | Rendering | Pure Flutter widgets, no Flame | Turn-based grid game; simpler, easier to test |
 | 2 | State management | Riverpod | Testable, granular rebuilds |
 | 3 | Persistence | shared_preferences + versioned JSON behind repositories | Small data, offline, easy migration |
+| 4 | Typography | Fredoka + Varela Round (from Stitch Design System) instead of Nunito | Both are OFL Google Fonts; Stitch is visual truth (AGENTS.md §1) |
 
 ## Stitch deviations (spec vs design)
 
@@ -80,4 +81,13 @@
 - Notes: Stitch `DESIGN_V2` screens provide full `htmlCode` with Tailwind tokens and dark-mode classes while `screenshot` objects are empty (`{}`). Stitch uses Fredoka + Varela Round and `#5A657C` muted light text (higher contrast than DESIGN_SPEC `#92909A`).
 
 ### [2026-12-03 14:41] T0.3 — Create the Flutter project
+⏳ STARTED
+
+### [2026-12-03 14:43] T0.3 — Create the Flutter project
+✅ DONE
+- Built: Created Flutter Android project (`com.twistword.twistword`), set app name "TwistWord" and portrait lock in `AndroidManifest.xml` and `lib/main.dart`, added `flutter_riverpod`, `go_router`, `shared_preferences`, `audioplayers`, `equatable`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (1 passed).
+- Notes: none
+
+### [2026-12-03 14:43] T0.4 — Folder structure + assets registration
 ⏳ STARTED
