@@ -91,3 +91,12 @@
 
 ### [2026-12-03 14:43] T0.4 — Folder structure + assets registration
 ⏳ STARTED
+
+### [2026-12-03 14:44] T0.4 — Folder structure + assets registration
+✅ DONE
+- Built: Created `lib/` feature/core/shared directories, `assets/` (`fonts/`, `audio/`, `dictionary/`, `levels/`) and `tool/`; downloaded OFL `Fredoka.ttf` and `VarelaRound-Regular.ttf`; registered assets and fonts in `pubspec.yaml`.
+- Verified: `flutter pub get`, `dart format .`, `flutter analyze` (0 issues), `flutter test` (1 passed).
+- Notes: Using Fredoka + Varela Round per Stitch Design System (Decision #4).
+
+### [2026-12-03 14:44] T1.1 — Design system tokens
+⏳ STARTED
