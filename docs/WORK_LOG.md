@@ -244,3 +244,12 @@
 
 ### [2026-12-03 15:00] T2.12 — Balance simulation
 ⏳ STARTED
+
+### [2026-12-03 15:01] T2.12 — Balance simulation
+✅ DONE
+- Built: `test/features/gameplay/balance_simulation_test.dart` (5 seeds per level = 150 simulated games across all 30 levels).
+- Verified: `flutter test test/features/gameplay/balance_simulation_test.dart` → Ch1=100.0%, Ch2=100.0%, Ch3=100.0%; Words/Combined levels take 5.0–8.0 moves.
+- Notes: Kept `GAME_LOGIC_SPEC.md` §12 ScoreGoal targets (100–300) because human players typically form 3–5 letter words (20–60 pts/move), whereas the 80k-word greedy solver finds rare 7–8 letter words in 1–2 moves.
+
+### [2026-12-03 15:01] T2.13 — GameController
+⏳ STARTED
