@@ -235,3 +235,12 @@
 
 ### [2026-12-03 14:59] T2.11 — Levels data
 ⏳ STARTED
+
+### [2026-12-03 15:00] T2.11 — Levels data
+✅ DONE
+- Built: `assets/levels/levels.json` (30 levels, 3 chapters), `lib/features/gameplay/engine/level_loader.dart`, `test/features/gameplay/levels_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/gameplay/levels_test.dart` (passed).
+- Notes: none
+
+### [2026-12-03 15:00] T2.12 — Balance simulation
+⏳ STARTED
