@@ -172,3 +172,12 @@
 
 ### [2026-12-03 14:53] T2.4 — Rules engine
 ⏳ STARTED
+
+### [2026-12-03 14:54] T2.4 — Rules engine
+✅ DONE
+- Built: `lib/features/gameplay/engine/rules.dart` (`LevelRule`, 7 MVP rules, `RuleRegistry`, `RuleSet`); `test/features/gameplay/rules_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (33 passed).
+- Notes: none
+
+### [2026-12-03 14:54] T2.5 — Selection logic
+⏳ STARTED
