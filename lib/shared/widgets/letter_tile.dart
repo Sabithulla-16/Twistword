@@ -27,6 +27,7 @@ class LetterTile extends StatelessWidget {
     this.points,
     this.onTap,
     this.isHinted = false,
+    this.hintOrder,
   });
 
   final String letter;
@@ -35,6 +36,7 @@ class LetterTile extends StatelessWidget {
   final int? points;
   final VoidCallback? onTap;
   final bool isHinted;
+  final int? hintOrder;
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +85,7 @@ class LetterTile extends StatelessWidget {
             decoration: BoxDecoration(
               color: bg,
               borderRadius: BorderRadius.circular(radius),
-              border: isHinted
+              border: (isHinted || hintOrder != null)
                   ? Border.all(color: c.secondary, width: 2.5)
                   : (borderColor != null
                         ? Border.all(
@@ -95,7 +97,15 @@ class LetterTile extends StatelessWidget {
                         : null),
               boxShadow: status == LetterTileStatus.restricted
                   ? const []
-                  : AppShadows.tile(brightness),
+                  : [
+                      ...AppShadows.tile(brightness),
+                      if (isHinted || hintOrder != null)
+                        BoxShadow(
+                          color: c.secondary.withValues(alpha: 0.45),
+                          blurRadius: 10,
+                          spreadRadius: 1,
+                        ),
+                    ],
             ),
             child: Stack(
               alignment: Alignment.center,
@@ -130,6 +140,12 @@ class LetterTile extends StatelessWidget {
                       color: c.onLocked,
                     ),
                   ),
+                if (hintOrder != null)
+                  Positioned(
+                    top: size * 0.06,
+                    left: size * 0.08,
+                    child: _HintOrderBadge(order: hintOrder!, size: size),
+                  ),
                 if (points != null && status != LetterTileStatus.restricted)
                   Positioned(
                     bottom: size * 0.08,
@@ -145,6 +161,63 @@ class LetterTile extends StatelessWidget {
                   ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HintOrderBadge extends StatefulWidget {
+  const _HintOrderBadge({required this.order, required this.size});
+
+  final int order;
+  final double size;
+
+  @override
+  State<_HintOrderBadge> createState() => _HintOrderBadgeState();
+}
+
+class _HintOrderBadgeState extends State<_HintOrderBadge>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulse = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.twistColors;
+    final badgeSize = (widget.size * 0.34).clamp(15.0, 20.0);
+    return ScaleTransition(
+      scale: Tween<double>(
+        begin: 0.92,
+        end: 1.12,
+      ).animate(CurvedAnimation(parent: _pulse, curve: Curves.easeInOut)),
+      child: Container(
+        width: badgeSize,
+        height: badgeSize,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: c.secondary, shape: BoxShape.circle),
+        child: Text(
+          '${widget.order}',
+          style: AppTextStyles.labelSm.copyWith(
+            fontSize: (badgeSize * 0.58).clamp(9.0, 12.0),
+            fontWeight: FontWeight.w800,
+            color: c.onSecondary,
+            height: 1.0,
           ),
         ),
       ),

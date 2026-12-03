@@ -8,6 +8,31 @@ import 'rules.dart';
 import 'scoring.dart';
 import 'selection_logic.dart';
 import 'solver.dart';
+import 'word_validity.dart';
+
+enum HintOutcomeType {
+  revealed,
+  deadEndBacktrack,
+  noCharges,
+  noWordsAvailable,
+  wordAlreadyComplete,
+}
+
+class HintOutcome {
+  const HintOutcome({
+    required this.type,
+    this.revealedTiles = const [],
+    this.startOrder = 1,
+    this.message,
+    this.consumedCharge = false,
+  });
+
+  final HintOutcomeType type;
+  final List<Position> revealedTiles;
+  final int startOrder;
+  final String? message;
+  final bool consumedCharge;
+}
 
 /// Pure-Dart authoritative game engine for a single TwistWord level.
 class GameEngine {
@@ -66,6 +91,8 @@ class GameEngine {
   late int _shufflesLeft;
   late int _undosLeft;
   final List<GameSnapshot> _undoStack = [];
+  SolvedWord? _hintTarget;
+  int _hintRevealedCount = 0;
 
   Board get board => _board;
   int get score => _score;
@@ -78,6 +105,8 @@ class GameEngine {
   int get shufflesLeft => _shufflesLeft;
   int get undosLeft => _undosLeft;
   bool get canUndo => _undosLeft > 0 && _undoStack.isNotEmpty;
+  SolvedWord? get hintTarget => _hintTarget;
+  int get hintRevealedCount => _hintRevealedCount;
 
   int get starsPreview => level.starsForMovesUsed(movesUsed);
 
@@ -201,6 +230,8 @@ class GameEngine {
 
     _board = physics.board;
     _nextTileId = physics.nextTileId;
+    _hintTarget = null;
+    _hintRevealedCount = 0;
 
     return SubmitResult(
       status: SubmitStatus.valid,
@@ -215,7 +246,108 @@ class GameEngine {
     );
   }
 
-  /// Returns the highest-scoring unfound word path without consuming a move.
+  bool _matchesPrefix(List<Position> path, List<Position> targetPath) {
+    if (path.length > targetPath.length) return false;
+    for (var i = 0; i < path.length; i++) {
+      if (path[i] != targetPath[i]) return false;
+    }
+    return true;
+  }
+
+  /// Clears the active hint target if the player's selection diverges from it.
+  void onSelectionChanged(List<Position> currentPath) {
+    final target = _hintTarget;
+    if (target == null) return;
+    if (!_matchesPrefix(currentPath, target.path)) {
+      _hintTarget = null;
+      _hintRevealedCount = 0;
+    }
+  }
+
+  /// Reveals one additional tile of the target word, or gives a backtrack cue
+  /// if [currentPath] is a dead end. Never mutates selection or moves.
+  HintOutcome requestHint(List<Position> currentPath) {
+    if (_hintsLeft <= 0 || status != GameStatus.playing) {
+      return const HintOutcome(type: HintOutcomeType.noCharges);
+    }
+
+    var target = _hintTarget;
+    if (target != null &&
+        (!_matchesPrefix(currentPath, target.path) ||
+            currentPath.length >= target.path.length)) {
+      target = null;
+      _hintTarget = null;
+      _hintRevealedCount = 0;
+    }
+
+    if (target == null) {
+      final picked = BoardSolver.bestWordFromPrefix(
+        _board,
+        rules,
+        dictionary,
+        currentPath,
+        excludedWords: _foundWords.toSet(),
+      );
+      if (picked == null) {
+        if (currentPath.isNotEmpty) {
+          final validity = WordValidityEvaluator.evaluate(
+            path: currentPath,
+            board: _board,
+            rules: rules,
+            dictionary: dictionary,
+            foundWords: _foundWords,
+          );
+          if (validity.status == WordValidityStatus.valid) {
+            return const HintOutcome(
+              type: HintOutcomeType.wordAlreadyComplete,
+              message: 'Valid word ready! Tap Submit.',
+            );
+          }
+          return HintOutcome(
+            type: HintOutcomeType.deadEndBacktrack,
+            revealedTiles: [currentPath.last],
+            startOrder: currentPath.length,
+            message:
+                "This path can't become a word. Tap the last tile to undo.",
+          );
+        }
+        return const HintOutcome(
+          type: HintOutcomeType.noWordsAvailable,
+          message: 'No words available',
+        );
+      }
+      target = picked;
+      _hintTarget = picked;
+      _hintRevealedCount = currentPath.length;
+    }
+
+    if (_hintRevealedCount < currentPath.length) {
+      _hintRevealedCount = currentPath.length;
+    }
+
+    if (_hintRevealedCount >= target.path.length) {
+      return HintOutcome(
+        type: HintOutcomeType.revealed,
+        revealedTiles: List<Position>.unmodifiable(
+          target.path.sublist(currentPath.length),
+        ),
+        startOrder: currentPath.length + 1,
+      );
+    }
+
+    _hintRevealedCount++;
+    _hintsLeft--;
+    return HintOutcome(
+      type: HintOutcomeType.revealed,
+      revealedTiles: List<Position>.unmodifiable(
+        target.path.sublist(currentPath.length, _hintRevealedCount),
+      ),
+      startOrder: currentPath.length + 1,
+      consumedCharge: true,
+    );
+  }
+
+  /// Legacy single-step helper kept for compatibility; prefers [requestHint].
   SolvedWord? hint() {
     if (_hintsLeft <= 0 || status != GameStatus.playing) return null;
     final best = BoardSolver.bestWord(
@@ -241,6 +373,8 @@ class GameEngine {
       excludedWords: _foundWords.toSet(),
     );
     _shufflesLeft--;
+    _hintTarget = null;
+    _hintRevealedCount = 0;
     return true;
   }
 
@@ -260,10 +394,14 @@ class GameEngine {
     _rng = SeededRandom(0)..state = prev.rngState;
     _nextTileId = prev.nextTileId;
     _undosLeft--;
+    _hintTarget = null;
+    _hintRevealedCount = 0;
     return true;
   }
 
   void restart() {
+    _hintTarget = null;
+    _hintRevealedCount = 0;
     _initFresh();
   }
 }

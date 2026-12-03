@@ -168,9 +168,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Game Paused'), findsNothing);
 
-    // Hint selects a valid word
+    // Hint highlights only the first tile without auto-selecting
     await tester.tap(find.text('Hint'));
-    await tester.pumpAndSettle();
-    expect(container.read(gameControllerProvider).isCurrentWordValid, isTrue);
+    await tester.pump(const Duration(milliseconds: 100));
+    final st = container.read(gameControllerProvider);
+    expect(st.hintPath.length, 1);
+    expect(st.selectedPath, isEmpty);
+    expect(st.isCurrentWordValid, isFalse);
+    expect(st.hintsLeft, 4);
   });
 }

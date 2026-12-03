@@ -84,11 +84,18 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(GameScreen), findsOneWidget);
 
-      // Play Level 1 to completion using Hint + Submit
+      // Play Level 1 to completion using letter-by-letter Hint + tap + Submit
       final ctrl = container.read(gameControllerProvider.notifier);
       while (container.read(gameControllerProvider).phase ==
           ControllerPhase.playing) {
-        ctrl.hint();
+        var safety = 0;
+        while (!container.read(gameControllerProvider).isCurrentWordValid &&
+            safety++ < 10) {
+          ctrl.hint();
+          final hp = container.read(gameControllerProvider).hintPath;
+          if (hp.isEmpty) break;
+          ctrl.selectTile(hp.last);
+        }
         await ctrl.submit();
         await tester.pumpAndSettle();
       }

@@ -68,10 +68,17 @@ void main() {
         ControllerPhase.playing,
       );
 
-      // Use hint and submit until completed
+      // Use letter-by-letter hint and tap revealed tiles until completed
       while (container.read(gameControllerProvider).phase ==
           ControllerPhase.playing) {
-        ctrl.hint();
+        var safety = 0;
+        while (!container.read(gameControllerProvider).isCurrentWordValid &&
+            safety++ < 10) {
+          ctrl.hint();
+          final hp = container.read(gameControllerProvider).hintPath;
+          if (hp.isEmpty) break;
+          ctrl.selectTile(hp.last);
+        }
         await ctrl.submit();
       }
 

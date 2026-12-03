@@ -196,6 +196,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
                           rules: state.rules,
                           selectedPath: state.selectedPath,
                           hintPath: state.hintPath,
+                          hintStartOrder: state.hintStartOrder,
                           validityStatus: state.validityStatus,
                           locked: state.phase != ControllerPhase.playing,
                           onTapTile: (pos) => ref

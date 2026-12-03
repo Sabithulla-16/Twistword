@@ -368,3 +368,12 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T6.3 — Hint System Rework (Letter-by-Letter)
 ⏳ STARTED
+✅ DONE
+- Reworked `GameConfig.hintsPerLevel` to `5` (`lib/features/gameplay/models/game_config.dart`).
+- Added `BoardSolver.bestWordFromPrefix` (`lib/features/gameplay/engine/solver.dart`) and `GameEngine.requestHint` + `GameEngine.onSelectionChanged` (`lib/features/gameplay/engine/game_engine.dart`) for letter-by-letter hints, prefix continuation, target stability/reset on divergence or board change, and dead-end backtrack cues with 0 charge consumed.
+- Updated `LetterTile` (`_HintOrderBadge` pulsing glow + `"1"`, `"2"`, `"3"` order badge), `GameBoardWidget`, `GameController`, and `GameScreen` so hints never auto-select tiles, never consume moves, and clear on tile tap.
+- Added `test/features/gameplay/hint_system_test.dart` and updated `game_engine_test.dart`, `game_controller_test.dart`, `game_screen_test.dart`, `end_to_end_flow_test.dart`; verified `dart format .`, `flutter analyze` (0 issues), `flutter test` (98/98 passed).
+
+---
+### T6.4 — Background Music Fix
+⏳ STARTED

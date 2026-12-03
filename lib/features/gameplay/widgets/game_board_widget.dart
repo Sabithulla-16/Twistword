@@ -24,6 +24,7 @@ class GameBoardWidget extends StatefulWidget {
     required this.onDragEnter,
     this.flashStatus,
     this.validityStatus = WordValidityStatus.empty,
+    this.hintStartOrder = 1,
   });
 
   final Board board;
@@ -35,6 +36,7 @@ class GameBoardWidget extends StatefulWidget {
   final ValueChanged<Position> onDragEnter;
   final LetterTileStatus? flashStatus;
   final WordValidityStatus validityStatus;
+  final int hintStartOrder;
 
   @override
   State<GameBoardWidget> createState() => _GameBoardWidgetState();
@@ -87,7 +89,10 @@ class _GameBoardWidgetState extends State<GameBoardWidget> {
         final gridSide = tileSize * n + gap * (n - 1);
 
         final selectedSet = widget.selectedPath.toSet();
-        final hintSet = widget.hintPath.toSet();
+        final hintOrderByPos = <Position, int>{
+          for (var i = 0; i < widget.hintPath.length; i++)
+            widget.hintPath[i]: widget.hintStartOrder + i,
+        };
 
         return Center(
           child: Container(
@@ -175,7 +180,7 @@ class _GameBoardWidgetState extends State<GameBoardWidget> {
                             stride: stride,
                             tileSize: tileSize,
                             isSelected: selectedSet.contains(Position(r, col)),
-                            isHinted: hintSet.contains(Position(r, col)),
+                            hintOrder: hintOrderByPos[Position(r, col)],
                           ),
                   ],
                 ),
@@ -193,7 +198,7 @@ class _GameBoardWidgetState extends State<GameBoardWidget> {
     required double stride,
     required double tileSize,
     required bool isSelected,
-    required bool isHinted,
+    int? hintOrder,
   }) {
     final restricted = widget.rules.isTileRestricted(tile, widget.board);
     final LetterTileStatus status;
@@ -228,7 +233,8 @@ class _GameBoardWidgetState extends State<GameBoardWidget> {
         size: tileSize,
         status: status,
         points: GameConfig.letterValues[tile.letter],
-        isHinted: isHinted,
+        isHinted: hintOrder != null,
+        hintOrder: hintOrder,
       ),
     );
   }

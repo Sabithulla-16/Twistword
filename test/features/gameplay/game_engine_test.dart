@@ -116,7 +116,7 @@ void main() {
 
   test('Hint, shuffle, and restart work and respect limits', () {
     final engine = GameEngine(level: level1, dictionary: dict);
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < GameConfig.hintsPerLevel; i++) {
       expect(engine.hint(), isNotNull);
     }
     expect(engine.hintsLeft, 0);
@@ -128,7 +128,7 @@ void main() {
     expect(engine.shuffle(), isFalse);
 
     engine.restart();
-    expect(engine.hintsLeft, 3);
+    expect(engine.hintsLeft, GameConfig.hintsPerLevel);
     expect(engine.shufflesLeft, 2);
     expect(engine.undosLeft, 3);
     expect(engine.movesLeft, 8);

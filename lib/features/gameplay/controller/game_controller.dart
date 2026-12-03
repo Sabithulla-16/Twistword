@@ -36,6 +36,7 @@ class GameUiState extends Equatable {
     this.rules = const RuleSet([]),
     this.selectedPath = const [],
     this.hintPath = const [],
+    this.hintStartOrder = 1,
     this.score = 0,
     this.movesLeft = 0,
     this.foundWords = const [],
@@ -62,6 +63,7 @@ class GameUiState extends Equatable {
   final RuleSet rules;
   final List<Position> selectedPath;
   final List<Position> hintPath;
+  final int hintStartOrder;
   final int score;
   final int movesLeft;
   final List<String> foundWords;
@@ -94,6 +96,7 @@ class GameUiState extends Equatable {
     RuleSet? rules,
     List<Position>? selectedPath,
     List<Position>? hintPath,
+    int? hintStartOrder,
     int? score,
     int? movesLeft,
     List<String>? foundWords,
@@ -124,6 +127,7 @@ class GameUiState extends Equatable {
       rules: rules ?? this.rules,
       selectedPath: selectedPath ?? this.selectedPath,
       hintPath: hintPath ?? this.hintPath,
+      hintStartOrder: hintStartOrder ?? this.hintStartOrder,
       score: score ?? this.score,
       movesLeft: movesLeft ?? this.movesLeft,
       foundWords: foundWords ?? this.foundWords,
@@ -158,6 +162,7 @@ class GameUiState extends Equatable {
     board,
     selectedPath,
     hintPath,
+    hintStartOrder,
     score,
     movesLeft,
     foundWords,
@@ -304,6 +309,7 @@ class GameController extends Notifier<GameUiState> {
     final dict = _dictionary;
     if (engine == null || dict == null) return;
 
+    engine.onSelectionChanged(path);
     final result = WordValidityEvaluator.evaluate(
       path: path,
       board: engine.board,
@@ -419,20 +425,34 @@ class GameController extends Notifier<GameUiState> {
   void hint() {
     final engine = _engine;
     if (engine == null || state.phase != ControllerPhase.playing) return;
-    final best = engine.hint();
-    if (best == null) {
-      state = state.copyWith(feedbackMessage: 'No words available');
-      return;
+    final outcome = engine.requestHint(state.selectedPath);
+    switch (outcome.type) {
+      case HintOutcomeType.noCharges:
+        return;
+      case HintOutcomeType.noWordsAvailable:
+      case HintOutcomeType.wordAlreadyComplete:
+        state = state.copyWith(feedbackMessage: outcome.message);
+        return;
+      case HintOutcomeType.deadEndBacktrack:
+        _audio.playSfx(SoundEffect.tap);
+        _haptics.light();
+        state = state.copyWith(
+          hintPath: outcome.revealedTiles,
+          hintStartOrder: outcome.startOrder,
+          feedbackMessage: outcome.message,
+        );
+        return;
+      case HintOutcomeType.revealed:
+        _audio.playSfx(SoundEffect.select);
+        _haptics.light();
+        state = state.copyWith(
+          hintPath: outcome.revealedTiles,
+          hintStartOrder: outcome.startOrder,
+          hintsLeft: engine.hintsLeft,
+          clearFeedback: true,
+        );
+        return;
     }
-    _audio.playSfx(SoundEffect.select);
-    _haptics.light();
-    state = state.copyWith(
-      hintPath: best.path,
-      hintsLeft: engine.hintsLeft,
-      selectedPath: best.path,
-      isCurrentWordValid: true,
-      potentialScore: best.score,
-    );
   }
 
   Future<void> shuffle() async {
