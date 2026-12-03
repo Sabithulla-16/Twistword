@@ -249,15 +249,16 @@ Level seeds: `seed = 1000 + levelId * 7919`.
 
 ---
 
-## 13. Persistence schema (versioned JSON in `shared_preferences`)
+## 13. Persistence schema (versioned JSON in `shared_preferences`, v2)
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "onboardingDone": false,
   "settings": {
     "sfx": true, "music": true, "vibration": true,
-    "themeMode": "system", "showDefinitions": true, "confirmRestart": true
+    "themeMode": "system", "showDefinitions": true, "confirmRestart": true,
+    "readWordsAloud": false, "readMeaning": true, "speechRate": "normal"
   },
   "progress": {
     "highestUnlockedLevel": 1,
@@ -265,15 +266,20 @@ Level seeds: `seed = 1000 + levelId * 7919`.
     "totalStars": 0, "coins": 0,
     "seenRuleIntros": ["no_letter"],
     "wordCollection": ["star", "stone"],
+    "wordEntries": {
+      "STAR": { "word": "STAR", "firstFoundAt": "ISO", "timesFound": 1, "bestScore": 25, "levelId": 1 }
+    },
     "stats": { "wordsFound": 0, "bestWord": "", "bestWordScore": 0, "levelsCompleted": 0 }
   }
 }
 ```
 
-- Writes are debounced/atomic; failures are caught and logged. Corrupt/unknown version → migrate or fall back to defaults without crashing.
-- **In-progress game save:** persist the current level's snapshot on every move and when the app is backgrounded, so killing the app and relaunching offers **resume** (Home "Continue" card resumes the in-progress level; otherwise starts the highest unlocked level). Clear it on complete/fail/restart.
-- **Reset Game Progress** wipes progress/stats/in-progress save but keeps settings; requires a confirm dialog.
-- The `wordCollection` list powers a future Collection screen; in MVP it just accumulates and the Collection tab shows a "Coming Soon" state with a count of words found.
+- **v1 → v2 migration:** v1 payloads auto-migrate to v2 preserving settings, levels, stars, coins, and converting `wordCollection` strings into `wordEntries`. Corrupt or unknown versions fall back to defaults without crashing.
+- **In-progress game save:** persist the current level's snapshot (including `undoStack` capped at 3) immediately on submit, undo, shuffle, hint, pause, and app backgrounding. Cold-start resume opens `GameScreen` in `paused` state (`PauseModal`). Cleared on complete/fail/restart.
+- **Reset Game Progress** wipes progress/stats/`wordEntries`/in-progress save while keeping settings; requires confirmation.
+- **Word Collection:** full searchable, sortable, and length-filterable encyclopedia backed by `wordEntries` and `DefinitionRepository` (`assets/dictionary/meanings.twd`), with TTS playback and detail bottom sheet.
+- **Star Rules:** each level defines `star3MaxMoves` and `star2MaxMoves` (`1 <= star3MaxMoves < star2MaxMoves < maxMoves`); `movesUsed <= star3MaxMoves` → 3 stars, `<= star2MaxMoves` → 2 stars, else 1 star.
+- **Hint & Live Validity:** hints (`5` per level) reveal one tile at a time (`1`, `2`, `3`…) without auto-selecting or consuming moves; dead-end selections show a backtrack cue at 0 charge. `WordValidityEvaluator` evaluates live selection state synchronously in O(length) via the Trie + rules + board adjacency.
 
 ---
 

@@ -13,9 +13,9 @@ TwistWord is an offline-first, single-player Android word-puzzle game built with
   - Chapter 2: *Twist Tinkerer* (Levels 11–20)
   - Chapter 3: *Rule Benders* (Levels 21–30)
 - **7 Gameplay Twist Rules:** `no_letter`, `min_length`, `exact_length`, `downward_only`, `no_diagonal`, `min_vowels`, `must_contain` (plus multi-rule combos).
-- **Offline-First:** Bundled 80,240-word dictionary loaded into a 26-way Trie in a background isolate, local `shared_preferences` versioned JSON persistence, offline Fredoka & Varela Round fonts, and synthesized WAV audio.
+- **Offline-First:** Bundled 80,240-word dictionary loaded into a 26-way Trie in a background isolate, WordNet-backed offline meanings (`assets/dictionary/meanings.twd`), local `shared_preferences` versioned v2 JSON persistence, offline Fredoka & Varela Round fonts, synthesized 64s looping BGM & WAV SFX, and offline TTS voice reading (`flutter_tts`).
 - **Light & Dark Themes:** Warm cream/coral Light theme and crisp slate Dark theme sharing identical layout tokens (`TwistColors` `ThemeExtension`).
-- **Helpers & Flow:** Tap or drag selection with backtracking, Hint, Shuffle, Undo (with deterministic RNG restore), Pause/Resume/Autosave, and Rule Intro modals.
+- **Helpers & Flow:** Tap or drag selection with backtracking and live word validity indicator, letter-by-letter Hint (5/level), Shuffle, Undo (capped at 3 with deterministic RNG restore), moves-used Star Rules, Meaning Card, searchable/filterable Word Collection, Pause/Resume/Autosave, and Rule Intro modals.
 
 ---
 

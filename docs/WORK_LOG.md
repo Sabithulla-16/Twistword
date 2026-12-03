@@ -425,3 +425,11 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T6.9 — Docs, Final Audits & Release APK Build
 ⏳ STARTED
+✅ DONE
+- Updated `docs/GAME_LOGIC_SPEC.md` (§13 schema v2, v1→v2 migration, moves-used star rules, letter-by-letter hints, live word validity, Word Collection) and `README.md`.
+- Verified full gate: `dart format .`, `flutter analyze` (0 issues), `flutter test` (103/103 passed).
+- Built release APK: `build/app/outputs/flutter-apk/app-release.apk` (`53.3 MB`, +4.5 MB over MVP `48.8 MB` from 64s `bgm.wav`, 1.12 MB `meanings.twd`, and `flutter_tts`).
+- Dictionary coverage (`docs/dictionary_coverage.md`): `80,240` total words — `51,507` direct WordNet + `3,231` inflected (`68.22%` WordNet-backed) + `25,502` neutral fallback (`100.00%` covered).
+- Star thresholds (`assets/levels/levels.json`): all 30 levels calibrated with `1 <= star3MaxMoves < star2MaxMoves < maxMoves` (range: `3* <= 3..9`, `2* <= 6..10` across `maxMoves` 8..11).
+
+🏁 PROJECT COMPLETE — TwistWord Change Request #1 finished cleanly.

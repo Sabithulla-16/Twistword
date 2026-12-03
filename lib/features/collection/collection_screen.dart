@@ -213,13 +213,18 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              '${allEntries.length} of $totalDictionaryWords words discovered',
-                              style: AppTextStyles.labelSm.copyWith(
-                                color: c.onSurface,
-                                fontWeight: FontWeight.w700,
+                            Expanded(
+                              child: Text(
+                                '${allEntries.length} of $totalDictionaryWords words discovered',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTextStyles.labelSm.copyWith(
+                                  color: c.onSurface,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
+                            const SizedBox(width: AppSpacing.xs),
                             Text(
                               '${(allEntries.length / totalDictionaryWords * 100).toStringAsFixed(1)}%',
                               style: AppTextStyles.labelSm.copyWith(
@@ -291,7 +296,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   SizedBox(
-                    height: 36,
+                    height: 34,
                     child: ListView(
                       scrollDirection: Axis.horizontal,
                       children: [
@@ -320,7 +325,15 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                             () => _sort = CollectionSort.highestScore,
                           ),
                         ),
-                        const SizedBox(width: AppSpacing.xs),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  SizedBox(
+                    height: 34,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: [
                         for (final len in [null, 3, 4, 5, 6, 7, 8])
                           _FilterChip(
                             label: len == null

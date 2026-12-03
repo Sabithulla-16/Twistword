@@ -93,4 +93,4 @@ Every screen: fetch Stitch first, build real UI + real state, light/dark, multi-
 - [x] **T6.6** Meaning card during gameplay (reserved slot, no layout shift/scroll, POS + meaning + TTS speaker + dismiss + auto-hide)
 - [x] **T6.7** Voice reading (TTS via flutter_tts, AndroidManifest TTS_SERVICE query, settings toggles/rate, BGM ducking, MeaningCard & Collection integration)
 - [x] **T6.8** Bulletproof persistence, schema v1→v2 migration & full Word Collection screen (search, sort, length filter, bottom sheet, reset)
-- [ ] **T6.9** Update docs (GAME_LOGIC_SPEC.md, README.md, WORK_LOG.md), full verification gate & release APK build
+- [x] **T6.9** Update docs (GAME_LOGIC_SPEC.md, README.md, WORK_LOG.md), full verification gate & release APK build
