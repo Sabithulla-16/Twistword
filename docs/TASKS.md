@@ -71,13 +71,13 @@ Every screen: fetch Stitch first, build real UI + real state, light/dark, multi-
 
 ## PHASE 5 — POLISH & QA
 
-- [ ] **T5.1 Animation & feel pass.** Consistent durations/curves (put in `AppMotion`), tile press feedback, page transitions, modal transitions, button press states, success/fail juice. Maintain 60 fps (profile-mode check if a device is available).
-- [ ] **T5.2 Audio pass.** Synthesize/choose sounds, balance volumes, music loop, mute behaviors, ducking on pause; app icon + native splash.
-- [ ] **T5.3 Responsive audit.** 360×640, 390×844, 412×915, tablet-ish 600×960; text scale 1.3; Game Screen never scrolls and the grid stays square and ≥ 44dp tiles.
-- [ ] **T5.4 Theme audit.** Every screen/modal/dialog in both themes: contrast (≥ 4.5:1 for body text), no hardcoded colors (`grep` for `Color(0x`/`Colors.` outside `core/theme`).
-- [ ] **T5.5 Offline audit.** Confirm no network usage (no `INTERNET` permission in the release manifest unless required by tooling); everything works in airplane mode.
-- [ ] **T5.6 Performance audit.** Cold start time, dictionary load time (isolate), solver timing, memory; fix hotspots.
-- [ ] **T5.7 Code health.** Remove dead code/prints/TODOs, finalize `flutter analyze` clean, formatting, doc comments, test coverage report for `engine/` (target ≥ 85%).
-- [ ] **T5.8 Docs.** `README.md` (run/test/build, architecture, how to add a rule, how to add a level, asset build tools, credits).
-- [ ] **T5.9 Final MVP verification.** Walk through all 13 MVP Completion Criteria (DESIGN_SPEC §7) and log evidence for each. `flutter build apk --release`; copy the APK path into the log.
-- [ ] **T5.10 🏁 Final entry** in the work log and the brief final message to the owner.
+- [x] **T5.1 Animation & feel pass.** Consistent durations/curves (put in `AppMotion`), tile press feedback, page transitions, modal transitions, button press states, success/fail juice. Maintain 60 fps (profile-mode check if a device is available).
+- [x] **T5.2 Audio pass.** Synthesize/choose sounds, balance volumes, music loop, mute behaviors, ducking on pause; app icon + native splash.
+- [x] **T5.3 Responsive audit.** 360×640, 390×844, 412×915, tablet-ish 600×960; text scale 1.3; Game Screen never scrolls and the grid stays square and ≥ 44dp tiles.
+- [x] **T5.4 Theme audit.** Every screen/modal/dialog in both themes: contrast (≥ 4.5:1 for body text), no hardcoded colors (`grep` for `Color(0x`/`Colors.` outside `core/theme`).
+- [x] **T5.5 Offline audit.** Confirm no network usage (no `INTERNET` permission in the release manifest unless required by tooling); everything works in airplane mode.
+- [x] **T5.6 Performance audit.** Cold start time, dictionary load time (isolate), solver timing, memory; fix hotspots.
+- [x] **T5.7 Code health.** Remove dead code/prints/TODOs, finalize `flutter analyze` clean, formatting, doc comments, test coverage report for `engine/` (target ≥ 85%).
+- [x] **T5.8 Docs.** `README.md` (run/test/build, architecture, how to add a rule, how to add a level, asset build tools, credits).
+- [x] **T5.9 Final MVP verification.** Walk through all 13 MVP Completion Criteria (DESIGN_SPEC §7) and log evidence for each. `flutter build apk --release`; copy the APK path into the log.
+- [x] **T5.10 🏁 Final entry** in the work log and the brief final message to the owner.

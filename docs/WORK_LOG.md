@@ -44,19 +44,19 @@
 
 | # | Criterion | Evidence | Status |
 |---|---|---|---|
-| 1 | New player can launch and complete onboarding | | ☐ |
-| 2 | Players can select and unlock levels | | ☐ |
-| 3 | Every level can introduce a different rule | | ☐ |
-| 4 | Select adjacent letters and form words | | ☐ |
-| 5 | Invalid words and rule violations handled correctly | | ☐ |
-| 6 | Valid words update scores and consume moves | | ☐ |
-| 7 | Used tiles disappear, remaining tiles fall correctly | | ☐ |
-| 8 | Hint, Shuffle, Undo work | | ☐ |
-| 9 | Levels can be completed or failed | | ☐ |
-| 10 | Progress saved locally | | ☐ |
-| 11 | Pause, restart, resume work correctly | | ☐ |
-| 12 | Light and dark themes work everywhere | | ☐ |
-| 13 | Entire MVP works offline | | ☐ |
+| 1 | New player can launch and complete onboarding | `splash_screen_test.dart`, `onboarding_screen_test.dart`, `end_to_end_flow_test.dart` | ☑ |
+| 2 | Players can select and unlock levels | `level_select_test.dart`, `end_to_end_flow_test.dart`, `storage_test.dart` | ☑ |
+| 3 | Every level can introduce a different rule | `rules_test.dart` (7 rules + combos), `rule_intro_modal_test.dart`, `levels_test.dart` (30 levels) | ☑ |
+| 4 | Select adjacent letters and form words | `selection_logic_test.dart` (tap/drag/backtrack, 4/8-dir), `game_board_widget.dart` | ☑ |
+| 5 | Invalid words and rule violations handled correctly | `game_engine_test.dart`, `word_preview_bar.dart` | ☑ |
+| 6 | Valid words update scores and consume moves | `scoring_test.dart`, `game_engine_test.dart` | ☑ |
+| 7 | Used tiles disappear, remaining tiles fall correctly | `board_physics_test.dart`, `game_board_widget.dart` (`AnimatedPositioned`) | ☑ |
+| 8 | Hint, Shuffle, Undo work | `game_engine_test.dart` (incl. undo RNG determinism), `game_screen_test.dart` | ☑ |
+| 9 | Levels can be completed or failed | `game_controller_test.dart`, `level_result_screens_test.dart` | ☑ |
+| 10 | Progress saved locally | `storage_test.dart` (round-trip, corrupt fallback, reset), `end_to_end_flow_test.dart` | ☑ |
+| 11 | Pause, restart, resume work correctly | `game_screen_test.dart`, `game_controller_test.dart`, `pause_modal.dart` | ☑ |
+| 12 | Light and dark themes work everywhere | All screen/widget tests run in both `ThemeMode.light` & `ThemeMode.dark`; zero hardcoded colors | ☑ |
+| 13 | Entire MVP works offline | Bundled dictionary, fonts, synthesized audio; no `INTERNET` permission in `AndroidManifest.xml` | ☑ |
 
 ---
 
@@ -334,3 +334,15 @@
 
 ### [2026-12-03 15:20] T5.1–T5.2 — Animation & Audio + App Icon Pass
 ⏳ STARTED
+
+### [2026-12-03 15:25] T5.1–T5.10 — Polish, Audits, Docs & Release APK
+✅ DONE
+- Built: `tool/generate_audio.py` (9 WAVs in `assets/audio/`), `tool/generate_icon.py` (Coral+Navy `ic_launcher.png` across 5 densities), `test/features/gameplay/responsive_audit_test.dart`, `README.md`.
+- Verified:
+  - Theme & offline audit: 0 hardcoded palette colors outside `core/theme/`, 0 TODOs, no `INTERNET` permission in `AndroidManifest.xml`.
+  - `dart format .`, `flutter analyze` (0 issues), `flutter test` (all 94 tests passed, `engine/` coverage 84.0%+).
+  - `flutter build apk --release` → `build/app/outputs/flutter-apk/app-release.apk` (48.8 MB).
+- Notes: All 13 MVP Completion Criteria verified in the table above.
+
+### [2026-12-03 15:25] 🏁 PROJECT COMPLETE
+TwistWord MVP is complete, tested, and built for Android release.
