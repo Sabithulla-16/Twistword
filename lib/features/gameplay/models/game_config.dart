@@ -16,6 +16,13 @@ abstract final class GameConfig {
   static const int shufflesPerLevel = 2;
   static const int undosPerLevel = 3;
 
+  /// Extra move slack added to planted word count `K` to derive `maxMoves`.
+  static int moveSlackForChapter(int chapter) {
+    if (chapter <= 1) return 4;
+    if (chapter <= 3) return 3;
+    return 2;
+  }
+
   static const Set<String> vowels = {'A', 'E', 'I', 'O', 'U'};
   static const Set<String> rareLetters = {'Q', 'J', 'X', 'Z'};
 

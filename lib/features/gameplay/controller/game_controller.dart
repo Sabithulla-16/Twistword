@@ -13,6 +13,7 @@ import '../../../core/storage/storage_providers.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../home/progress_notifier.dart';
 import '../../settings/settings_notifier.dart';
+import '../engine/board_generator.dart';
 import '../engine/dictionary.dart';
 import '../engine/game_engine.dart';
 import '../engine/rules.dart';
@@ -27,6 +28,7 @@ enum ControllerPhase {
   playing,
   animating,
   paused,
+  noWayForward,
   completed,
   failed,
 }
@@ -42,6 +44,9 @@ class GameUiState extends Equatable {
     this.hintStartOrder = 1,
     this.score = 0,
     this.movesLeft = 0,
+    this.maxMoves = 0,
+    this.star3MaxMoves = 0,
+    this.star2MaxMoves = 0,
     this.foundWords = const [],
     this.bestWord = '',
     this.bestWordScore = 0,
@@ -70,6 +75,10 @@ class GameUiState extends Equatable {
   final int hintStartOrder;
   final int score;
   final int movesLeft;
+  final int maxMoves;
+  final int star3MaxMoves;
+  final int star2MaxMoves;
+  int get movesUsed => maxMoves - movesLeft;
   final List<String> foundWords;
   final String bestWord;
   final int bestWordScore;
@@ -104,6 +113,9 @@ class GameUiState extends Equatable {
     int? hintStartOrder,
     int? score,
     int? movesLeft,
+    int? maxMoves,
+    int? star3MaxMoves,
+    int? star2MaxMoves,
     List<String>? foundWords,
     String? bestWord,
     int? bestWordScore,
@@ -136,6 +148,9 @@ class GameUiState extends Equatable {
       hintStartOrder: hintStartOrder ?? this.hintStartOrder,
       score: score ?? this.score,
       movesLeft: movesLeft ?? this.movesLeft,
+      maxMoves: maxMoves ?? this.maxMoves,
+      star3MaxMoves: star3MaxMoves ?? this.star3MaxMoves,
+      star2MaxMoves: star2MaxMoves ?? this.star2MaxMoves,
       foundWords: foundWords ?? this.foundWords,
       bestWord: bestWord ?? this.bestWord,
       bestWordScore: bestWordScore ?? this.bestWordScore,
@@ -174,6 +189,9 @@ class GameUiState extends Equatable {
     hintStartOrder,
     score,
     movesLeft,
+    maxMoves,
+    star3MaxMoves,
+    star2MaxMoves,
     foundWords,
     bestWord,
     bestWordScore,
@@ -225,11 +243,11 @@ class GameController extends Notifier<GameUiState> {
   TtsService get _tts => ref.read(ttsServiceProvider);
   HapticsService get _haptics => ref.read(hapticsServiceProvider);
 
-  void startLevel(
+  Future<void> startLevel(
     int levelId, {
     bool resumeIfSaved = true,
     bool autoHint = false,
-  }) {
+  }) async {
     final assets = ref.read(gameAssetsProvider);
     if (assets == null) return;
 
@@ -249,15 +267,27 @@ class GameController extends Notifier<GameUiState> {
       }
     }
 
+    final GeneratedBoard? generated = resumeSnap == null
+        ? await BoardGenerator.generateAsync(level, assets.dictionary)
+        : null;
+
     _engine = GameEngine(
       level: level,
       dictionary: assets.dictionary,
       resumeSnapshot: resumeSnap,
+      generatedBoardOverride: generated,
     );
 
     final isResumed = resumeSnap != null;
+    final initialPhase = isResumed
+        ? ControllerPhase.paused
+        : (_engine!.status == GameStatus.noWayForward
+              ? (_engine!.canUndo
+                    ? ControllerPhase.noWayForward
+                    : ControllerPhase.failed)
+              : ControllerPhase.playing);
     _syncFromEngine(
-      phase: isResumed ? ControllerPhase.paused : ControllerPhase.playing,
+      phase: initialPhase,
       clearLastResult: true,
       clearFeedback: true,
       clearDefinition: true,
@@ -266,7 +296,7 @@ class GameController extends Notifier<GameUiState> {
       _audio.setMusicDucked(true);
     }
 
-    if (autoHint && !isResumed) {
+    if (autoHint && !isResumed && initialPhase == ControllerPhase.playing) {
       hint();
     }
   }
@@ -401,7 +431,7 @@ class GameController extends Notifier<GameUiState> {
       return;
     }
 
-    // Valid word: enter animating state to lock input while board drops
+    // Valid word: animate strike-through in-place (no gravity or refill)
     _audio.playSfx(SoundEffect.valid);
     _haptics.light();
 
@@ -437,6 +467,9 @@ class GameController extends Notifier<GameUiState> {
       board: engine.board,
       score: engine.score,
       movesLeft: engine.movesLeft,
+      maxMoves: engine.effectiveMaxMoves,
+      star3MaxMoves: engine.effectiveStar3MaxMoves,
+      star2MaxMoves: engine.effectiveStar2MaxMoves,
       foundWords: engine.foundWords,
       bestWord: engine.bestWord,
       bestWordScore: engine.bestWordScore,
@@ -449,15 +482,13 @@ class GameController extends Notifier<GameUiState> {
       clearViolatedRule: true,
       potentialScore: 0,
       lastResult: result,
-      feedbackMessage: result.reshuffled
-          ? 'No moves, board reshuffled!'
-          : '+${result.wordScore}',
+      feedbackMessage: '+${result.wordScore}',
       definitionToast: defToast,
       activeDefinition: activeDef,
       clearDefinition: activeDef == null,
     );
 
-    await _wait(AppMotion.tileShift);
+    await _wait(AppMotion.normal);
 
     // Guard against dispose/abandon during animation
     if (_engine != engine || state.phase != ControllerPhase.animating) return;
@@ -467,11 +498,17 @@ class GameController extends Notifier<GameUiState> {
       await _saveRepo.clearActiveSave();
       _audio.playSfx(SoundEffect.levelComplete);
       state = state.copyWith(phase: ControllerPhase.completed);
-    } else if (result.gameStatus == GameStatus.failed) {
+    } else if (result.gameStatus == GameStatus.failed ||
+        (result.gameStatus == GameStatus.noWayForward && !engine.canUndo)) {
       await _tts.stop();
       await _saveRepo.clearActiveSave();
       _audio.playSfx(SoundEffect.levelFail);
       state = state.copyWith(phase: ControllerPhase.failed);
+    } else if (result.gameStatus == GameStatus.noWayForward) {
+      await _tts.stop();
+      await saveSnapshotNow();
+      _audio.playSfx(SoundEffect.invalid);
+      state = state.copyWith(phase: ControllerPhase.noWayForward);
     } else {
       await ref
           .read(progressNotifierProvider.notifier)
@@ -529,7 +566,13 @@ class GameController extends Notifier<GameUiState> {
   Future<void> shuffle() async {
     final engine = _engine;
     if (engine == null || state.phase != ControllerPhase.playing) return;
-    if (!engine.shuffle()) return;
+    final res = engine.shuffle();
+    if (!res.success) {
+      if (res.message != null) {
+        state = state.copyWith(feedbackMessage: res.message);
+      }
+      return;
+    }
     _audio.playSfx(SoundEffect.clear);
     _haptics.medium();
     _syncFromEngine(
@@ -542,7 +585,11 @@ class GameController extends Notifier<GameUiState> {
 
   Future<void> undo() async {
     final engine = _engine;
-    if (engine == null || state.phase != ControllerPhase.playing) return;
+    if (engine == null ||
+        (state.phase != ControllerPhase.playing &&
+            state.phase != ControllerPhase.noWayForward)) {
+      return;
+    }
     if (!engine.undo()) return;
     _audio.playSfx(SoundEffect.tap);
     _haptics.light();
@@ -560,7 +607,11 @@ class GameController extends Notifier<GameUiState> {
     if (engine == null) return;
     _definitionTimer?.cancel();
     await _tts.stop();
-    engine.restart();
+    final dict = _dictionary;
+    final generated = dict != null
+        ? await BoardGenerator.generateAsync(engine.level, dict)
+        : null;
+    engine.restart(generated);
     await _saveRepo.clearActiveSave();
     _syncFromEngine(
       phase: ControllerPhase.playing,
@@ -596,7 +647,11 @@ class GameController extends Notifier<GameUiState> {
 
   Future<void> saveSnapshotNow() async {
     final engine = _engine;
-    if (engine == null || engine.status != GameStatus.playing) return;
+    if (engine == null ||
+        (engine.status != GameStatus.playing &&
+            engine.status != GameStatus.noWayForward)) {
+      return;
+    }
     await _saveRepo.saveActiveGame(
       ActiveGameSave(
         levelId: engine.level.id,
@@ -622,6 +677,9 @@ class GameController extends Notifier<GameUiState> {
       hintPath: const [],
       score: engine.score,
       movesLeft: engine.movesLeft,
+      maxMoves: engine.effectiveMaxMoves,
+      star3MaxMoves: engine.effectiveStar3MaxMoves,
+      star2MaxMoves: engine.effectiveStar2MaxMoves,
       foundWords: engine.foundWords,
       bestWord: engine.bestWord,
       bestWordScore: engine.bestWordScore,

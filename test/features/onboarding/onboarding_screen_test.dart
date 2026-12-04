@@ -108,7 +108,7 @@ void main() {
 
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('Every Move Changes the Board'), findsOneWidget);
+    expect(find.text('Plan Every Word Carefully'), findsOneWidget);
     expect(find.text("Let's Play"), findsOneWidget);
 
     await tester.tap(find.text("Let's Play"));

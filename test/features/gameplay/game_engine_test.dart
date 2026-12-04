@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:twistword/features/gameplay/engine/dictionary.dart';
 import 'package:twistword/features/gameplay/engine/game_engine.dart';
-import 'package:twistword/features/gameplay/engine/solver.dart';
+import 'package:twistword/features/gameplay/engine/selection_logic.dart';
 import 'package:twistword/features/gameplay/models/models.dart';
 
 void main() {
@@ -23,26 +23,95 @@ void main() {
   );
 
   test(
-    'Invalid, tooShort, ruleViolation, and duplicate do not consume moves',
+    'Submit strikes tiles in-place without moving or replacing them, and struck tiles cannot be selected',
     () {
       final engine = GameEngine(level: level1, dictionary: dict);
-      expect(engine.movesLeft, 8);
+      final initialMoves = engine.movesLeft;
+      final planted = engine.plantedSolution.first;
 
       final shortRes = engine.submit([
         const Position(0, 0),
         const Position(0, 1),
       ]);
       expect(shortRes.status, SubmitStatus.tooShort);
-      expect(engine.movesLeft, 8);
+      expect(engine.movesLeft, initialMoves);
 
-      // Play a real word from solver
-      final best = BoardSolver.bestWord(engine.board, engine.rules, dict)!;
-      final validRes = engine.submit(best.path);
+      final validRes = engine.submit(planted.path);
       expect(validRes.status, SubmitStatus.valid);
-      expect(engine.movesLeft, 7);
-      expect(engine.score, best.score);
+      expect(validRes.struckPositions, planted.path);
+      expect(engine.movesLeft, initialMoves - 1);
+      expect(engine.score, validRes.wordScore);
 
-      // Submitting same word again (if letters still exist) or via crafted board
+      // Every tile stays in its exact position; submitted tiles are struck.
+      for (final p in planted.path) {
+        final t = engine.board.tileAt(p)!;
+        expect(t.struck, isTrue);
+        // Struck tiles cannot be tapped or dragged.
+        final tap = SelectionLogic.tapTile(
+          const [],
+          p,
+          engine.board,
+          engine.rules,
+        );
+        expect(tap.action, SelectionAction.ignoredRestricted);
+      }
+    },
+  );
+
+  test('Undo un-strikes tiles and restores exact state', () {
+    final engine = GameEngine(level: level1, dictionary: dict);
+    final planted = engine.plantedSolution.first;
+    final initialBoard = engine.board;
+    final initialMoves = engine.movesLeft;
+
+    final res1 = engine.submit(planted.path);
+    expect(res1.isValid, isTrue);
+    final afterSubmitBoard = engine.board;
+    expect(engine.canUndo, isTrue);
+
+    expect(engine.undo(), isTrue);
+    expect(engine.undosLeft, 2);
+    expect(engine.movesLeft, initialMoves);
+    expect(engine.score, 0);
+    expect(engine.board, initialBoard);
+    for (final p in planted.path) {
+      expect(engine.board.tileAt(p)!.struck, isFalse);
+    }
+
+    // Replaying same move produces identical board
+    final res2 = engine.submit(planted.path);
+    expect(res2.isValid, isTrue);
+    expect(engine.board, afterSubmitBoard);
+  });
+
+  test('Shuffle only rearranges unstruck tiles; struck tiles stay fixed', () {
+    final engine = GameEngine(level: level1, dictionary: dict);
+    final firstWord = engine.plantedSolution.first;
+    expect(engine.submit(firstWord.path).isValid, isTrue);
+
+    final struckPositions = firstWord.path.toSet();
+    final struckTilesBefore = {
+      for (final p in struckPositions) p: engine.board.tileAt(p),
+    };
+
+    final shuf1 = engine.shuffle();
+    expect(shuf1.success, isTrue);
+    expect(engine.shufflesLeft, 1);
+
+    for (final p in struckPositions) {
+      expect(engine.board.tileAt(p), struckTilesBefore[p]);
+      expect(engine.board.tileAt(p)!.struck, isTrue);
+    }
+
+    final shuf2 = engine.shuffle();
+    expect(shuf2.success, isTrue);
+    expect(engine.shufflesLeft, 0);
+    expect(engine.shuffle().success, isFalse);
+  });
+
+  test(
+    'Dead-end detection triggers GameStatus.noWayForward and undo recovers',
+    () {
       final craftedBoard = Board(
         rows: 3,
         cols: 3,
@@ -54,140 +123,70 @@ void main() {
           ],
           [
             Tile(id: 4, letter: 'R'),
-            Tile(id: 5, letter: 'E'),
-            Tile(id: 6, letter: 'E'),
+            Tile(id: 5, letter: 'X'),
+            Tile(id: 6, letter: 'Z'),
           ],
           [
-            Tile(id: 7, letter: 'X'),
-            Tile(id: 8, letter: 'Y'),
+            Tile(id: 7, letter: 'Q'),
+            Tile(id: 8, letter: 'X'),
             Tile(id: 9, letter: 'Z'),
           ],
         ],
       );
-      final e2 = GameEngine(
+      final engine = GameEngine(
         level: const LevelDef(
-          id: 5,
+          id: 1,
           chapter: 1,
-          rules: [
-            RuleSpec(id: 'no_letter', params: {'letter': 'E'}),
-          ],
-          goal: ScoreGoal(100),
+          goal: WordsGoal(2, minLength: 4),
           maxMoves: 4,
-          seed: 123,
+          seed: 1,
           gridSize: 3,
         ),
         dictionary: dict,
         initialBoardOverride: craftedBoard,
       );
 
-      final ruleFail = e2.submit(const [
+      // Submit STAR -> leaves only X, Z, Q, X, Z (cannot form another word)
+      final res = engine.submit(const [
+        Position(0, 0),
         Position(0, 1),
+        Position(0, 2),
         Position(1, 0),
-        Position(1, 1),
-        Position(1, 2),
-      ]); // TREE
-      expect(ruleFail.status, SubmitStatus.ruleViolation);
-      expect(ruleFail.violatedRuleId, 'no_letter');
-      expect(e2.movesLeft, 4);
+      ]);
+      expect(res.isValid, isTrue);
+      expect(res.gameStatus, GameStatus.noWayForward);
+      expect(engine.status, GameStatus.noWayForward);
+
+      // Undo recovers back to playing
+      expect(engine.undo(), isTrue);
+      expect(engine.status, GameStatus.playing);
     },
   );
 
-  test('Undo restores exact state including RNG for identical replay', () {
-    final engine = GameEngine(level: level1, dictionary: dict);
-    final best = BoardSolver.bestWord(engine.board, engine.rules, dict)!;
+  test(
+    'Save & restore round-trip preserves struck tiles and planted solution',
+    () {
+      final engine = GameEngine(level: level1, dictionary: dict);
+      final first = engine.plantedSolution.first;
+      expect(engine.submit(first.path).isValid, isTrue);
 
-    final firstBoardSnapshot = engine.board;
-    final res1 = engine.submit(best.path);
-    expect(res1.isValid, isTrue);
-    final afterSubmitBoard = engine.board;
-    expect(engine.canUndo, isTrue);
+      final snap = engine.snapshot();
+      final json = snap.toJson();
+      final restoredSnap = GameSnapshot.fromJson(json);
 
-    expect(engine.undo(), isTrue);
-    expect(engine.undosLeft, 2);
-    expect(engine.movesLeft, 8);
-    expect(engine.score, 0);
-    expect(engine.board, firstBoardSnapshot);
-
-    // Replay the exact same move -> must produce identical board
-    final res2 = engine.submit(best.path);
-    expect(res2.isValid, isTrue);
-    expect(engine.board, afterSubmitBoard);
-  });
-
-  test('Hint, shuffle, and restart work and respect limits', () {
-    final engine = GameEngine(level: level1, dictionary: dict);
-    for (var i = 0; i < GameConfig.hintsPerLevel; i++) {
-      expect(engine.hint(), isNotNull);
-    }
-    expect(engine.hintsLeft, 0);
-    expect(engine.hint(), isNull);
-
-    expect(engine.shuffle(), isTrue);
-    expect(engine.shuffle(), isTrue);
-    expect(engine.shufflesLeft, 0);
-    expect(engine.shuffle(), isFalse);
-
-    engine.restart();
-    expect(engine.hintsLeft, GameConfig.hintsPerLevel);
-    expect(engine.shufflesLeft, 2);
-    expect(engine.undosLeft, 3);
-    expect(engine.movesLeft, 8);
-    expect(engine.score, 0);
-  });
-
-  test('WordsGoal, CombinedGoal, duplicate word, and resumeSnapshot', () {
-    final craftedBoard = Board(
-      rows: 3,
-      cols: 3,
-      cells: const [
-        [
-          Tile(id: 1, letter: 'S'),
-          Tile(id: 2, letter: 'T'),
-          Tile(id: 3, letter: 'A'),
-        ],
-        [
-          Tile(id: 4, letter: 'R'),
-          Tile(id: 5, letter: 'O'),
-          Tile(id: 6, letter: 'N'),
-        ],
-        [
-          Tile(id: 7, letter: 'W'),
-          Tile(id: 8, letter: 'I'),
-          Tile(id: 9, letter: 'D'),
-        ],
-      ],
-    );
-    final engine = GameEngine(
-      level: const LevelDef(
-        id: 8,
-        chapter: 1,
-        goal: WordsGoal(2, minLength: 4),
-        maxMoves: 5,
-        seed: 123,
-        gridSize: 3,
-      ),
-      dictionary: dict,
-      initialBoardOverride: craftedBoard,
-    );
-
-    // STAR (4 letters)
-    final r1 = engine.submit(const [
-      Position(0, 0),
-      Position(0, 1),
-      Position(0, 2),
-      Position(1, 0),
-    ]);
-    expect(r1.isValid, isTrue);
-    expect(engine.isGoalMet, isFalse);
-
-    // Resume from snapshot preserves state
-    final resumed = GameEngine(
-      level: engine.level,
-      dictionary: dict,
-      resumeSnapshot: engine.snapshot(),
-    );
-    expect(resumed.foundWords, engine.foundWords);
-    expect(resumed.score, engine.score);
-    expect(resumed.movesLeft, engine.movesLeft);
-  });
+      final resumed = GameEngine(
+        level: engine.level,
+        dictionary: dict,
+        resumeSnapshot: restoredSnap,
+      );
+      expect(resumed.foundWords, engine.foundWords);
+      expect(resumed.score, engine.score);
+      expect(resumed.movesLeft, engine.movesLeft);
+      expect(resumed.plantedSolution, engine.plantedSolution);
+      expect(resumed.board, engine.board);
+      for (final p in first.path) {
+        expect(resumed.board.tileAt(p)!.struck, isTrue);
+      }
+    },
+  );
 }

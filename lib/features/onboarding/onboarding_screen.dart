@@ -118,9 +118,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     ),
                     _OnboardingPage(
                       illustration: _Page3Illustration(),
-                      title: 'Every Move Changes the Board',
+                      title: 'Plan Every Word Carefully',
                       description:
-                          'Used letters disappear, new spaces open up, and the remaining tiles fall into place.',
+                          'Used letters stay struck out, so plan your words before you spend them.',
                     ),
                   ],
                 ),
@@ -375,31 +375,16 @@ class _Page3Illustration extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Before column
+              // Before column: word selected
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    '1. Word Cleared',
+                    '1. Select Word',
                     style: AppTextStyles.labelSm.copyWith(color: c.muted),
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   _miniRow(['M', 'R', 'S'], LetterTileStatus.normal),
-                  const SizedBox(height: 4),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: List.generate(
-                      3,
-                      (_) => Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: Icon(
-                          Icons.arrow_downward_rounded,
-                          size: 16,
-                          color: c.secondary,
-                        ),
-                      ),
-                    ),
-                  ),
                   const SizedBox(height: 4),
                   _miniRow(['C', 'A', 'T'], LetterTileStatus.valid),
                   const SizedBox(height: 4),
@@ -414,18 +399,18 @@ class _Page3Illustration extends StatelessWidget {
                   size: 22,
                 ),
               ),
-              // After column
+              // After column: word struck in place
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    '2. Tiles Fall',
+                    '2. Tiles Struck',
                     style: AppTextStyles.labelSm.copyWith(color: c.muted),
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  _miniRow(['?', '?', '?'], LetterTileStatus.special),
-                  const SizedBox(height: 24),
                   _miniRow(['M', 'R', 'S'], LetterTileStatus.normal),
+                  const SizedBox(height: 4),
+                  _miniRow(['C', 'A', 'T'], LetterTileStatus.struck),
                   const SizedBox(height: 4),
                   _miniRow(['D', 'O', 'N'], LetterTileStatus.normal),
                 ],
@@ -436,10 +421,10 @@ class _Page3Illustration extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.south_rounded, size: 16, color: c.primary),
+              Icon(Icons.edit_off_rounded, size: 16, color: c.primary),
               const SizedBox(width: AppSpacing.xs),
               Text(
-                'Gravity shifts every column',
+                'Struck letters cannot be reused',
                 style: AppTextStyles.labelSm.copyWith(
                   color: c.onSurface,
                   fontWeight: FontWeight.w600,

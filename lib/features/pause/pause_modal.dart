@@ -112,18 +112,45 @@ class _PauseModalState extends ConsumerState<PauseModal> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Moves remaining',
+                      'Moves',
                       style: AppTextStyles.labelSm.copyWith(color: c.muted),
                     ),
-                    Text(
-                      '${state.movesLeft}',
-                      style: AppTextStyles.bodyMd.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: c.onSurface,
+                    const SizedBox(width: AppSpacing.xs),
+                    Flexible(
+                      child: Text(
+                        '${state.movesUsed} used · ${state.movesLeft} left',
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.bodyMd.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: c.onSurface,
+                        ),
                       ),
                     ),
                   ],
                 ),
+                if (state.star3MaxMoves > 0) ...[
+                  const SizedBox(height: 4),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Targets',
+                        style: AppTextStyles.labelSm.copyWith(color: c.muted),
+                      ),
+                      const SizedBox(width: AppSpacing.xs),
+                      Flexible(
+                        child: Text(
+                          '3-star <= ${state.star3MaxMoves} · 2-star <= ${state.star2MaxMoves}',
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.labelSm.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: c.primary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),

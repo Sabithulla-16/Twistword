@@ -37,14 +37,17 @@ void main() {
         final engine = GameEngine(level: variant, dictionary: dict);
 
         while (engine.status == GameStatus.playing) {
-          final best = BoardSolver.bestWord(
-            engine.board,
-            engine.rules,
-            dict,
-            excludedWords: engine.foundWords.toSet(),
+          final best = BoardSolver.bestWordKeepingGoalReachable(
+            board: engine.board,
+            rules: engine.rules,
+            dictionary: dict,
+            goal: variant.goal,
+            currentScore: engine.score,
+            foundWords: engine.foundWords,
+            movesLeft: engine.movesLeft,
           );
           if (best == null) {
-            if (!engine.shuffle()) break;
+            if (!engine.shuffle().success) break;
             continue;
           }
           engine.submit(best.path);
@@ -53,7 +56,7 @@ void main() {
         if (engine.status == GameStatus.completed) {
           wins++;
         }
-        totalMovesUsed += (level.maxMoves - engine.movesLeft);
+        totalMovesUsed += engine.movesUsed;
       }
 
       chapterWins[level.chapter] = chapterWins[level.chapter]! + wins;
@@ -62,7 +65,7 @@ void main() {
       final avgMoves = (totalMovesUsed / seedsPerLevel).toStringAsFixed(1);
       debugPrint(
         'L${level.id.toString().padLeft(2, '0')} (Ch${level.chapter}): '
-        '$wins/$seedsPerLevel wins, avgMoves=$avgMoves/${level.maxMoves}',
+        '$wins/$seedsPerLevel wins, avgMoves=$avgMoves',
       );
     }
 

@@ -15,6 +15,7 @@ enum LetterTileStatus {
   invalid,
   restricted,
   special,
+  struck,
 }
 
 /// Tactile rounded-square letter tile matching the Stitch design system.
@@ -51,6 +52,11 @@ class LetterTile extends StatelessWidget {
       LetterTileStatus.invalid => (c.error, c.onError, null),
       LetterTileStatus.restricted => (c.locked, c.onLocked, c.border),
       LetterTileStatus.special => (c.surface, c.onSurface, c.secondary),
+      LetterTileStatus.struck => (
+        c.surface.withValues(alpha: 0.55),
+        c.muted.withValues(alpha: 0.72),
+        c.border.withValues(alpha: 0.5),
+      ),
     };
 
     final double scale = switch (status) {
@@ -58,21 +64,26 @@ class LetterTile extends StatelessWidget {
       LetterTileStatus.valid ||
       LetterTileStatus.warning => 1.05,
       LetterTileStatus.restricted => 0.96,
+      LetterTileStatus.struck => 0.95,
       _ => 1.0,
     };
 
     final double radius = (size * 0.28).clamp(AppRadius.sm, AppRadius.lg);
     final double fontSize = (size * 0.48).clamp(14.0, 30.0);
+    final isDisabled =
+        status == LetterTileStatus.restricted ||
+        status == LetterTileStatus.struck;
 
     return Semantics(
       label:
           'Letter $letter'
           '${status == LetterTileStatus.restricted ? ', restricted' : ''}'
+          '${status == LetterTileStatus.struck ? ', used' : ''}'
           '${status == LetterTileStatus.special ? ', bonus tile' : ''}',
       button: onTap != null,
-      enabled: status != LetterTileStatus.restricted,
+      enabled: !isDisabled,
       child: GestureDetector(
-        onTap: status == LetterTileStatus.restricted ? null : onTap,
+        onTap: isDisabled ? null : onTap,
         child: AnimatedScale(
           scale: scale,
           duration: AppMotion.quick,
@@ -95,7 +106,7 @@ class LetterTile extends StatelessWidget {
                                 : 1.0,
                           )
                         : null),
-              boxShadow: status == LetterTileStatus.restricted
+              boxShadow: isDisabled
                   ? const []
                   : [
                       ...AppShadows.tile(brightness),
@@ -146,7 +157,7 @@ class LetterTile extends StatelessWidget {
                     left: size * 0.08,
                     child: _HintOrderBadge(order: hintOrder!, size: size),
                   ),
-                if (points != null && status != LetterTileStatus.restricted)
+                if (points != null && !isDisabled)
                   Positioned(
                     bottom: size * 0.08,
                     right: size * 0.12,
@@ -159,6 +170,27 @@ class LetterTile extends StatelessWidget {
                       ),
                     ),
                   ),
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween<double>(
+                        begin: status == LetterTileStatus.struck ? 0.0 : 0.0,
+                        end: status == LetterTileStatus.struck ? 1.0 : 0.0,
+                      ),
+                      duration: AppMotion.normal,
+                      curve: AppMotion.easeOut,
+                      builder: (context, progress, _) {
+                        if (progress <= 0.01) return const SizedBox.shrink();
+                        return CustomPaint(
+                          painter: _StrikeLinePainter(
+                            progress: progress,
+                            color: c.muted.withValues(alpha: 0.78),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -166,6 +198,29 @@ class LetterTile extends StatelessWidget {
       ),
     );
   }
+}
+
+class _StrikeLinePainter extends CustomPainter {
+  const _StrikeLinePainter({required this.progress, required this.color});
+
+  final double progress;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final start = Offset(size.width * 0.18, size.height * 0.82);
+    final end = Offset(size.width * 0.82, size.height * 0.18);
+    final current = Offset.lerp(start, end, progress)!;
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = (size.width * 0.075).clamp(2.0, 4.0)
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(start, current, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _StrikeLinePainter oldDelegate) =>
+      oldDelegate.progress != progress || oldDelegate.color != color;
 }
 
 class _HintOrderBadge extends StatefulWidget {

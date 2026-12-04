@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import 'board.dart';
+import 'planted_word.dart';
 
 /// Complete serializable snapshot of an active game (for undo & resume).
 class GameSnapshot extends Equatable {
@@ -16,8 +17,13 @@ class GameSnapshot extends Equatable {
     required this.hintsLeft,
     required this.shufflesLeft,
     required this.undosLeft,
+    List<PlantedWord> plantedSolution = const [],
+    this.derivedMaxMoves,
+    this.derivedStar3MaxMoves,
+    this.derivedStar2MaxMoves,
     List<GameSnapshot> undoStack = const [],
   }) : foundWords = List.unmodifiable(foundWords),
+       plantedSolution = List.unmodifiable(plantedSolution),
        undoStack = List.unmodifiable(undoStack);
 
   final Board board;
@@ -31,6 +37,10 @@ class GameSnapshot extends Equatable {
   final int hintsLeft;
   final int shufflesLeft;
   final int undosLeft;
+  final List<PlantedWord> plantedSolution;
+  final int? derivedMaxMoves;
+  final int? derivedStar3MaxMoves;
+  final int? derivedStar2MaxMoves;
   final List<GameSnapshot> undoStack;
 
   GameSnapshot copyWith({
@@ -45,6 +55,10 @@ class GameSnapshot extends Equatable {
     int? hintsLeft,
     int? shufflesLeft,
     int? undosLeft,
+    List<PlantedWord>? plantedSolution,
+    int? derivedMaxMoves,
+    int? derivedStar3MaxMoves,
+    int? derivedStar2MaxMoves,
     List<GameSnapshot>? undoStack,
   }) {
     return GameSnapshot(
@@ -59,6 +73,10 @@ class GameSnapshot extends Equatable {
       hintsLeft: hintsLeft ?? this.hintsLeft,
       shufflesLeft: shufflesLeft ?? this.shufflesLeft,
       undosLeft: undosLeft ?? this.undosLeft,
+      plantedSolution: plantedSolution ?? this.plantedSolution,
+      derivedMaxMoves: derivedMaxMoves ?? this.derivedMaxMoves,
+      derivedStar3MaxMoves: derivedStar3MaxMoves ?? this.derivedStar3MaxMoves,
+      derivedStar2MaxMoves: derivedStar2MaxMoves ?? this.derivedStar2MaxMoves,
       undoStack: undoStack ?? this.undoStack,
     );
   }
@@ -75,6 +93,13 @@ class GameSnapshot extends Equatable {
     'hintsLeft': hintsLeft,
     'shufflesLeft': shufflesLeft,
     'undosLeft': undosLeft,
+    if (plantedSolution.isNotEmpty)
+      'plantedSolution': [for (final p in plantedSolution) p.toJson()],
+    if (derivedMaxMoves != null) 'derivedMaxMoves': derivedMaxMoves,
+    if (derivedStar3MaxMoves != null)
+      'derivedStar3MaxMoves': derivedStar3MaxMoves,
+    if (derivedStar2MaxMoves != null)
+      'derivedStar2MaxMoves': derivedStar2MaxMoves,
     if (undoStack.isNotEmpty)
       'undoStack': [for (final s in undoStack) s.toJson()],
   };
@@ -86,6 +111,15 @@ class GameSnapshot extends Equatable {
       for (final item in rawUndo.take(3)) {
         if (item is Map<String, dynamic>) {
           parsedUndo.add(GameSnapshot.fromJson(item));
+        }
+      }
+    }
+    final rawPlanted = json['plantedSolution'];
+    final parsedPlanted = <PlantedWord>[];
+    if (rawPlanted is List) {
+      for (final item in rawPlanted) {
+        if (item is Map<String, dynamic>) {
+          parsedPlanted.add(PlantedWord.fromJson(item));
         }
       }
     }
@@ -101,6 +135,10 @@ class GameSnapshot extends Equatable {
       hintsLeft: (json['hintsLeft'] as num).toInt(),
       shufflesLeft: (json['shufflesLeft'] as num).toInt(),
       undosLeft: (json['undosLeft'] as num).toInt(),
+      plantedSolution: parsedPlanted,
+      derivedMaxMoves: (json['derivedMaxMoves'] as num?)?.toInt(),
+      derivedStar3MaxMoves: (json['derivedStar3MaxMoves'] as num?)?.toInt(),
+      derivedStar2MaxMoves: (json['derivedStar2MaxMoves'] as num?)?.toInt(),
       undoStack: parsedUndo,
     );
   }
@@ -118,6 +156,10 @@ class GameSnapshot extends Equatable {
     hintsLeft,
     shufflesLeft,
     undosLeft,
+    plantedSolution,
+    derivedMaxMoves,
+    derivedStar3MaxMoves,
+    derivedStar2MaxMoves,
     undoStack,
   ];
 }

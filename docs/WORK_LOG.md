@@ -455,3 +455,12 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T7.1.c — New board model (planted words, no gravity/refill, struck tiles stay)
 ⏳ STARTED
+✅ DONE
+- Replaced gravity/refill (`board_physics.dart` deleted) with deterministic isolate-backed `BoardGenerator` planting `K` disjoint, rule-compliant common words on contiguous paths, deriving `star3MaxMoves = K`, `star2MaxMoves = K + 1`, `maxMoves = K + slack` (`GameConfig.moveSlackForChapter`).
+- Added `Tile.struck`, `PlantedWord`, `GameStatus.noWayForward`, `BoardSolver.checkGoalReachable` (40 ms budget), `BoardSolver.bestWordKeepingGoalReachable`, planted-aware letter-by-letter `requestHint`, unstruck-only `shuffle()`, and undo-from-`noWayForward` in `GameEngine`.
+- Updated `LetterTile` (dimmed struck state + animated strike line), `GameBoardWidget`, `GameController`, `NoWayForwardModal`, `PauseModal` & `LevelCompleteScreen` (moves used + star thresholds), `OnboardingScreen` p3 (struck-tile copy & widget illustration), `HomeScreen` mini-grid, and schema v3 migration (`AppSaveData` v1/v2->v3, `ActiveGameSave` v1/v2 discarded).
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (107/107 passed, incl. 200 random rule-combo seeds & 30-level balance Ch1=100%, Ch2=90%, Ch3=74%).
+
+---
+### T7.2.a — Level expansion (5 chapters x 15 = 75 levels) & 15-rule catalog
+⏳ STARTED

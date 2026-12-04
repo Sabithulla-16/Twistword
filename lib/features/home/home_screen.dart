@@ -420,6 +420,17 @@ class _ContinuePlayingCard extends StatelessWidget {
   }
 
   List<List<String>> _buildPreviewLetters() {
+    if (activeSave != null && activeSave!.levelId == levelId) {
+      try {
+        final snap = GameSnapshot.fromJson(activeSave!.snapshot);
+        return [
+          for (var r = 0; r < 4; r++)
+            [for (var c = 0; c < 4; c++) snap.board.cells[r][c]?.letter ?? 'A'],
+        ];
+      } catch (_) {
+        // Fall back to deterministic level board below.
+      }
+    }
     if (assets != null && levelDef != null) {
       final board = BoardGenerator.generate(
         levelDef!,

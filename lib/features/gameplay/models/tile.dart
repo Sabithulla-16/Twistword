@@ -1,21 +1,28 @@
 import 'package:equatable/equatable.dart';
 
 /// Stored state of a tile on the board (valid/invalid are transient UI states).
-enum TileState { normal, selected, restricted, special }
+enum TileState { normal, selected, restricted, special, struck }
 
-/// A single letter tile instance with a stable [id] across gravity drops.
+/// A single letter tile instance on the fixed board.
 class Tile extends Equatable {
-  const Tile({required this.id, required this.letter, this.special = false});
+  const Tile({
+    required this.id,
+    required this.letter,
+    this.special = false,
+    this.struck = false,
+  });
 
   final int id;
   final String letter;
   final bool special;
+  final bool struck;
 
-  Tile copyWith({int? id, String? letter, bool? special}) {
+  Tile copyWith({int? id, String? letter, bool? special, bool? struck}) {
     return Tile(
       id: id ?? this.id,
       letter: letter ?? this.letter,
       special: special ?? this.special,
+      struck: struck ?? this.struck,
     );
   }
 
@@ -23,6 +30,7 @@ class Tile extends Equatable {
     'id': id,
     'letter': letter,
     'special': special,
+    if (struck) 'struck': true,
   };
 
   factory Tile.fromJson(Map<String, dynamic> json) {
@@ -30,11 +38,12 @@ class Tile extends Equatable {
       id: (json['id'] as num).toInt(),
       letter: (json['letter'] as String).toUpperCase(),
       special: json['special'] as bool? ?? false,
+      struck: json['struck'] as bool? ?? false,
     );
   }
 
   @override
-  List<Object?> get props => [id, letter, special];
+  List<Object?> get props => [id, letter, special, struck];
 }
 
 /// Grid coordinate where `row == 0` is top and `col == 0` is left.

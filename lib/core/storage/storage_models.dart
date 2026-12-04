@@ -401,7 +401,7 @@ class AppSaveData extends Equatable {
     this.progress = const PlayerProgress(),
   });
 
-  static const int currentVersion = 2;
+  static const int currentVersion = 3;
 
   final int version;
   final bool onboardingDone;
@@ -431,8 +431,8 @@ class AppSaveData extends Equatable {
 
   factory AppSaveData.fromJson(Map<String, dynamic> json) {
     final ver = (json['version'] as num?)?.toInt();
-    // Accept v1 (auto-migrated to v2) and v2; reject unknown/future versions.
-    if (ver == null || (ver != 1 && ver != currentVersion)) {
+    // Accept v1/v2 (auto-migrated to v3) and v3; reject unknown/future versions.
+    if (ver == null || (ver != 1 && ver != 2 && ver != currentVersion)) {
       return const AppSaveData();
     }
     return AppSaveData(
@@ -475,7 +475,7 @@ class ActiveGameSave extends Equatable {
     final ver = (json['version'] as num?)?.toInt();
     final levelId = (json['levelId'] as num?)?.toInt();
     final snap = json['snapshot'];
-    if ((ver != 1 && ver != AppSaveData.currentVersion) ||
+    if (ver != AppSaveData.currentVersion ||
         levelId == null ||
         snap is! Map<String, dynamic>) {
       return null;

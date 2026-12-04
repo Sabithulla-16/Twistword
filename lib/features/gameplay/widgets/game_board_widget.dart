@@ -11,7 +11,7 @@ import '../engine/word_validity.dart';
 import '../models/models.dart';
 
 /// Interactive 6x6 (or NxN) letter grid with tap + drag selection,
-/// connecting path painter, and AnimatedPositioned gravity drops.
+/// connecting path painter, and in-place struck tiles.
 class GameBoardWidget extends StatefulWidget {
   const GameBoardWidget({
     super.key,
@@ -255,7 +255,9 @@ class _GameBoardWidgetState extends State<GameBoardWidget>
   }) {
     final restricted = widget.rules.isTileRestricted(tile, widget.board);
     final LetterTileStatus status;
-    if (restricted) {
+    if (tile.struck) {
+      status = LetterTileStatus.struck;
+    } else if (restricted) {
       status = LetterTileStatus.restricted;
     } else if (isSelected && widget.flashStatus != null) {
       status = widget.flashStatus!;
@@ -273,10 +275,8 @@ class _GameBoardWidgetState extends State<GameBoardWidget>
       status = LetterTileStatus.normal;
     }
 
-    return AnimatedPositioned(
-      key: ValueKey(tile.id),
-      duration: AppMotion.tileShift,
-      curve: AppMotion.tileShiftCurve,
+    return Positioned(
+      key: ValueKey('${pos.row}_${pos.col}_${tile.id}'),
       left: pos.col * stride,
       top: pos.row * stride,
       width: tileSize,

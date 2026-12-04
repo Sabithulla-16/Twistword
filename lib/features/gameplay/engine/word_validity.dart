@@ -164,7 +164,11 @@ abstract final class WordValidityEvaluator {
         final np = Position(last.row + dr, last.col + dc);
         if (!board.inBounds(np) || used.contains(np)) continue;
         final tile = board.tileAt(np);
-        if (tile == null || rules.isTileRestricted(tile, board)) continue;
+        if (tile == null ||
+            tile.struck ||
+            rules.isTileRestricted(tile, board)) {
+          continue;
+        }
         if (!rules.canExtend(path, np, board)) continue;
 
         final cu = tile.letter.toUpperCase().codeUnitAt(0);

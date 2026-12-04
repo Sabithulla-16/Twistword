@@ -168,6 +168,15 @@ void main() {
       );
 
       await progressRepo.recordWordFound(word: 'STAR', score: 25, levelId: 3);
+      // Old v1/v2 active saves are safely discarded on schema v3.
+      expect(
+        ActiveGameSave.fromJson(const {
+          'version': 2,
+          'levelId': 1,
+          'snapshot': {'score': 10},
+        }),
+        isNull,
+      );
       final p = progressRepo.loadProgress();
       expect(p.wordEntries['STAR']?.timesFound, 2);
       expect(p.wordEntries['STAR']?.bestScore, 25);

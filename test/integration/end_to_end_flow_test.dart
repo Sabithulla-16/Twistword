@@ -11,8 +11,10 @@ import 'package:twistword/core/haptics/haptics_service.dart';
 import 'package:twistword/core/storage/storage_providers.dart';
 import 'package:twistword/features/gameplay/controller/game_assets.dart';
 import 'package:twistword/features/gameplay/controller/game_controller.dart';
+import 'package:twistword/features/gameplay/engine/board_generator.dart';
 import 'package:twistword/features/gameplay/engine/dictionary.dart';
 import 'package:twistword/features/gameplay/engine/level_loader.dart';
+import 'package:twistword/features/gameplay/engine/solver.dart';
 import 'package:twistword/features/gameplay/screens/game_screen.dart';
 import 'package:twistword/features/home/progress_notifier.dart';
 
@@ -20,6 +22,7 @@ void main() {
   late GameAssets assets;
 
   setUpAll(() async {
+    BoardGenerator.runInIsolate = false;
     final dictRaw = await File('assets/dictionary/words.txt').readAsString();
     final levelsRaw = await File('assets/levels/levels.json').readAsString();
     assets = GameAssets(
@@ -84,17 +87,24 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(GameScreen), findsOneWidget);
 
-      // Play Level 1 to completion using letter-by-letter Hint + tap + Submit
+      // Play Level 1 to completion using solver-selected tiles + Submit
       final ctrl = container.read(gameControllerProvider.notifier);
+      var safety = 0;
       while (container.read(gameControllerProvider).phase ==
-          ControllerPhase.playing) {
-        var safety = 0;
-        while (!container.read(gameControllerProvider).isCurrentWordValid &&
-            safety++ < 10) {
-          ctrl.hint();
-          final hp = container.read(gameControllerProvider).hintPath;
-          if (hp.isEmpty) break;
-          ctrl.selectTile(hp.last);
+              ControllerPhase.playing &&
+          safety++ < 15) {
+        final cur = container.read(gameControllerProvider);
+        final best = BoardSolver.bestWordKeepingGoalReachable(
+          board: cur.board!,
+          rules: cur.rules,
+          dictionary: assets.dictionary,
+          goal: cur.level!.goal,
+          currentScore: cur.score,
+          foundWords: cur.foundWords,
+          movesLeft: cur.movesLeft,
+        )!;
+        for (final pos in best.path) {
+          ctrl.selectTile(pos);
         }
         await ctrl.submit();
         await tester.pumpAndSettle();

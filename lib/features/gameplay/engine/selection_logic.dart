@@ -29,7 +29,7 @@ abstract final class SelectionLogic {
     RuleSet rules,
   ) {
     final tile = board.tileAt(pos);
-    if (tile == null) {
+    if (tile == null || tile.struck) {
       return SelectionStepResult(
         path: currentPath,
         action: SelectionAction.ignoredRestricted,
@@ -37,7 +37,7 @@ abstract final class SelectionLogic {
     }
 
     if (currentPath.isEmpty) {
-      if (rules.isTileRestricted(tile, board)) {
+      if (tile.struck || rules.isTileRestricted(tile, board)) {
         return SelectionStepResult(
           path: currentPath,
           action: SelectionAction.ignoredRestricted,
@@ -84,7 +84,7 @@ abstract final class SelectionLogic {
     }
 
     final tile = board.tileAt(pos);
-    if (tile == null) {
+    if (tile == null || tile.struck) {
       return SelectionStepResult(
         path: currentPath,
         action: SelectionAction.ignoredRestricted,
@@ -92,7 +92,7 @@ abstract final class SelectionLogic {
     }
 
     if (currentPath.isEmpty) {
-      if (rules.isTileRestricted(tile, board)) {
+      if (tile.struck || rules.isTileRestricted(tile, board)) {
         return SelectionStepResult(
           path: currentPath,
           action: SelectionAction.ignoredRestricted,
@@ -132,7 +132,7 @@ abstract final class SelectionLogic {
         action: SelectionAction.ignoredMaxLength,
       );
     }
-    if (rules.isTileRestricted(tile, board)) {
+    if (tile.struck || rules.isTileRestricted(tile, board)) {
       return SelectionStepResult(
         path: currentPath,
         action: SelectionAction.ignoredRestricted,

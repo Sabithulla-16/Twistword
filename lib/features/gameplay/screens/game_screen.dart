@@ -13,6 +13,7 @@ import '../widgets/game_action_row.dart';
 import '../widgets/game_board_widget.dart';
 import '../widgets/game_header_bar.dart';
 import '../widgets/meaning_card.dart';
+import '../widgets/no_way_forward_modal.dart';
 import '../widgets/word_preview_bar.dart';
 
 /// Main non-scrolling Gameplay Screen matching Stitch `06_gameplay_light/dark.html`.
@@ -42,13 +43,17 @@ class _GameScreenState extends ConsumerState<GameScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     if (widget.autoStart) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (!mounted) return;
-        ref
+        await ref
             .read(gameControllerProvider.notifier)
             .startLevel(widget.levelId, autoHint: widget.autoHint);
-        if (ref.read(gameControllerProvider).phase == ControllerPhase.paused) {
+        if (!mounted) return;
+        final phase = ref.read(gameControllerProvider).phase;
+        if (phase == ControllerPhase.paused) {
           _openPauseModal();
+        } else if (phase == ControllerPhase.noWayForward) {
+          _openNoWayForwardModal();
         }
       });
     }
@@ -89,6 +94,41 @@ class _GameScreenState extends ConsumerState<GameScreen>
     _pauseDialogOpen = false;
   }
 
+  Future<void> _openNoWayForwardModal() async {
+    if (_pauseDialogOpen || !mounted) return;
+    _pauseDialogOpen = true;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.transparent,
+      builder: (dialogCtx) => Consumer(
+        builder: (context, ref, _) {
+          final st = ref.watch(gameControllerProvider);
+          return NoWayForwardModal(
+            canUndo: st.canUndo,
+            undosLeft: st.undosLeft,
+            onUndo: () async {
+              Navigator.of(dialogCtx).pop();
+              await ref.read(gameControllerProvider.notifier).undo();
+            },
+            onRestart: () async {
+              Navigator.of(dialogCtx).pop();
+              await ref.read(gameControllerProvider.notifier).restart();
+            },
+            onLevelSelect: () async {
+              Navigator.of(dialogCtx).pop();
+              await ref.read(gameControllerProvider.notifier).abandonGame();
+              if (mounted) {
+                this.context.go(AppRoutes.levels);
+              }
+            },
+          );
+        },
+      ),
+    );
+    _pauseDialogOpen = false;
+  }
+
   Future<void> _openRuleInfo() async {
     final level = ref.read(gameControllerProvider).level;
     if (level == null || level.rules.isEmpty) return;
@@ -119,6 +159,8 @@ class _GameScreenState extends ConsumerState<GameScreen>
       } else if (next == ControllerPhase.failed) {
         _navigatedResult = true;
         context.go(AppRoutes.failed);
+      } else if (next == ControllerPhase.noWayForward) {
+        _openNoWayForwardModal();
       }
     });
 

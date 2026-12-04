@@ -104,7 +104,7 @@ void main() {
       expect(deadEnd.consumedCharge, isFalse);
       expect(
         deadEnd.message,
-        "This path can't become a word. Tap the last tile to undo.",
+        'Tap the first letter to clear or tap the last tile to undo.',
       );
       expect(deadEnd.revealedTiles, const [Position(1, 0)]);
       expect(engine.hintsLeft, 4);

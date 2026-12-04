@@ -12,6 +12,7 @@ import 'package:twistword/core/storage/storage_providers.dart';
 import 'package:twistword/core/theme/app_theme.dart';
 import 'package:twistword/features/gameplay/controller/game_assets.dart';
 import 'package:twistword/features/gameplay/controller/game_controller.dart';
+import 'package:twistword/features/gameplay/engine/board_generator.dart';
 import 'package:twistword/features/gameplay/engine/dictionary.dart';
 import 'package:twistword/features/gameplay/engine/level_loader.dart';
 import 'package:twistword/features/gameplay/screens/game_screen.dart';
@@ -20,6 +21,7 @@ void main() {
   late GameAssets assets;
 
   setUpAll(() async {
+    BoardGenerator.runInIsolate = false;
     final dictRaw = await File('assets/dictionary/words.txt').readAsString();
     final levelsRaw = await File('assets/levels/levels.json').readAsString();
     assets = GameAssets(
