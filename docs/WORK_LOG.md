@@ -592,3 +592,13 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T8.1.g — Rewarded-ad & hint tests
 ⏳ STARTED
+✅ DONE
+- Added `test/core/ads/hint_ad_test.dart` (12 tests):
+  - `AdConfig` debug/profile test-ID enforcement, release empty/live handling, `testDeviceIds` parsing, and repository-wide grep asserting zero hardcoded live AdMob IDs.
+  - `HintAdController` full state machine (all 7 states, offline->online auto-preload, load failure + retry, exact +3 reward, early dismissal = 0, refill cap = 3, persistence in `ActiveGameSave`, `adsDisabled`, daily mode parity).
+  - `GameActionRow` widget tests in light & dark themes at 360x640 across all visual states + `"+3 hints"` + tooltip, `GameScreen` offline snackbar + `adShowing` lifecycle guard, and `SettingsScreen` `"Ad privacy choices"` visibility.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/core/ads/hint_ad_test.dart` (12/12 passed).
+
+---
+### T8.2.a — Legal single source of truth & generator (`tool/build_legal.dart`)
+⏳ STARTED
