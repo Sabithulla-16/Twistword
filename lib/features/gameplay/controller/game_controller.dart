@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/ads/hint_ad_controller.dart';
 import '../../../core/audio/audio_service.dart';
 import '../../../core/audio/tts_service.dart';
 import '../../../core/dictionary/definition_repository.dart';
@@ -637,9 +638,33 @@ class GameController extends Notifier<GameUiState> {
         );
         if (outcome.consumedCharge) {
           unawaited(saveSnapshotNow());
+          ref
+              .read(hintAdControllerProvider.notifier)
+              .syncFromGame(
+                hintsLeft: engine.hintsLeft,
+                adRefillsUsed: engine.adRefillsUsed,
+              );
         }
         return;
     }
+  }
+
+  /// Grants [GameConfig.hintsPerRewardedAd] hint charges after a rewarded ad
+  /// completes and persists the snapshot immediately.
+  Future<bool> grantAdHintRefill() async {
+    final engine = _engine;
+    if (engine == null) return false;
+    final granted = engine.grantAdHintRefill();
+    if (!granted) return false;
+    state = state.copyWith(hintsLeft: engine.hintsLeft);
+    await saveSnapshotNow();
+    ref
+        .read(hintAdControllerProvider.notifier)
+        .syncFromGame(
+          hintsLeft: engine.hintsLeft,
+          adRefillsUsed: engine.adRefillsUsed,
+        );
+    return true;
   }
 
   Future<void> shuffle() async {
@@ -800,6 +825,12 @@ class GameController extends Notifier<GameUiState> {
       clearLastResult: clearLastResult,
       clearDefinition: clearDefinition,
     );
+    ref
+        .read(hintAdControllerProvider.notifier)
+        .syncFromGame(
+          hintsLeft: engine.hintsLeft,
+          adRefillsUsed: engine.adRefillsUsed,
+        );
   }
 }
 

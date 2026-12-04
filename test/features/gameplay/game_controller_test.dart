@@ -14,6 +14,7 @@ import 'package:twistword/features/gameplay/engine/level_loader.dart';
 import 'package:twistword/features/gameplay/engine/solver.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   late GameAssets assets;
 
   setUpAll(() async {

@@ -565,3 +565,13 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T8.1.d — Hint button UI, "+3 hints" animation, tooltip & `adShowing` guard
 ⏳ STARTED
+✅ DONE
+- Updated `GameActionRow` (`lib/features/gameplay/widgets/game_action_row.dart`) with `_HintActionButton` & `_AdStatusBadge` (count badge when `hintsLeft > 0`, `Icons.smart_display_rounded` when 0, spinner on `adLoading`, `Icons.wifi_off_rounded` overlay on `offline`, `"+3 hints"` `AnimatedSwitcher` feedback, disabled cap/unavailable states, and dismissible first-time tooltip `"Out of hints? Watch a short ad to get 3 more"`).
+- Wired `GameController.grantAdHintRefill()` and `hintAdControllerProvider.syncFromGame(...)` across all game modes.
+- Added `adShowing` lifecycle guard in `GameScreen` and `TwistWordApp`, plus snackbar listener for offline/cap/dismissed-early/retry messages.
+- Guarded `ConnectivityNetworkStatusService` and `UmpConsentService` against uninitialized bindings/platform channels in unit/widget tests.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (`game_screen_test`, `game_controller_test`: 8/8 passed).
+
+---
+### T8.1.e — Android native configuration (no build)
+⏳ STARTED

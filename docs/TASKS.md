@@ -115,7 +115,7 @@ Every screen: fetch Stitch first, build real UI + real state, light/dark, multi-
 - [x] **T8.1.a Official AdMob & UMP docs:** Fetch current `google_mobile_ads` & UMP Flutter guides, verify Flutter/Dart/Android SDK compatibility.
 - [x] **T8.1.b Hint economy:** `freeHintsPerLevel = 3`, `hintsPerRewardedAd = 3`, `maxAdRefillsPerLevel = 3`, persist `hintsLeft` & `adRefillsUsed` (schema v5), `stats.adsWatched`.
 - [x] **T8.1.c Ad service architecture:** `core/ads/` (`ad_config.dart`, `rewarded_ad_service.dart` + Google/fake impls, `consent_service.dart`, `network_status_service.dart` via `connectivity_plus`, `hint_ad_controller.dart`), non-blocking post-splash init.
-- [ ] **T8.1.d Hint button UI & state machine:** Ad icon, loading spinner, wifi-off overlay, "+3 hints" animation, first-time tooltip, `adShowing` audio/TTS/lifecycle guard.
+- [x] **T8.1.d Hint button UI & state machine:** Ad icon, loading spinner, wifi-off overlay, "+3 hints" animation, first-time tooltip, `adShowing` audio/TTS/lifecycle guard.
 - [ ] **T8.1.e Android native config:** `AndroidManifest.xml` (`INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID`, `APPLICATION_ID` placeholder), `build.gradle.kts` (`minSdk`/`compileSdk`/`manifestPlaceholders`), ProGuard/R8 check (no build).
 - [ ] **T8.1.f Consent (UMP) & Settings:** Non-blocking UMP consent check + Settings `"Ad privacy choices"` row when required.
 - [ ] **T8.1.g Rewarded-ad & hint tests:** State machine (all rows), `ad_config` debug/release/source-grep, hint button light/dark/360x640, lifecycle `adShowing`, daily + normal modes.

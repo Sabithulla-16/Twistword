@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/routes.dart';
+import '../../../core/ads/hint_ad_controller.dart';
 import '../../../core/audio/tts_service.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../daily/daily_notifier.dart';
@@ -74,6 +75,9 @@ class _GameScreenState extends ConsumerState<GameScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (ref.read(hintAdControllerProvider).adShowing) {
+      return;
+    }
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.inactive) {
       final ctrl = ref.read(gameControllerProvider.notifier);
@@ -174,6 +178,21 @@ class _GameScreenState extends ConsumerState<GameScreen>
         _openNoWayForwardModal();
       }
     });
+
+    ref.listen<HintAdState>(hintAdControllerProvider, (prev, next) {
+      if (!mounted) return;
+      final msg = next.feedbackMessage;
+      if (msg != null &&
+          next.feedbackIsSnackbar &&
+          msg != prev?.feedbackMessage) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(msg)));
+        ref.read(hintAdControllerProvider.notifier).clearFeedback();
+      }
+    });
+
+    final hintAdState = ref.watch(hintAdControllerProvider);
 
     final level = state.level;
     final board = state.board;
@@ -283,9 +302,25 @@ class _GameScreenState extends ConsumerState<GameScreen>
                         shufflesLeft: state.shufflesLeft,
                         undosLeft: state.undosLeft,
                         canUndo: state.canUndo,
-                        locked: state.phase != ControllerPhase.playing,
-                        onHint: () =>
-                            ref.read(gameControllerProvider.notifier).hint(),
+                        locked:
+                            state.phase != ControllerPhase.playing ||
+                            hintAdState.adShowing,
+                        hintVisualState: hintAdState.visualState,
+                        justGrantedHints: hintAdState.justGrantedHints,
+                        showAdTooltip: hintAdState.showFirstTimeTooltip,
+                        onDismissAdTooltip: () => ref
+                            .read(hintAdControllerProvider.notifier)
+                            .dismissFirstTimeTooltip(),
+                        onHint: () => ref
+                            .read(hintAdControllerProvider.notifier)
+                            .handleHintTap(
+                              onUseNormalHint: () => ref
+                                  .read(gameControllerProvider.notifier)
+                                  .hint(),
+                              onGrantAdRefill: () => ref
+                                  .read(gameControllerProvider.notifier)
+                                  .grantAdHintRefill(),
+                            ),
                         onShuffle: () =>
                             ref.read(gameControllerProvider.notifier).shuffle(),
                         onUndo: () =>

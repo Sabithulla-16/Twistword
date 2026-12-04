@@ -17,9 +17,13 @@ abstract interface class NetworkStatusService {
 class ConnectivityNetworkStatusService implements NetworkStatusService {
   ConnectivityNetworkStatusService({Connectivity? connectivity})
     : _connectivity = connectivity ?? Connectivity() {
-    _sub = _connectivity.onConnectivityChanged.listen((results) {
-      _update(_hasNetwork(results));
-    });
+    try {
+      _sub = _connectivity.onConnectivityChanged.listen((results) {
+        _update(_hasNetwork(results));
+      });
+    } catch (_) {
+      // Safe when ServicesBinding is not initialized (e.g. pure Dart unit tests).
+    }
   }
 
   final Connectivity _connectivity;
@@ -59,7 +63,11 @@ class ConnectivityNetworkStatusService implements NetworkStatusService {
 
   @override
   void dispose() {
-    unawaited(_sub?.cancel());
+    try {
+      unawaited(_sub?.cancel());
+    } catch (_) {
+      // Safe when ServicesBinding is not initialized.
+    }
     unawaited(_controller.close());
   }
 }

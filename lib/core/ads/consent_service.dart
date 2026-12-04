@@ -45,31 +45,36 @@ class UmpConsentService implements ConsentService {
     final completer = Completer<ConsentSnapshot>();
     try {
       final params = ConsentRequestParameters();
-      ConsentInformation.instance.requestConsentInfoUpdate(
-        params,
-        () async {
-          try {
-            await _loadAndShowFormIfRequired();
-            await _refreshStatus(attempted: true);
-          } catch (e) {
-            debugPrint('UMP form flow error: $e');
-            await _refreshStatus(attempted: true);
-          }
-          if (!completer.isCompleted) completer.complete(_current);
-        },
-        (FormError error) async {
-          debugPrint(
-            'UMP consent info update skipped/failed '
-            '(${error.errorCode}): ${error.message}',
+      runZonedGuarded(
+        () {
+          ConsentInformation.instance.requestConsentInfoUpdate(
+            params,
+            () async {
+              try {
+                await _loadAndShowFormIfRequired();
+                await _refreshStatus(attempted: true);
+              } catch (e) {
+                debugPrint('UMP form flow error: $e');
+                await _refreshStatus(attempted: true);
+              }
+              if (!completer.isCompleted) completer.complete(_current);
+            },
+            (FormError error) async {
+              debugPrint(
+                'UMP consent info update skipped/failed '
+                '(${error.errorCode}): ${error.message}',
+              );
+              await _refreshStatus(attempted: false);
+              if (!completer.isCompleted) completer.complete(_current);
+            },
           );
-          await _refreshStatus(attempted: false);
+        },
+        (error, _) {
+          debugPrint('UMP platform channel unavailable: $error');
           if (!completer.isCompleted) completer.complete(_current);
         },
       );
-      return await completer.future.timeout(
-        const Duration(seconds: 6),
-        onTimeout: () => _current,
-      );
+      return await completer.future;
     } catch (e) {
       debugPrint('UMP unavailable: $e');
       return _current;
