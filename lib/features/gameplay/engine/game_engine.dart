@@ -66,6 +66,7 @@ class GameEngine {
       _rng = SeededRandom(0)..state = resumeSnapshot.rngState;
       _nextTileId = resumeSnapshot.nextTileId;
       _hintsLeft = resumeSnapshot.hintsLeft;
+      _adRefillsUsed = resumeSnapshot.adRefillsUsed;
       _shufflesLeft = resumeSnapshot.shufflesLeft;
       _undosLeft = resumeSnapshot.undosLeft;
       _plantedSolution = List<PlantedWord>.from(resumeSnapshot.plantedSolution);
@@ -97,7 +98,8 @@ class GameEngine {
       _bestWordScore = 0;
       _rng = SeededRandom(level.seed);
       _nextTileId = initialBoardOverride.rows * initialBoardOverride.cols + 1;
-      _hintsLeft = GameConfig.hintsPerLevel;
+      _hintsLeft = GameConfig.freeHintsPerLevel;
+      _adRefillsUsed = 0;
       _shufflesLeft = GameConfig.shufflesPerLevel;
       _undosLeft = GameConfig.undosPerLevel;
       _plantedSolution = const [];
@@ -124,6 +126,7 @@ class GameEngine {
   late SeededRandom _rng;
   late int _nextTileId;
   late int _hintsLeft;
+  late int _adRefillsUsed;
   late int _shufflesLeft;
   late int _undosLeft;
   List<PlantedWord> _plantedSolution = const [];
@@ -144,6 +147,13 @@ class GameEngine {
   String get bestWord => _bestWord;
   int get bestWordScore => _bestWordScore;
   int get hintsLeft => _hintsLeft;
+  int get adRefillsUsed => _adRefillsUsed;
+  int get adRefillsRemaining =>
+      (GameConfig.maxAdRefillsPerLevel - _adRefillsUsed).clamp(
+        0,
+        GameConfig.maxAdRefillsPerLevel,
+      );
+  bool get canRefillHintsViaAd => _hintsLeft <= 0 && adRefillsRemaining > 0;
   int get shufflesLeft => _shufflesLeft;
   int get undosLeft => _undosLeft;
   bool get canUndo => _undosLeft > 0 && _undoStack.isNotEmpty;
@@ -188,7 +198,8 @@ class GameEngine {
     _bestWordScore = 0;
     _rng = SeededRandom(0)..state = generated.rngState;
     _nextTileId = generated.nextTileId;
-    _hintsLeft = GameConfig.hintsPerLevel;
+    _hintsLeft = GameConfig.freeHintsPerLevel;
+    _adRefillsUsed = 0;
     _shufflesLeft = GameConfig.shufflesPerLevel;
     _undosLeft = GameConfig.undosPerLevel;
     _undoStack.clear();
@@ -206,6 +217,7 @@ class GameEngine {
       rngState: _rng.state,
       nextTileId: _nextTileId,
       hintsLeft: _hintsLeft,
+      adRefillsUsed: _adRefillsUsed,
       shufflesLeft: _shufflesLeft,
       undosLeft: _undosLeft,
       plantedSolution: _plantedSolution,
@@ -456,6 +468,18 @@ class GameEngine {
       startOrder: currentPath.length + 1,
       consumedCharge: true,
     );
+  }
+
+  /// Grants [GameConfig.hintsPerRewardedAd] hint charges after a completed
+  /// rewarded ad, respecting [GameConfig.maxAdRefillsPerLevel].
+  bool grantAdHintRefill() {
+    if (status != GameStatus.playing ||
+        _adRefillsUsed >= GameConfig.maxAdRefillsPerLevel) {
+      return false;
+    }
+    _hintsLeft += GameConfig.hintsPerRewardedAd;
+    _adRefillsUsed++;
+    return true;
   }
 
   /// Rearranges only unstruck tiles; struck tiles never move or change.

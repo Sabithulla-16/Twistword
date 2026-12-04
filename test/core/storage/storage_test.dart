@@ -198,4 +198,34 @@ void main() {
       expect(p.stats.bestWordScore, 20);
     },
   );
+
+  test(
+    'v4 data migrates cleanly to v5 and records adsWatched & tooltip seen',
+    () async {
+      await prefs.setString(
+        AppStorageStore.dataKey,
+        '{"version":4,"onboardingDone":true,"progress":{"highestUnlockedLevel":5}}',
+      );
+      final migrated = store.readData();
+      expect(migrated.version, AppSaveData.currentVersion);
+      expect(migrated.version, 5);
+      expect(migrated.progress.highestUnlockedLevel, 5);
+      expect(migrated.progress.stats.adsWatched, 0);
+      expect(migrated.progress.adHintTooltipSeen, isFalse);
+
+      await progressRepo.recordAdWatched();
+      await progressRepo.markAdHintTooltipSeen();
+      final p = progressRepo.loadProgress();
+      expect(p.stats.adsWatched, 1);
+      expect(p.adHintTooltipSeen, isTrue);
+
+      final v4Active = ActiveGameSave.fromJson(const {
+        'version': 4,
+        'levelId': 2,
+        'snapshot': {'score': 40},
+      });
+      expect(v4Active, isNotNull);
+      expect(v4Active!.version, 5);
+    },
+  );
 }

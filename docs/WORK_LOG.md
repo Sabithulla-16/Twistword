@@ -544,3 +544,12 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T8.1.b — Hint economy & save schema v5
 ⏳ STARTED
+✅ DONE
+- Updated `GameConfig` (`freeHintsPerLevel = 3`, `hintsPerRewardedAd = 3`, `maxAdRefillsPerLevel = 3`), `GameSnapshot` (`adRefillsUsed`), and `GameEngine` (`grantAdHintRefill()`, `adRefillsRemaining`, `canRefillHintsViaAd`).
+- Bumped `AppSaveData.currentVersion` to `5` (migrating v1–v4 and active saves v3–v5), added `PlayerStats.adsWatched` and `PlayerProgress.adHintTooltipSeen`, and added `recordAdWatched()` / `markAdHintTooltipSeen()` to `ProgressRepository`.
+- Updated `hint_system_test.dart`, `game_screen_test.dart`, and `storage_test.dart` for 3 free hints and schema v5 migration.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (`storage_test`, `hint_system_test`, `game_screen_test`, `models_test`: 21/21 passed).
+
+---
+### T8.1.c — Ad service architecture (`core/ads/`)
+⏳ STARTED

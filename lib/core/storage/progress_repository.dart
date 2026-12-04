@@ -32,6 +32,12 @@ abstract interface class ProgressRepository {
 
   /// Wipes player progress, stats, and active save while keeping settings.
   Future<void> resetProgress();
+
+  /// Increments [PlayerStats.adsWatched] by 1.
+  Future<void> recordAdWatched();
+
+  /// Marks the first-time ad-hint tooltip as seen.
+  Future<void> markAdHintTooltipSeen();
 }
 
 class PrefsProgressRepository implements ProgressRepository {
@@ -239,6 +245,25 @@ class PrefsProgressRepository implements ProgressRepository {
     );
     await _store.clearActiveSave();
     await _store.clearActiveDailySave();
+  }
+
+  @override
+  Future<void> recordAdWatched() async {
+    final progress = loadProgress();
+    await saveProgress(
+      progress.copyWith(
+        stats: progress.stats.copyWith(
+          adsWatched: progress.stats.adsWatched + 1,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Future<void> markAdHintTooltipSeen() async {
+    final progress = loadProgress();
+    if (progress.adHintTooltipSeen) return;
+    await saveProgress(progress.copyWith(adHintTooltipSeen: true));
   }
 }
 

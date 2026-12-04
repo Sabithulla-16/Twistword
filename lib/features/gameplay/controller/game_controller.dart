@@ -54,7 +54,7 @@ class GameUiState extends Equatable {
     this.bestWord = '',
     this.bestWordScore = 0,
     this.starsPreview = 3,
-    this.hintsLeft = GameConfig.hintsPerLevel,
+    this.hintsLeft = GameConfig.freeHintsPerLevel,
     this.shufflesLeft = GameConfig.shufflesPerLevel,
     this.undosLeft = GameConfig.undosPerLevel,
     this.canUndo = false,

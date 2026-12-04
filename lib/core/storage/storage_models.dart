@@ -148,24 +148,28 @@ class PlayerStats extends Equatable {
     this.bestWord = '',
     this.bestWordScore = 0,
     this.levelsCompleted = 0,
+    this.adsWatched = 0,
   });
 
   final int wordsFound;
   final String bestWord;
   final int bestWordScore;
   final int levelsCompleted;
+  final int adsWatched;
 
   PlayerStats copyWith({
     int? wordsFound,
     String? bestWord,
     int? bestWordScore,
     int? levelsCompleted,
+    int? adsWatched,
   }) {
     return PlayerStats(
       wordsFound: wordsFound ?? this.wordsFound,
       bestWord: bestWord ?? this.bestWord,
       bestWordScore: bestWordScore ?? this.bestWordScore,
       levelsCompleted: levelsCompleted ?? this.levelsCompleted,
+      adsWatched: adsWatched ?? this.adsWatched,
     );
   }
 
@@ -174,6 +178,7 @@ class PlayerStats extends Equatable {
     'bestWord': bestWord,
     'bestWordScore': bestWordScore,
     'levelsCompleted': levelsCompleted,
+    'adsWatched': adsWatched,
   };
 
   factory PlayerStats.fromJson(Map<String, dynamic> json) {
@@ -182,6 +187,7 @@ class PlayerStats extends Equatable {
       bestWord: json['bestWord'] as String? ?? '',
       bestWordScore: (json['bestWordScore'] as num?)?.toInt() ?? 0,
       levelsCompleted: (json['levelsCompleted'] as num?)?.toInt() ?? 0,
+      adsWatched: (json['adsWatched'] as num?)?.toInt() ?? 0,
     );
   }
 
@@ -191,6 +197,7 @@ class PlayerStats extends Equatable {
     bestWord,
     bestWordScore,
     levelsCompleted,
+    adsWatched,
   ];
 }
 
@@ -265,6 +272,7 @@ class PlayerProgress extends Equatable {
     this.wordCollection = const [],
     this.wordEntries = const {},
     this.stats = const PlayerStats(),
+    this.adHintTooltipSeen = false,
   });
 
   final int highestUnlockedLevel;
@@ -275,6 +283,7 @@ class PlayerProgress extends Equatable {
   final List<String> wordCollection;
   final Map<String, WordEntry> wordEntries;
   final PlayerStats stats;
+  final bool adHintTooltipSeen;
 
   PlayerProgress copyWith({
     int? highestUnlockedLevel,
@@ -285,6 +294,7 @@ class PlayerProgress extends Equatable {
     List<String>? wordCollection,
     Map<String, WordEntry>? wordEntries,
     PlayerStats? stats,
+    bool? adHintTooltipSeen,
   }) {
     return PlayerProgress(
       highestUnlockedLevel: highestUnlockedLevel ?? this.highestUnlockedLevel,
@@ -295,6 +305,7 @@ class PlayerProgress extends Equatable {
       wordCollection: wordCollection ?? this.wordCollection,
       wordEntries: wordEntries ?? this.wordEntries,
       stats: stats ?? this.stats,
+      adHintTooltipSeen: adHintTooltipSeen ?? this.adHintTooltipSeen,
     );
   }
 
@@ -307,6 +318,7 @@ class PlayerProgress extends Equatable {
     'wordCollection': wordCollection,
     'wordEntries': wordEntries.map((k, v) => MapEntry(k, v.toJson())),
     'stats': stats.toJson(),
+    'adHintTooltipSeen': adHintTooltipSeen,
   };
 
   factory PlayerProgress.fromJson(Map<String, dynamic> json) {
@@ -376,6 +388,9 @@ class PlayerProgress extends Equatable {
       wordCollection: words,
       wordEntries: parsedEntries,
       stats: stats,
+      adHintTooltipSeen: json['adHintTooltipSeen'] is bool
+          ? json['adHintTooltipSeen'] as bool
+          : false,
     );
   }
 
@@ -389,6 +404,7 @@ class PlayerProgress extends Equatable {
     wordCollection,
     wordEntries,
     stats,
+    adHintTooltipSeen,
   ];
 }
 
@@ -573,7 +589,7 @@ class AppSaveData extends Equatable {
     this.daily = const DailyProgress(),
   });
 
-  static const int currentVersion = 4;
+  static const int currentVersion = 5;
 
   final int version;
   final bool onboardingDone;
@@ -607,7 +623,7 @@ class AppSaveData extends Equatable {
 
   factory AppSaveData.fromJson(Map<String, dynamic> json) {
     final ver = (json['version'] as num?)?.toInt();
-    // Accept v1/v2/v3 (auto-migrated to v4) and v4; reject unknown/future versions.
+    // Accept v1-v4 (auto-migrated to v5) and v5; reject unknown/future versions.
     if (ver == null || (ver < 1 || ver > currentVersion)) {
       return const AppSaveData();
     }
@@ -660,7 +676,9 @@ class ActiveGameSave extends Equatable {
     final ver = (json['version'] as num?)?.toInt();
     final levelId = (json['levelId'] as num?)?.toInt();
     final snap = json['snapshot'];
-    if ((ver != 3 && ver != AppSaveData.currentVersion) ||
+    if (ver == null ||
+        ver < 3 ||
+        ver > AppSaveData.currentVersion ||
         levelId == null ||
         snap is! Map<String, dynamic>) {
       return null;
@@ -698,7 +716,9 @@ class ActiveDailySave extends Equatable {
     final ver = (json['version'] as num?)?.toInt();
     final dateKey = json['dateKey'] as String?;
     final snap = json['snapshot'];
-    if ((ver != 3 && ver != AppSaveData.currentVersion) ||
+    if (ver == null ||
+        ver < 3 ||
+        ver > AppSaveData.currentVersion ||
         dateKey == null ||
         dateKey.isEmpty ||
         snap is! Map<String, dynamic>) {

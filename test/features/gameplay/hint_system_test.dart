@@ -39,8 +39,11 @@ void main() {
       dictionary: dict,
       initialBoardOverride: board,
     );
-    expect(engine.hintsLeft, GameConfig.hintsPerLevel);
-    expect(GameConfig.hintsPerLevel, 5);
+    expect(engine.hintsLeft, GameConfig.freeHintsPerLevel);
+    expect(GameConfig.freeHintsPerLevel, 3);
+    expect(GameConfig.hintsPerRewardedAd, 3);
+    expect(GameConfig.maxAdRefillsPerLevel, 3);
+    expect(engine.adRefillsUsed, 0);
 
     final selection = <Position>[];
     final h1 = engine.requestHint(selection);
@@ -48,7 +51,7 @@ void main() {
     expect(h1.revealedTiles, const [Position(0, 0)]);
     expect(h1.startOrder, 1);
     expect(h1.consumedCharge, isTrue);
-    expect(engine.hintsLeft, 4);
+    expect(engine.hintsLeft, 2);
     expect(engine.movesLeft, 8);
     expect(selection, isEmpty);
 
@@ -56,8 +59,33 @@ void main() {
     final h2 = engine.requestHint(selection);
     expect(h2.type, HintOutcomeType.revealed);
     expect(h2.revealedTiles, const [Position(0, 0), Position(0, 1)]);
-    expect(engine.hintsLeft, 3);
+    expect(engine.hintsLeft, 1);
     expect(engine.movesLeft, 8);
+  });
+
+  test('Ad hint refill grants 3 hints up to maxAdRefillsPerLevel', () {
+    final board = _boardFromRows([
+      'STONEX',
+      'CATXXX',
+      'XXXXXX',
+      'XXXXXX',
+      'XXXXXX',
+      'XXXXXX',
+    ]);
+    final engine = GameEngine(
+      level: level,
+      dictionary: dict,
+      initialBoardOverride: board,
+    );
+    expect(engine.hintsLeft, 3);
+    for (var i = 0; i < 3; i++) {
+      expect(engine.grantAdHintRefill(), isTrue);
+    }
+    expect(engine.adRefillsUsed, 3);
+    expect(engine.adRefillsRemaining, 0);
+    expect(engine.hintsLeft, 12);
+    expect(engine.grantAdHintRefill(), isFalse);
+    expect(engine.hintsLeft, 12);
   });
 
   test(
@@ -89,7 +117,7 @@ void main() {
       expect(h.revealedTiles, const [Position(0, 4)]);
       expect(h.startOrder, 5);
       expect(engine.hintTarget?.word, 'STONE');
-      expect(engine.hintsLeft, 4);
+      expect(engine.hintsLeft, 2);
 
       // Divergence resets target
       engine.onSelectionChanged(const [Position(1, 0)]);
@@ -107,7 +135,7 @@ void main() {
         'Tap the first letter to clear or tap the last tile to undo.',
       );
       expect(deadEnd.revealedTiles, const [Position(1, 0)]);
-      expect(engine.hintsLeft, 4);
+      expect(engine.hintsLeft, 2);
 
       // Submitting clears target
       engine.requestHint(const []);

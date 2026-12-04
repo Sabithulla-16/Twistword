@@ -12,7 +12,9 @@ abstract final class GameConfig {
   static const double minVowelRatio = 0.30;
   static const double maxVowelRatio = 0.45;
 
-  static const int hintsPerLevel = 5;
+  static const int freeHintsPerLevel = 3;
+  static const int hintsPerRewardedAd = 3;
+  static const int maxAdRefillsPerLevel = 3;
   static const int shufflesPerLevel = 2;
   static const int undosPerLevel = 3;
 

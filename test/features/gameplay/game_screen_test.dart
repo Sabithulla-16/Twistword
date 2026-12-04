@@ -177,6 +177,6 @@ void main() {
     expect(st.hintPath.length, 1);
     expect(st.selectedPath, isEmpty);
     expect(st.isCurrentWordValid, isFalse);
-    expect(st.hintsLeft, 4);
+    expect(st.hintsLeft, 2);
   });
 }

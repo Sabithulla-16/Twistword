@@ -15,6 +15,7 @@ class GameSnapshot extends Equatable {
     required this.rngState,
     required this.nextTileId,
     required this.hintsLeft,
+    this.adRefillsUsed = 0,
     required this.shufflesLeft,
     required this.undosLeft,
     List<PlantedWord> plantedSolution = const [],
@@ -35,6 +36,7 @@ class GameSnapshot extends Equatable {
   final int rngState;
   final int nextTileId;
   final int hintsLeft;
+  final int adRefillsUsed;
   final int shufflesLeft;
   final int undosLeft;
   final List<PlantedWord> plantedSolution;
@@ -53,6 +55,7 @@ class GameSnapshot extends Equatable {
     int? rngState,
     int? nextTileId,
     int? hintsLeft,
+    int? adRefillsUsed,
     int? shufflesLeft,
     int? undosLeft,
     List<PlantedWord>? plantedSolution,
@@ -71,6 +74,7 @@ class GameSnapshot extends Equatable {
       rngState: rngState ?? this.rngState,
       nextTileId: nextTileId ?? this.nextTileId,
       hintsLeft: hintsLeft ?? this.hintsLeft,
+      adRefillsUsed: adRefillsUsed ?? this.adRefillsUsed,
       shufflesLeft: shufflesLeft ?? this.shufflesLeft,
       undosLeft: undosLeft ?? this.undosLeft,
       plantedSolution: plantedSolution ?? this.plantedSolution,
@@ -91,6 +95,7 @@ class GameSnapshot extends Equatable {
     'rngState': rngState,
     'nextTileId': nextTileId,
     'hintsLeft': hintsLeft,
+    'adRefillsUsed': adRefillsUsed,
     'shufflesLeft': shufflesLeft,
     'undosLeft': undosLeft,
     if (plantedSolution.isNotEmpty)
@@ -133,6 +138,7 @@ class GameSnapshot extends Equatable {
       rngState: (json['rngState'] as num).toInt(),
       nextTileId: (json['nextTileId'] as num).toInt(),
       hintsLeft: (json['hintsLeft'] as num).toInt(),
+      adRefillsUsed: (json['adRefillsUsed'] as num?)?.toInt().clamp(0, 99) ?? 0,
       shufflesLeft: (json['shufflesLeft'] as num).toInt(),
       undosLeft: (json['undosLeft'] as num).toInt(),
       plantedSolution: parsedPlanted,
@@ -154,6 +160,7 @@ class GameSnapshot extends Equatable {
     rngState,
     nextTileId,
     hintsLeft,
+    adRefillsUsed,
     shufflesLeft,
     undosLeft,
     plantedSolution,
