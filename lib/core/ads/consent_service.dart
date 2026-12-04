@@ -205,3 +205,9 @@ final consentServiceProvider = Provider<ConsentService>((ref) {
   ref.onDispose(service.dispose);
   return service;
 });
+
+final consentSnapshotProvider = StreamProvider<ConsentSnapshot>((ref) async* {
+  final service = ref.watch(consentServiceProvider);
+  yield service.current;
+  yield* service.onChanged;
+});

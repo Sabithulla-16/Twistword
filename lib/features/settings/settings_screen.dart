@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
+import '../../core/ads/consent_service.dart';
 import '../../core/audio/audio_service.dart';
 import '../../core/storage/storage_models.dart';
 import '../../core/theme/app_radius.dart';
@@ -24,6 +25,9 @@ class SettingsScreen extends ConsumerWidget {
     final c = context.twistColors;
     final settings = ref.watch(settingsNotifierProvider);
     final notifier = ref.read(settingsNotifierProvider.notifier);
+    final consent =
+        ref.watch(consentSnapshotProvider).valueOrNull ??
+        ref.read(consentServiceProvider).current;
 
     return Scaffold(
       body: SafeArea(
@@ -325,6 +329,15 @@ class SettingsScreen extends ConsumerWidget {
                           style: AppTextStyles.bodyMd.copyWith(color: c.onCard),
                         ),
                         const SizedBox(height: AppSpacing.md),
+                        if (consent.isPrivacyOptionsRequired) ...[
+                          const Divider(height: 1),
+                          _AboutLinkRow(
+                            title: 'Ad privacy choices',
+                            onTap: () => ref
+                                .read(consentServiceProvider)
+                                .showPrivacyOptionsForm(),
+                          ),
+                        ],
                         const Divider(height: 1),
                         _AboutLinkRow(
                           title: 'Privacy Policy',

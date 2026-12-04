@@ -117,7 +117,7 @@ Every screen: fetch Stitch first, build real UI + real state, light/dark, multi-
 - [x] **T8.1.c Ad service architecture:** `core/ads/` (`ad_config.dart`, `rewarded_ad_service.dart` + Google/fake impls, `consent_service.dart`, `network_status_service.dart` via `connectivity_plus`, `hint_ad_controller.dart`), non-blocking post-splash init.
 - [x] **T8.1.d Hint button UI & state machine:** Ad icon, loading spinner, wifi-off overlay, "+3 hints" animation, first-time tooltip, `adShowing` audio/TTS/lifecycle guard.
 - [x] **T8.1.e Android native config:** `AndroidManifest.xml` (`INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID`, `APPLICATION_ID` placeholder), `build.gradle.kts` (`minSdk`/`compileSdk`/`manifestPlaceholders`), ProGuard/R8 check (no build).
-- [ ] **T8.1.f Consent (UMP) & Settings:** Non-blocking UMP consent check + Settings `"Ad privacy choices"` row when required.
+- [x] **T8.1.f Consent (UMP) & Settings:** Non-blocking UMP consent check + Settings `"Ad privacy choices"` row when required.
 - [ ] **T8.1.g Rewarded-ad & hint tests:** State machine (all rows), `ad_config` debug/release/source-grep, hint button light/dark/360x640, lifecycle `adShowing`, daily + normal modes.
 - [ ] **T8.2.a Legal single source of truth:** `legal/legal_config.json`, `legal/privacy_policy.md`, `legal/terms_of_service.md`, `tool/build_legal.dart` with `--check`.
 - [ ] **T8.2.b Static GitHub Pages site & in-app legal:** `legal-site/` (`index.html`, `twistword/privacy-policy/index.html`, `twistword/terms/index.html`, `app-ads.txt`, `.nojekyll`, `404.html`, `README.md`), `assets/legal/`, Settings > About `url_launcher`.

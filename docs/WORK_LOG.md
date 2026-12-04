@@ -584,3 +584,11 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T8.1.f — Consent (UMP) & Settings `"Ad privacy choices"`
 ⏳ STARTED
+✅ DONE
+- Added `consentSnapshotProvider` (`lib/core/ads/consent_service.dart`) streaming UMP consent & privacy-options state.
+- Added `"Ad privacy choices"` row in `SettingsScreen` (`lib/features/settings/settings_screen.dart`), shown only when `isPrivacyOptionsRequired` is true, calling `showPrivacyOptionsForm()`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/settings/` (3/3 passed).
+
+---
+### T8.1.g — Rewarded-ad & hint tests
+⏳ STARTED
