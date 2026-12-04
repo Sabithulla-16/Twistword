@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -239,19 +241,52 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _HomeDailyCard extends ConsumerWidget {
+class _HomeDailyCard extends ConsumerStatefulWidget {
   const _HomeDailyCard({required this.onTap});
 
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_HomeDailyCard> createState() => _HomeDailyCardState();
+}
+
+class _HomeDailyCardState extends ConsumerState<_HomeDailyCard> {
+  Timer? _timer;
+  Duration _remaining = Duration.zero;
+
+  @override
+  void initState() {
+    super.initState();
+    _syncRemaining();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted) return;
+      _syncRemaining();
+    });
+  }
+
+  void _syncRemaining() {
+    final now = ref.read(clockProvider)();
+    final next = DailyNotifier.timeUntilMidnight(now);
+    if (next != _remaining) {
+      if (mounted) {
+        setState(() => _remaining = next);
+      } else {
+        _remaining = next;
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final c = context.twistColors;
     final dailyState = ref.watch(dailyNotifierProvider);
-    final now = ref.watch(clockProvider)();
-    final countdown = DailyNotifier.formatCountdown(
-      DailyNotifier.timeUntilMidnight(now),
-    );
+    final countdown = DailyNotifier.formatCountdown(_remaining);
 
     final (
       String statusLabel,
@@ -274,7 +309,7 @@ class _HomeDailyCard extends ConsumerWidget {
     };
 
     return GameCard(
-      onTap: onTap,
+      onTap: widget.onTap,
       backgroundColor: c.surface,
       child: Row(
         children: [

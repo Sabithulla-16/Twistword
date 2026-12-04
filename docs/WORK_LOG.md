@@ -521,3 +521,17 @@ TwistWord MVP is complete, tested, and built for Android release.
 - Built release APK: `build/app/outputs/flutter-apk/app-release.apk` (`53.7 MB`).
 
 🏁 PROJECT COMPLETE (CR2) — All 4 Change Request #2 tasks finished and verified.
+
+---
+### T8.0 — AGENTS.md amendments & UX fixes
+⏳ STARTED
+✅ DONE
+- Updated `AGENTS.md` to allow opt-in `google_mobile_ads` rewarded ads + UMP consent while keeping all gameplay, dictionary, meanings, collection, daily challenge, and TTS offline.
+- Added PHASE 8 (CR3 + user UX fixes) to `docs/TASKS.md`.
+- Removed the `Star Thresholds` row from `LevelCompleteScreen` (`lib/features/level_complete/level_complete_screen.dart`).
+- Converted `_HomeDailyCard` (`lib/features/home/home_screen.dart`) to a `ConsumerStatefulWidget` with a 1-second `Timer.periodic` so the Daily Challenge countdown updates continuously while Home is visible.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (`home_screen_test`, `level_result_screens_test`: 10/10 passed).
+
+---
+### T8.1.a — Read official AdMob & UMP Flutter docs + version check
+⏳ STARTED

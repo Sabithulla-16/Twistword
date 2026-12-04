@@ -235,14 +235,6 @@ class _LevelCompleteScreenState extends ConsumerState<LevelCompleteScreen> {
                       label: 'Moves Used',
                       value: '${state.movesUsed} (${state.movesLeft} left)',
                     ),
-                    if (state.star3MaxMoves > 0) ...[
-                      const SizedBox(height: 6),
-                      _SummaryRow(
-                        label: 'Star Thresholds',
-                        value:
-                            '3-star <= ${state.star3MaxMoves} · 2-star <= ${state.star2MaxMoves}',
-                      ),
-                    ],
                     if (state.bestWord.isNotEmpty) ...[
                       const SizedBox(height: 6),
                       _SummaryRow(

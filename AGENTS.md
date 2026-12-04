@@ -173,7 +173,7 @@ The Game Screen is the most important screen. It must:
 
 - Don't ask the owner questions mid-run. Don't wait for approvals.
 - Don't write long chat summaries; use the work log.
-- Don't use Flame, Firebase, ads, IAP, or any online dependency in the MVP.
+- Don't use Flame, Firebase, analytics, banners/interstitials, IAP, or any online dependency other than opt-in Google AdMob rewarded ads (`google_mobile_ads`) and the UMP consent form it requires. All gameplay, dictionary, meanings, collection, daily challenge, and TTS must work offline.
 - Don't hardcode design values in screens. Don't paste raw Stitch HTML into the app.
 - Don't skip tests for engine logic. Don't disable lints to silence them.
 - Don't implement post-MVP features (daily challenge, shop, leaderboard, infinite mode, achievements logic). Show them as **"Coming Soon"** cards/states exactly where the design places them.

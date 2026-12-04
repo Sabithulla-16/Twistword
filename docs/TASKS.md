@@ -107,3 +107,22 @@ Every screen: fetch Stitch first, build real UI + real state, light/dark, multi-
 - [x] **T7.3.b 🎨🔗 Daily Challenge (no backend):** Stitch design for `/daily` + variants, deterministic FNV-1a daily puzzle generator + weekday difficulty, local daily tracking/streak/rewards/clock/midnight rollover, Daily screen + Home card states + Daily Complete/Failed/Pause, tests (14 fixed dates + 365 consecutive days + fake clock).
 - [x] **T7.4.a 🎨 Replace every emoji with proper icons:** `AppIcons` class, replace all emojis/pictographs across `lib/`, `assets/`, `docs/`, `test/` with Material/custom icons, add emoji-scan test, update `AGENTS.md`.
 - [x] **T7.4.b Final regression, docs & release build:** End-to-end walkthrough, re-run all tests/75-level balance/365-day daily/emoji scan/`flutter analyze`/offline/perf/responsive/light-dark audits, confirm no dead gravity/refill/coming-soon code, update `README.md`, `GAME_LOGIC_SPEC.md`, `DESIGN_SPEC.md`, `TASKS.md`, `WORK_LOG.md`, `flutter build apk --release`, `PROJECT COMPLETE (CR2)`.
+
+
+## PHASE 8 — CHANGE REQUEST #3
+
+- [x] **T8.0 AGENTS.md amendments & UX fixes:** Update AGENTS.md offline/ads rule; remove Star Thresholds row from `LevelCompleteScreen`; make Home Daily Challenge countdown update continuously every second.
+- [ ] **T8.1.a Official AdMob & UMP docs:** Fetch current `google_mobile_ads` & UMP Flutter guides, verify Flutter/Dart/Android SDK compatibility.
+- [ ] **T8.1.b Hint economy:** `freeHintsPerLevel = 3`, `hintsPerRewardedAd = 3`, `maxAdRefillsPerLevel = 3`, persist `hintsLeft` & `adRefillsUsed` (schema v5), `stats.adsWatched`.
+- [ ] **T8.1.c Ad service architecture:** `core/ads/` (`ad_config.dart`, `rewarded_ad_service.dart` + Google/fake impls, `consent_service.dart`, `network_status_service.dart` via `connectivity_plus`, `hint_ad_controller.dart`), non-blocking post-splash init.
+- [ ] **T8.1.d Hint button UI & state machine:** Ad icon, loading spinner, wifi-off overlay, "+3 hints" animation, first-time tooltip, `adShowing` audio/TTS/lifecycle guard.
+- [ ] **T8.1.e Android native config:** `AndroidManifest.xml` (`INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID`, `APPLICATION_ID` placeholder), `build.gradle.kts` (`minSdk`/`compileSdk`/`manifestPlaceholders`), ProGuard/R8 check (no build).
+- [ ] **T8.1.f Consent (UMP) & Settings:** Non-blocking UMP consent check + Settings `"Ad privacy choices"` row when required.
+- [ ] **T8.1.g Rewarded-ad & hint tests:** State machine (all rows), `ad_config` debug/release/source-grep, hint button light/dark/360x640, lifecycle `adShowing`, daily + normal modes.
+- [ ] **T8.2.a Legal single source of truth:** `legal/legal_config.json`, `legal/privacy_policy.md`, `legal/terms_of_service.md`, `tool/build_legal.dart` with `--check`.
+- [ ] **T8.2.b Static GitHub Pages site & in-app legal:** `legal-site/` (`index.html`, `twistword/privacy-policy/index.html`, `twistword/terms/index.html`, `app-ads.txt`, `.nojekyll`, `404.html`, `README.md`), `assets/legal/`, Settings > About `url_launcher`.
+- [ ] **T8.2.c Legal tests:** Generator outputs, HTML checks, `--check` placeholder detection, in-app legal pages light/dark, no emoji.
+- [ ] **T8.3.a Daily Challenge naming & `GameMode.daily`:** Remove all `Level 00/0` labels from daily mode, use `"Today's Twist"` / `"Daily Challenge Complete"`, `GameMode.daily` with `dailyKey`, tests.
+- [ ] **T8.3.b Curated RuleDemo layouts:** `tool/build_rule_demos.dart` -> `assets/rule_demos/demos.json` (strict common words only, no orphan/random letters), update `RuleDemo` & tests.
+- [ ] **T8.4.a CR3 audit:** Audit offline/network assertions, airplane mode simulation, ad+audio/TTS/lifecycle/save/daily interactions, 3-hint tests, dependencies, invalid-traffic & policy-sensitive UI.
+- [ ] **T8.4.b `docs/ADMOB_SETUP.md` & final docs/tests:** Write `docs/ADMOB_SETUP.md`, update `README.md`, `GAME_LOGIC_SPEC.md`, `TASKS.md`, `WORK_LOG.md`, run `dart format .`, `flutter analyze`, `flutter test`, log `PROJECT COMPLETE (CR3)`.
