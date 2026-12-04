@@ -482,3 +482,12 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T7.3.a — Remove every "Coming Soon" label & Achievements placeholder
 ⏳ STARTED
+✅ DONE
+- Removed `_ComingSoonBadge` and all `"Coming Soon"` labels from `HomeScreen` (`lib/features/home/home_screen.dart`).
+- Decision: Removed the `Achievements` placeholder card from Home quick access (not yet built) and expanded `Word Collection` to full width showing discovered word count and `levelsCompleted / 75` progress.
+- Updated `test/features/home/home_screen_test.dart` to assert zero `"Coming Soon"` and zero `"Achievements"` widgets.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (`home_screen_test`, `settings_collection_test`: 9/9 passed across Light/Dark and 360x640, 390x844, 412x915).
+
+---
+### T7.3.b — Daily Challenge (Stitch design, deterministic generator, tracking & screens)
+⏳ STARTED

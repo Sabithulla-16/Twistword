@@ -168,7 +168,7 @@ class HomeScreen extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.md),
 
-              // 4. Daily Challenge Card (Coming Soon)
+              // 4. Daily Challenge Card
               GameCard(
                 backgroundColor: c.surface,
                 child: Row(
@@ -208,42 +208,42 @@ class HomeScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    _ComingSoonBadge(),
+                    Icon(
+                      Icons.arrow_forward_ios_rounded,
+                      size: 16,
+                      color: c.muted,
+                    ),
                   ],
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
 
-              // 5. Quick Access: Word Collection & Achievements
-              Row(
-                children: [
-                  Expanded(
-                    child: GameCard(
-                      onTap: () {
-                        ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
-                        context.go(AppRoutes.collection);
-                      },
+              // 5. Quick Access: Word Collection
+              GameCard(
+                onTap: () {
+                  ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
+                  context.go(AppRoutes.collection);
+                },
+                child: Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: c.surface,
+                        borderRadius: AppRadius.mdAll,
+                      ),
+                      child: Icon(
+                        Icons.menu_book_rounded,
+                        color: c.primary,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Icon(
-                                Icons.menu_book_rounded,
-                                color: c.primary,
-                                size: 22,
-                              ),
-                              const SizedBox(width: AppSpacing.xs),
-                              Flexible(
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: _ComingSoonBadge(),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: AppSpacing.sm),
                           Text(
                             'Word Collection',
                             maxLines: 1,
@@ -254,7 +254,7 @@ class HomeScreen extends ConsumerWidget {
                             ),
                           ),
                           Text(
-                            '${progress.wordCollection.length} words saved',
+                            '${progress.wordCollection.length} words discovered · ${progress.stats.levelsCompleted} / 75 levels',
                             style: AppTextStyles.labelSm.copyWith(
                               color: c.muted,
                             ),
@@ -262,51 +262,14 @@ class HomeScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: GameCard(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Icon(
-                                Icons.emoji_events_rounded,
-                                color: c.starEarned,
-                                size: 22,
-                              ),
-                              const SizedBox(width: AppSpacing.xs),
-                              Flexible(
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: _ComingSoonBadge(),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: AppSpacing.sm),
-                          Text(
-                            'Achievements',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.bodyMd.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: c.onCard,
-                            ),
-                          ),
-                          Text(
-                            '${progress.stats.levelsCompleted} / 30 levels',
-                            style: AppTextStyles.labelSm.copyWith(
-                              color: c.muted,
-                            ),
-                          ),
-                        ],
-                      ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Icon(
+                      Icons.arrow_forward_ios_rounded,
+                      size: 16,
+                      color: c.muted,
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -485,29 +448,6 @@ class _MiniBoardPreview extends StatelessWidget {
               ),
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _ComingSoonBadge extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final c = context.twistColors;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: c.locked,
-        borderRadius: AppRadius.fullAll,
-      ),
-      child: Text(
-        'Coming Soon',
-        style: AppTextStyles.labelSm.copyWith(
-          color: c.onLocked,
-          fontSize: 10,
-          fontWeight: FontWeight.w700,
-        ),
       ),
     );
   }

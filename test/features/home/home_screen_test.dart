@@ -62,7 +62,8 @@ void main() {
 
           expect(find.text('Ready for a twist?'), findsOneWidget);
           expect(find.text('PLAY NOW'), findsOneWidget);
-          expect(find.text('Coming Soon'), findsAtLeastNWidgets(1));
+          expect(find.text('Coming Soon'), findsNothing);
+          expect(find.text('Achievements'), findsNothing);
           expect(tester.takeException(), isNull);
         },
       );
