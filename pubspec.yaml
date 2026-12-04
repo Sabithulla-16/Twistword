@@ -71,6 +71,7 @@ flutter:
     - assets/dictionary/
     - assets/levels/
     - assets/legal/
+    - assets/rule_demos/
 
   fonts:
     - family: Fredoka

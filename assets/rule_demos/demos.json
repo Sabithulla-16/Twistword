@@ -1,0 +1,4506 @@
+{
+  "single": {
+    "double_letter": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "B",
+          "E"
+        ],
+        [
+          "",
+          "",
+          "",
+          "Y"
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ]
+      ],
+      "allowedWord": "ABBEY",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABACA",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "doubleLink",
+      "allowedCaption": "ABBEY has a double letter — Allowed",
+      "disallowedCaption": "ABACA has no double letter — Not allowed"
+    },
+    "downward_only": {
+      "grid": [
+        [
+          "A",
+          "",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "",
+          "A",
+          "",
+          "S"
+        ],
+        [
+          "",
+          "S",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "disallowedWord": "ABAS",
+      "disallowedPath": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "visual": "directionDown",
+      "allowedCaption": "ABAS moves strictly downward — Allowed",
+      "disallowedCaption": "Moving sideways is blocked — Not allowed"
+    },
+    "ends_with:E": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "T"
+        ],
+        [
+          "",
+          "",
+          "",
+          "E"
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ]
+      ],
+      "allowedWord": "ABATE",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABACA",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "letterGlow",
+      "allowedCaption": "ABATE uses E properly — Allowed",
+      "disallowedCaption": "ABACA misses E — Not allowed",
+      "highlightLetter": "E"
+    },
+    "exact_length:4": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "lengthCounter",
+      "allowedCaption": "ABAS (4 letters) — Allowed",
+      "disallowedCaption": "AAS (3 letters) — Not allowed",
+      "targetCount": 4
+    },
+    "exact_length:5": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABACA",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "lengthCounter",
+      "allowedCaption": "ABACA (5 letters) — Allowed",
+      "disallowedCaption": "AAS (3 letters) — Not allowed",
+      "targetCount": 5
+    },
+    "max_length:4": {
+      "grid": [
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ]
+      ],
+      "allowedWord": "AAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "disallowedWord": "ABACA",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "lengthCounter",
+      "allowedCaption": "AAS (3 letters) — Allowed",
+      "disallowedCaption": "ABACA (5 letters) — Not allowed",
+      "targetCount": 4
+    },
+    "max_vowels:1": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "L",
+          "Y"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABLY",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "vowelCounter",
+      "allowedCaption": "ABLY meets vowel rule — Allowed",
+      "disallowedCaption": "AAS breaks vowel rule — Not allowed",
+      "targetCount": 1
+    },
+    "min_length:4": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABACA",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "lengthCounter",
+      "allowedCaption": "ABACA (5 letters) — Allowed",
+      "disallowedCaption": "AAS (3 letters) — Not allowed",
+      "targetCount": 4
+    },
+    "min_length:5": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABACA",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "lengthCounter",
+      "allowedCaption": "ABACA (5 letters) — Allowed",
+      "disallowedCaption": "AAS (3 letters) — Not allowed",
+      "targetCount": 5
+    },
+    "min_vowels:2": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "L",
+          "Y"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABACA",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABLY",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "visual": "vowelCounter",
+      "allowedCaption": "ABACA meets vowel rule — Allowed",
+      "disallowedCaption": "ABLY breaks vowel rule — Not allowed",
+      "targetCount": 2
+    },
+    "must_contain:A": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "B",
+          "E",
+          "B",
+          "O"
+        ],
+        [
+          "",
+          "",
+          "",
+          "P"
+        ]
+      ],
+      "allowedWord": "ABACA",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "BEBOP",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "letterGlow",
+      "allowedCaption": "ABACA uses A properly — Allowed",
+      "disallowedCaption": "BEBOP misses A — Not allowed",
+      "highlightLetter": "A"
+    },
+    "must_contain:R": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "H",
+          "O"
+        ],
+        [
+          "",
+          "",
+          "",
+          "R"
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ]
+      ],
+      "allowedWord": "ABHOR",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABACA",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "letterGlow",
+      "allowedCaption": "ABHOR uses R properly — Allowed",
+      "disallowedCaption": "ABACA misses R — Not allowed",
+      "highlightLetter": "R"
+    },
+    "must_contain:S": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "ABACA",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "letterGlow",
+      "allowedCaption": "ABAS uses S properly — Allowed",
+      "disallowedCaption": "ABACA misses S — Not allowed",
+      "highlightLetter": "S"
+    },
+    "no_diagonal": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "",
+          ""
+        ],
+        [
+          "",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "A",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "B",
+          "A",
+          "S"
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "disallowedWord": "ABAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "noDiagonal",
+      "allowedCaption": "ABAS uses 4-way steps — Allowed",
+      "disallowedCaption": "Diagonal step blocked — Not allowed"
+    },
+    "no_letter:A": {
+      "grid": [
+        [
+          "B",
+          "E",
+          "B",
+          "O"
+        ],
+        [
+          "",
+          "",
+          "",
+          "P"
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ]
+      ],
+      "allowedWord": "BEBOP",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABACA",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "noLetter",
+      "allowedCaption": "BEBOP has no A — Allowed",
+      "disallowedCaption": "ABACA uses A — Not allowed",
+      "restrictedLetter": "A"
+    },
+    "no_letter:E": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "T"
+        ],
+        [
+          "",
+          "",
+          "",
+          "E"
+        ]
+      ],
+      "allowedWord": "ABACA",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABATE",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "noLetter",
+      "allowedCaption": "ABACA has no E — Allowed",
+      "disallowedCaption": "ABATE uses E — Not allowed",
+      "restrictedLetter": "E"
+    },
+    "no_letter:S": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABACA",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "visual": "noLetter",
+      "allowedCaption": "ABACA has no S — Allowed",
+      "disallowedCaption": "ABAS uses S — Not allowed",
+      "restrictedLetter": "S"
+    },
+    "no_letter:T": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "T"
+        ],
+        [
+          "",
+          "",
+          "",
+          "E"
+        ]
+      ],
+      "allowedWord": "ABACA",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABATE",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "noLetter",
+      "allowedCaption": "ABACA has no T — Allowed",
+      "disallowedCaption": "ABATE uses T — Not allowed",
+      "restrictedLetter": "T"
+    },
+    "no_repeat_letters": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "E",
+          "D"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ]
+      ],
+      "allowedWord": "ABED",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "ABACA",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "repeatFlash",
+      "allowedCaption": "ABED has all unique letters — Allowed",
+      "disallowedCaption": "ABACA repeats a letter — Not allowed"
+    },
+    "rightward_only": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "A",
+          "S"
+        ],
+        [
+          "A",
+          "B",
+          "",
+          ""
+        ],
+        [
+          "S",
+          "A",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "visual": "directionRight",
+      "allowedCaption": "ABAS moves strictly rightward — Allowed",
+      "disallowedCaption": "Moving without stepping right — Not allowed"
+    },
+    "start_on_edge": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "A",
+          "B",
+          ""
+        ],
+        [
+          "",
+          "S",
+          "A",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "ABAS",
+      "disallowedPath": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "visual": "startOnEdge",
+      "allowedCaption": "ABAS starts on the outer edge — Allowed",
+      "disallowedCaption": "Starting in the center — Not allowed"
+    },
+    "starts_with:S": {
+      "grid": [
+        [
+          "S",
+          "A",
+          "B",
+          "E"
+        ],
+        [
+          "",
+          "",
+          "",
+          "R"
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ]
+      ],
+      "allowedWord": "SABER",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABACA",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "letterGlow",
+      "allowedCaption": "SABER uses S properly — Allowed",
+      "disallowedCaption": "ABACA misses S — Not allowed",
+      "highlightLetter": "S"
+    }
+  },
+  "combos": {
+    "double_letter+max_length:4+start_on_edge": {
+      "grid": [
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "A",
+          "B",
+          ""
+        ],
+        [
+          "",
+          "",
+          "A",
+          ""
+        ]
+      ],
+      "allowedWord": "AAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "disallowedWord": "ABA",
+      "disallowedPath": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "AAS satisfies all rules — Allowed",
+      "disallowedCaption": "ABA breaks DOUBLE LETTER — Not allowed",
+      "violatedRuleTitle": "DOUBLE LETTER"
+    },
+    "double_letter+min_length:4": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "B",
+          "E"
+        ],
+        [
+          "",
+          "",
+          "",
+          "Y"
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABBEY",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABBEY satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks MIN LENGTH 4 — Not allowed",
+      "violatedRuleTitle": "MIN LENGTH 4"
+    },
+    "double_letter+min_length:4+no_diagonal": {
+      "grid": [
+        [
+          "A",
+          "D",
+          "D",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "A",
+          "S",
+          ""
+        ]
+      ],
+      "allowedWord": "ADDS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ADDS satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks MIN LENGTH 4 — Not allowed",
+      "violatedRuleTitle": "MIN LENGTH 4"
+    },
+    "double_letter+no_letter:A": {
+      "grid": [
+        [
+          "B",
+          "E",
+          "E",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "BEE",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "BEE satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks NO LETTER A — Not allowed",
+      "restrictedLetter": "A",
+      "violatedRuleTitle": "NO LETTER A"
+    },
+    "downward_only+min_length:4": {
+      "grid": [
+        [
+          "A",
+          "",
+          "T",
+          "R"
+        ],
+        [
+          "B",
+          "",
+          "",
+          "E"
+        ],
+        [
+          "A",
+          "",
+          "",
+          "E"
+        ],
+        [
+          "S",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "disallowedWord": "TREE",
+      "disallowedPath": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABAS satisfies all rules — Allowed",
+      "disallowedCaption": "TREE breaks DOWNWARD ONLY — Not allowed",
+      "violatedRuleTitle": "DOWNWARD ONLY"
+    },
+    "downward_only+min_length:4+no_repeat_letters": {
+      "grid": [
+        [
+          "A",
+          "",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "E",
+          "",
+          "",
+          "S"
+        ],
+        [
+          "D",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABED",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "disallowedWord": "ABAS",
+      "disallowedPath": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABED satisfies all rules — Allowed",
+      "disallowedCaption": "ABAS breaks NO REPEAT LETTERS — Not allowed",
+      "violatedRuleTitle": "NO REPEAT LETTERS"
+    },
+    "downward_only+must_contain:R": {
+      "grid": [
+        [
+          "A",
+          "",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "R",
+          "",
+          "",
+          "S"
+        ],
+        [
+          "E",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ACRE",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "disallowedWord": "ABAS",
+      "disallowedPath": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ACRE satisfies all rules — Allowed",
+      "disallowedCaption": "ABAS breaks MUST USE \"R\" — Not allowed",
+      "violatedRuleTitle": "MUST USE \"R\""
+    },
+    "downward_only+no_diagonal": {
+      "grid": [
+        [
+          "A",
+          "",
+          "T",
+          "R"
+        ],
+        [
+          "B",
+          "",
+          "",
+          "E"
+        ],
+        [
+          "A",
+          "",
+          "",
+          "E"
+        ],
+        [
+          "S",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "disallowedWord": "TREE",
+      "disallowedPath": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABAS satisfies all rules — Allowed",
+      "disallowedCaption": "TREE breaks DOWNWARD ONLY — Not allowed",
+      "violatedRuleTitle": "DOWNWARD ONLY"
+    },
+    "downward_only+no_letter:E": {
+      "grid": [
+        [
+          "A",
+          "",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "",
+          "",
+          "E"
+        ],
+        [
+          "A",
+          "",
+          "",
+          "D"
+        ],
+        [
+          "S",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "disallowedWord": "ABED",
+      "disallowedPath": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABAS satisfies all rules — Allowed",
+      "disallowedCaption": "ABED breaks NO LETTER E — Not allowed",
+      "restrictedLetter": "E",
+      "violatedRuleTitle": "NO LETTER E"
+    },
+    "downward_only+start_on_edge": {
+      "grid": [
+        [
+          "A",
+          "",
+          "T",
+          "R"
+        ],
+        [
+          "B",
+          "",
+          "",
+          "E"
+        ],
+        [
+          "A",
+          "",
+          "",
+          "E"
+        ],
+        [
+          "S",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "disallowedWord": "TREE",
+      "disallowedPath": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABAS satisfies all rules — Allowed",
+      "disallowedCaption": "TREE breaks START ON EDGE — Not allowed",
+      "violatedRuleTitle": "START ON EDGE"
+    },
+    "ends_with:E+min_length:4+no_repeat_letters": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "I",
+          "D"
+        ],
+        [
+          "",
+          "",
+          "",
+          "E"
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "T"
+        ],
+        [
+          "",
+          "",
+          "",
+          "E"
+        ]
+      ],
+      "allowedWord": "ABIDE",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABATE",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABIDE satisfies all rules — Allowed",
+      "disallowedCaption": "ABATE breaks NO REPEAT LETTERS — Not allowed",
+      "violatedRuleTitle": "NO REPEAT LETTERS"
+    },
+    "ends_with:E+no_diagonal": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "L",
+          "E"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "A",
+          "S",
+          ""
+        ]
+      ],
+      "allowedWord": "ABLE",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABLE satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks ENDS WITH \"E\" — Not allowed",
+      "violatedRuleTitle": "ENDS WITH \"E\""
+    },
+    "ends_with:E+starts_with:S": {
+      "grid": [
+        [
+          "S",
+          "A",
+          "B",
+          "L"
+        ],
+        [
+          "",
+          "",
+          "",
+          "E"
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "T"
+        ],
+        [
+          "",
+          "",
+          "",
+          "E"
+        ]
+      ],
+      "allowedWord": "SABLE",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABATE",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "SABLE satisfies all rules — Allowed",
+      "disallowedCaption": "ABATE breaks STARTS WITH \"S\" — Not allowed",
+      "violatedRuleTitle": "STARTS WITH \"S\""
+    },
+    "exact_length:4+must_contain:R": {
+      "grid": [
+        [
+          "A",
+          "C",
+          "R",
+          "E"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ACRE",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "ABAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ACRE satisfies all rules — Allowed",
+      "disallowedCaption": "ABAS breaks MUST USE \"R\" — Not allowed",
+      "violatedRuleTitle": "MUST USE \"R\""
+    },
+    "exact_length:4+no_letter:T": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABAS satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks EXACTLY 4 LETTERS — Not allowed",
+      "restrictedLetter": "T",
+      "violatedRuleTitle": "EXACTLY 4 LETTERS"
+    },
+    "exact_length:5+min_vowels:2": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABACA",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABACA satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks EXACTLY 5 LETTERS — Not allowed",
+      "violatedRuleTitle": "EXACTLY 5 LETTERS"
+    },
+    "max_length:4+min_vowels:2": {
+      "grid": [
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ]
+      ],
+      "allowedWord": "AAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "disallowedWord": "ABACA",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "AAS satisfies all rules — Allowed",
+      "disallowedCaption": "ABACA breaks MAX LENGTH 4 — Not allowed",
+      "violatedRuleTitle": "MAX LENGTH 4"
+    },
+    "max_length:4+rightward_only": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "T",
+          "R",
+          "",
+          ""
+        ],
+        [
+          "E",
+          "E",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "TREE",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABAS satisfies all rules — Allowed",
+      "disallowedCaption": "TREE breaks RIGHTWARD ONLY — Not allowed",
+      "violatedRuleTitle": "RIGHTWARD ONLY"
+    },
+    "max_vowels:1+no_diagonal": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "L",
+          "Y"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "A",
+          "S",
+          ""
+        ]
+      ],
+      "allowedWord": "ABLY",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABLY satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks AT MOST 1 VOWEL — Not allowed",
+      "violatedRuleTitle": "AT MOST 1 VOWEL"
+    },
+    "max_vowels:1+start_on_edge": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "L",
+          "Y"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "A",
+          "A",
+          ""
+        ],
+        [
+          "",
+          "",
+          "S",
+          ""
+        ]
+      ],
+      "allowedWord": "ABLY",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABLY satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks AT MOST 1 VOWEL — Not allowed",
+      "violatedRuleTitle": "AT MOST 1 VOWEL"
+    },
+    "min_length:4+min_vowels:2": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABACA",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABACA satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks MIN LENGTH 4 — Not allowed",
+      "violatedRuleTitle": "MIN LENGTH 4"
+    },
+    "min_length:4+must_contain:S": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABAS satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks MIN LENGTH 4 — Not allowed",
+      "violatedRuleTitle": "MIN LENGTH 4"
+    },
+    "min_length:4+no_diagonal": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "A",
+          "S",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABAS satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks MIN LENGTH 4 — Not allowed",
+      "violatedRuleTitle": "MIN LENGTH 4"
+    },
+    "min_length:4+no_diagonal+no_letter:E": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "A",
+          "S",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABAS satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks MIN LENGTH 4 — Not allowed",
+      "restrictedLetter": "E",
+      "violatedRuleTitle": "MIN LENGTH 4"
+    },
+    "min_length:4+no_diagonal+start_on_edge": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "A",
+          "A",
+          ""
+        ],
+        [
+          "",
+          "",
+          "S",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABAS satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks MIN LENGTH 4 — Not allowed",
+      "violatedRuleTitle": "MIN LENGTH 4"
+    },
+    "min_length:4+no_letter:E": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABACA",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABACA satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks MIN LENGTH 4 — Not allowed",
+      "restrictedLetter": "E",
+      "violatedRuleTitle": "MIN LENGTH 4"
+    },
+    "min_length:4+no_repeat_letters": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "E",
+          "D"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ]
+      ],
+      "allowedWord": "ABED",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "ABACA",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABED satisfies all rules — Allowed",
+      "disallowedCaption": "ABACA breaks NO REPEAT LETTERS — Not allowed",
+      "violatedRuleTitle": "NO REPEAT LETTERS"
+    },
+    "min_length:4+starts_with:S": {
+      "grid": [
+        [
+          "S",
+          "A",
+          "B",
+          "E"
+        ],
+        [
+          "",
+          "",
+          "",
+          "R"
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ]
+      ],
+      "allowedWord": "SABER",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABACA",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "SABER satisfies all rules — Allowed",
+      "disallowedCaption": "ABACA breaks STARTS WITH \"S\" — Not allowed",
+      "violatedRuleTitle": "STARTS WITH \"S\""
+    },
+    "min_length:5+min_vowels:2": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABACA",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABACA satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks MIN LENGTH 5 — Not allowed",
+      "violatedRuleTitle": "MIN LENGTH 5"
+    },
+    "min_vowels:2+must_contain:R": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "H",
+          "O"
+        ],
+        [
+          "",
+          "",
+          "",
+          "R"
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABHOR",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABHOR satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks MUST USE \"R\" — Not allowed",
+      "violatedRuleTitle": "MUST USE \"R\""
+    },
+    "min_vowels:2+no_diagonal": {
+      "grid": [
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "B",
+          "L",
+          "Y"
+        ]
+      ],
+      "allowedWord": "AAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "disallowedWord": "ABLY",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "AAS satisfies all rules — Allowed",
+      "disallowedCaption": "ABLY breaks AT LEAST 2 VOWELS — Not allowed",
+      "violatedRuleTitle": "AT LEAST 2 VOWELS"
+    },
+    "min_vowels:2+no_letter:E": {
+      "grid": [
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "T"
+        ],
+        [
+          "",
+          "",
+          "",
+          "E"
+        ]
+      ],
+      "allowedWord": "AAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "disallowedWord": "ABATE",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "AAS satisfies all rules — Allowed",
+      "disallowedCaption": "ABATE breaks NO LETTER E — Not allowed",
+      "restrictedLetter": "E",
+      "violatedRuleTitle": "NO LETTER E"
+    },
+    "min_vowels:2+no_letter:E+start_on_edge": {
+      "grid": [
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "A",
+          "B",
+          ""
+        ],
+        [
+          "",
+          "D",
+          "E",
+          ""
+        ]
+      ],
+      "allowedWord": "AAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "disallowedWord": "ABED",
+      "disallowedPath": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "AAS satisfies all rules — Allowed",
+      "disallowedCaption": "ABED breaks NO LETTER E — Not allowed",
+      "restrictedLetter": "E",
+      "violatedRuleTitle": "NO LETTER E"
+    },
+    "min_vowels:2+no_repeat_letters+rightward_only": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "E",
+          "D"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "B",
+          "",
+          ""
+        ],
+        [
+          "S",
+          "A",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABED",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "ABAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABED satisfies all rules — Allowed",
+      "disallowedCaption": "ABAS breaks NO REPEAT LETTERS — Not allowed",
+      "violatedRuleTitle": "NO REPEAT LETTERS"
+    },
+    "must_contain:A+rightward_only": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "A",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B",
+          "E",
+          "",
+          ""
+        ],
+        [
+          "S",
+          "D",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "BEDS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABAS satisfies all rules — Allowed",
+      "disallowedCaption": "BEDS breaks MUST USE \"A\" — Not allowed",
+      "violatedRuleTitle": "MUST USE \"A\""
+    },
+    "must_contain:S+no_diagonal": {
+      "grid": [
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "B",
+          "A",
+          ""
+        ]
+      ],
+      "allowedWord": "AAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "disallowedWord": "ABA",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "AAS satisfies all rules — Allowed",
+      "disallowedCaption": "ABA breaks MUST USE \"S\" — Not allowed",
+      "violatedRuleTitle": "MUST USE \"S\""
+    },
+    "must_contain:S+no_letter:A": {
+      "grid": [
+        [
+          "B",
+          "E",
+          "D",
+          "S"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "BEDS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "BEDS satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks NO LETTER A — Not allowed",
+      "restrictedLetter": "A",
+      "violatedRuleTitle": "NO LETTER A"
+    },
+    "no_diagonal+no_letter:E": {
+      "grid": [
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "B",
+          "E",
+          "D"
+        ]
+      ],
+      "allowedWord": "AAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "disallowedWord": "ABED",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "AAS satisfies all rules — Allowed",
+      "disallowedCaption": "ABED breaks NO LETTER E — Not allowed",
+      "restrictedLetter": "E",
+      "violatedRuleTitle": "NO LETTER E"
+    },
+    "no_diagonal+no_letter:T": {
+      "grid": [
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "B",
+          "E",
+          "T"
+        ]
+      ],
+      "allowedWord": "AAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "disallowedWord": "ABET",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "AAS satisfies all rules — Allowed",
+      "disallowedCaption": "ABET breaks NO LETTER T — Not allowed",
+      "restrictedLetter": "T",
+      "violatedRuleTitle": "NO LETTER T"
+    },
+    "no_diagonal+start_on_edge": {
+      "grid": [
+        [
+          "A",
+          "A",
+          "S",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "A",
+          "A",
+          ""
+        ],
+        [
+          "",
+          "",
+          "S",
+          ""
+        ]
+      ],
+      "allowedWord": "AAS",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "disallowedWord": "AAS",
+      "disallowedPath": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "AAS satisfies all rules — Allowed",
+      "disallowedCaption": "AAS breaks START ON EDGE — Not allowed",
+      "violatedRuleTitle": "START ON EDGE"
+    },
+    "no_repeat_letters+rightward_only": {
+      "grid": [
+        [
+          "A",
+          "B",
+          "E",
+          "D"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A",
+          "B",
+          "",
+          ""
+        ],
+        [
+          "S",
+          "A",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "ABED",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "disallowedWord": "ABAS",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "ABED satisfies all rules — Allowed",
+      "disallowedCaption": "ABAS breaks NO REPEAT LETTERS — Not allowed",
+      "violatedRuleTitle": "NO REPEAT LETTERS"
+    },
+    "no_repeat_letters+starts_with:S": {
+      "grid": [
+        [
+          "S",
+          "A",
+          "B",
+          "E"
+        ],
+        [
+          "",
+          "",
+          "",
+          "R"
+        ],
+        [
+          "A",
+          "B",
+          "E",
+          "D"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "allowedWord": "SABER",
+      "allowedPath": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "disallowedWord": "ABED",
+      "disallowedPath": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "visual": "combined",
+      "allowedCaption": "SABER satisfies all rules — Allowed",
+      "disallowedCaption": "ABED breaks STARTS WITH \"S\" — Not allowed",
+      "violatedRuleTitle": "STARTS WITH \"S\""
+    }
+  }
+}

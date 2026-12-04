@@ -123,6 +123,6 @@ Every screen: fetch Stitch first, build real UI + real state, light/dark, multi-
 - [x] **T8.2.b Static GitHub Pages site & in-app legal:** `legal-site/` (`index.html`, `twistword/privacy-policy/index.html`, `twistword/terms/index.html`, `app-ads.txt`, `.nojekyll`, `404.html`, `README.md`), `assets/legal/`, Settings > About `url_launcher`.
 - [x] **T8.2.c Legal tests:** Generator outputs, HTML checks, `--check` placeholder detection, in-app legal pages light/dark, no emoji.
 - [x] **T8.3.a Daily Challenge naming & `GameMode.daily`:** Remove all `Level 00/0` labels from daily mode, use `"Today's Twist"` / `"Daily Challenge Complete"`, `GameMode.daily` with `dailyKey`, tests.
-- [ ] **T8.3.b Curated RuleDemo layouts:** `tool/build_rule_demos.dart` -> `assets/rule_demos/demos.json` (strict common words only, no orphan/random letters), update `RuleDemo` & tests.
+- [x] **T8.3.b Curated RuleDemo layouts:** `tool/build_rule_demos.dart` -> `assets/rule_demos/demos.json` (strict common words only, no orphan/random letters), update `RuleDemo` & tests.
 - [ ] **T8.4.a CR3 audit:** Audit offline/network assertions, airplane mode simulation, ad+audio/TTS/lifecycle/save/daily interactions, 3-hint tests, dependencies, invalid-traffic & policy-sensitive UI.
 - [ ] **T8.4.b `docs/ADMOB_SETUP.md` & final docs/tests:** Write `docs/ADMOB_SETUP.md`, update `README.md`, `GAME_LOGIC_SPEC.md`, `TASKS.md`, `WORK_LOG.md`, run `dart format .`, `flutter analyze`, `flutter test`, log `PROJECT COMPLETE (CR3)`.

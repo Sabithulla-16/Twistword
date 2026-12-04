@@ -22,6 +22,7 @@ import '../../shared/widgets/primary_button.dart';
 import '../gameplay/controller/game_assets.dart';
 import '../gameplay/engine/dictionary.dart';
 import '../gameplay/engine/level_loader.dart';
+import '../rule_intro/rule_demo.dart';
 
 /// Splash Screen matching Stitch `01_splash_light/dark.html` while loading
 /// the dictionary Trie in an isolate, levels, and audio settings.
@@ -74,12 +75,19 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
             .loadString('assets/dictionary/definitions.json')
             .catchError((_) => '{}');
         final levelsFuture = rootBundle.loadString('assets/levels/levels.json');
+        final demosFuture = rootBundle
+            .loadString('assets/rule_demos/demos.json')
+            .catchError((_) => '{}');
 
         final results = await Future.wait([
           dictFuture,
           defsFuture,
           levelsFuture,
+          demosFuture,
         ]);
+        if (results[3].trim().length > 2) {
+          RuleDemoRegistry.loadFromJsonString(results[3]);
+        }
 
         final rawDefs = jsonDecode(results[1]) as Map<String, dynamic>;
         final definitions = <String, String>{

@@ -635,3 +635,14 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T8.3.b — Curated RuleDemo layouts (`tool/build_rule_demos.dart` -> `assets/rule_demos/demos.json`)
 ⏳ STARTED
+✅ DONE
+- Extracted pure-Dart `RuleDemoSpec`, `RuleDemoVisual`, and `RuleDemoRegistry` to `lib/features/rule_intro/rule_demo_spec.dart` (re-exported by `rule_demo.dart`).
+- Replaced random filler grid letters with empty/hidden cells (`''`), made all allowed & disallowed demo paths 100% disjoint, and enforced single-rule violations for combined demos.
+- Created `tool/build_rule_demos.dart` and generated `assets/rule_demos/demos.json` (22 single rule+param demos + 42 multi-rule combo demos) using common words from `assets/dictionary/words.txt`.
+- Added `assets/rule_demos/` to `pubspec.yaml` and loaded `demos.json` in `SplashScreen`.
+- Added `test/features/rule_intro/rule_demo_test.dart` verifying every rule+param & combo in `levels.json` and daily pool has a curated demo with valid WordNet-defined words, contiguous paths, zero orphan tiles, and light/dark animation loops.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/rule_intro/` (10/10 passed).
+
+---
+### T8.4.a — CR3 audit
+⏳ STARTED
