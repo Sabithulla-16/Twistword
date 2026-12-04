@@ -9,6 +9,8 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/theme/colors.dart';
 import '../../shared/widgets/widgets.dart';
+import '../../core/storage/storage_providers.dart';
+import '../daily/daily_notifier.dart';
 import '../gameplay/controller/game_assets.dart';
 import '../gameplay/controller/game_controller.dart';
 import '../gameplay/models/models.dart';
@@ -17,7 +19,9 @@ import '../rule_intro/rule_intro_modal.dart';
 
 /// Level Complete screen matching Stitch `08_level_complete_light/dark.html`.
 class LevelCompleteScreen extends ConsumerStatefulWidget {
-  const LevelCompleteScreen({super.key});
+  const LevelCompleteScreen({super.key, this.isDaily = false});
+
+  final bool isDaily;
 
   @override
   ConsumerState<LevelCompleteScreen> createState() =>
@@ -27,6 +31,7 @@ class LevelCompleteScreen extends ConsumerStatefulWidget {
 class _LevelCompleteScreenState extends ConsumerState<LevelCompleteScreen> {
   bool _persisted = false;
   int _coinsAwarded = 0;
+  int _newStreak = 0;
 
   @override
   void initState() {
@@ -40,6 +45,30 @@ class _LevelCompleteScreenState extends ConsumerState<LevelCompleteScreen> {
     final state = ref.read(gameControllerProvider);
     final level = state.level;
     if (level == null) return;
+
+    if (widget.isDaily || state.isDaily) {
+      final dateKey =
+          state.dailyDateKey ??
+          ref.read(dailyNotifierProvider).effectiveDateKey;
+      final res = await ref
+          .read(dailyNotifierProvider.notifier)
+          .recordCompletion(
+            dateKey: dateKey,
+            stars: state.starsPreview,
+            score: state.score,
+            movesUsed: state.movesUsed,
+            newWords: state.foundWords,
+            bestWord: state.bestWord,
+            bestWordScore: state.bestWordScore,
+          );
+      if (mounted) {
+        setState(() {
+          _coinsAwarded = res.coinsAwarded;
+          _newStreak = res.newStreak;
+        });
+      }
+      return;
+    }
 
     final coins = await ref
         .read(progressNotifierProvider.notifier)
@@ -81,7 +110,12 @@ class _LevelCompleteScreenState extends ConsumerState<LevelCompleteScreen> {
       CombinedGoal(:final targetScore, :final wordCount) =>
         'Target: $targetScore pts & $wordCount words',
     };
-    final hasNext = level.id < 75;
+    final isDailyMode = widget.isDaily || state.isDaily;
+    final hasNext = !isDailyMode && level.id < 75;
+    final now = ref.watch(clockProvider)();
+    final nextCountdown = DailyNotifier.formatCountdown(
+      DailyNotifier.timeUntilMidnight(now),
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -99,7 +133,9 @@ class _LevelCompleteScreenState extends ConsumerState<LevelCompleteScreen> {
                   borderRadius: AppRadius.fullAll,
                 ),
                 child: Text(
-                  'LEVEL ${level.id.toString().padLeft(2, '0')}',
+                  isDailyMode
+                      ? 'DAILY · ${state.dailyDateKey ?? ''}'
+                      : 'LEVEL ${level.id.toString().padLeft(2, '0')}',
                   style: AppTextStyles.labelSm.copyWith(
                     color: c.primary,
                     fontWeight: FontWeight.w700,
@@ -137,6 +173,12 @@ class _LevelCompleteScreenState extends ConsumerState<LevelCompleteScreen> {
                       icon: Icons.monetization_on_rounded,
                       value: '+$_coinsAwarded Coins',
                       iconColor: c.secondary,
+                    ),
+                  if (isDailyMode && _newStreak > 0)
+                    StatChip(
+                      icon: Icons.local_fire_department_rounded,
+                      value: '$_newStreak Day Streak',
+                      iconColor: c.primary,
                     ),
                 ],
               ),
@@ -213,67 +255,111 @@ class _LevelCompleteScreenState extends ConsumerState<LevelCompleteScreen> {
               ),
               const SizedBox(height: AppSpacing.lg),
 
-              if (!hasNext)
+              if (isDailyMode) ...[
                 Padding(
                   padding: const EdgeInsets.only(bottom: AppSpacing.md),
                   child: GameCard(
-                    backgroundColor: c.completed,
+                    backgroundColor: c.surface,
                     child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.emoji_events_rounded, color: c.starEarned),
-                        const SizedBox(width: AppSpacing.sm),
-                        Expanded(
-                          child: Text(
-                            'All 75 levels complete! You mastered every twist.',
-                            style: AppTextStyles.bodyMd.copyWith(
-                              color: c.onCompleted,
-                              fontWeight: FontWeight.w700,
-                            ),
+                        Icon(
+                          Icons.schedule_rounded,
+                          size: 16,
+                          color: c.secondary,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          'Next challenge in $nextCountdown',
+                          style: AppTextStyles.labelSm.copyWith(
+                            color: c.onSurface,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ],
                     ),
                   ),
                 ),
-
-              if (hasNext) ...[
                 PrimaryButton(
-                  label: 'NEXT LEVEL',
-                  icon: Icons.arrow_forward_rounded,
+                  label: 'BACK TO DAILY',
+                  icon: Icons.calendar_today_rounded,
                   onPressed: () {
                     ref.read(audioServiceProvider).playSfx(SoundEffect.button);
-                    final nextId = level.id + 1;
-                    final nextLevel = assets?.levelById(nextId);
-                    if (nextLevel != null) {
-                      launchLevelWithRuleIntro(
-                        context,
-                        ref,
-                        nextLevel,
-                        replace: true,
-                      );
-                    } else {
-                      context.go(AppRoutes.gameLevel(nextId));
-                    }
+                    context.go(AppRoutes.daily);
                   },
                 ),
                 const SizedBox(height: AppSpacing.sm),
+                SecondaryButton(
+                  label: 'HOME',
+                  onPressed: () {
+                    ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
+                    context.go(AppRoutes.home);
+                  },
+                ),
+              ] else ...[
+                if (!hasNext)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                    child: GameCard(
+                      backgroundColor: c.completed,
+                      child: Row(
+                        children: [
+                          Icon(Icons.emoji_events_rounded, color: c.starEarned),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: Text(
+                              'All 75 levels complete! You mastered every twist.',
+                              style: AppTextStyles.bodyMd.copyWith(
+                                color: c.onCompleted,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                if (hasNext) ...[
+                  PrimaryButton(
+                    label: 'NEXT LEVEL',
+                    icon: Icons.arrow_forward_rounded,
+                    onPressed: () {
+                      ref
+                          .read(audioServiceProvider)
+                          .playSfx(SoundEffect.button);
+                      final nextId = level.id + 1;
+                      final nextLevel = assets?.levelById(nextId);
+                      if (nextLevel != null) {
+                        launchLevelWithRuleIntro(
+                          context,
+                          ref,
+                          nextLevel,
+                          replace: true,
+                        );
+                      } else {
+                        context.go(AppRoutes.gameLevel(nextId));
+                      }
+                    },
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                ],
+                SecondaryButton(
+                  label: 'REPLAY LEVEL',
+                  icon: Icons.refresh_rounded,
+                  onPressed: () {
+                    ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
+                    context.go(AppRoutes.gameLevel(level.id));
+                  },
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                SecondaryButton(
+                  label: 'LEVEL SELECT',
+                  onPressed: () {
+                    ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
+                    context.go(AppRoutes.levels);
+                  },
+                ),
               ],
-              SecondaryButton(
-                label: 'REPLAY LEVEL',
-                icon: Icons.refresh_rounded,
-                onPressed: () {
-                  ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
-                  context.go(AppRoutes.gameLevel(level.id));
-                },
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              SecondaryButton(
-                label: 'LEVEL SELECT',
-                onPressed: () {
-                  ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
-                  context.go(AppRoutes.levels);
-                },
-              ),
             ],
           ),
         ),

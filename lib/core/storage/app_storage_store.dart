@@ -11,6 +11,7 @@ class AppStorageStore {
 
   static const String dataKey = 'twistword_data_v1';
   static const String activeSaveKey = 'twistword_active_save_v1';
+  static const String activeDailyKey = 'twistword_active_daily_v1';
 
   final SharedPreferences _prefs;
 
@@ -67,6 +68,36 @@ class AppStorageStore {
       await _prefs.remove(activeSaveKey);
     } catch (e, st) {
       debugPrint('Failed to clear active game save: $e\n$st');
+    }
+  }
+
+  ActiveDailySave? readActiveDailySave() {
+    final raw = _prefs.getString(activeDailyKey);
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map<String, dynamic>) {
+        return ActiveDailySave.fromJson(decoded);
+      }
+    } catch (e, st) {
+      debugPrint('Failed to parse active daily save: $e\n$st');
+    }
+    return null;
+  }
+
+  Future<void> writeActiveDailySave(ActiveDailySave save) async {
+    try {
+      await _prefs.setString(activeDailyKey, jsonEncode(save.toJson()));
+    } catch (e, st) {
+      debugPrint('Failed to write active daily save: $e\n$st');
+    }
+  }
+
+  Future<void> clearActiveDailySave() async {
+    try {
+      await _prefs.remove(activeDailyKey);
+    } catch (e, st) {
+      debugPrint('Failed to clear active daily save: $e\n$st');
     }
   }
 }

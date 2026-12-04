@@ -231,8 +231,14 @@ class PrefsProgressRepository implements ProgressRepository {
   @override
   Future<void> resetProgress() async {
     final current = _store.readData();
-    await _store.writeData(current.copyWith(progress: const PlayerProgress()));
+    await _store.writeData(
+      current.copyWith(
+        progress: const PlayerProgress(),
+        daily: const DailyProgress(),
+      ),
+    );
     await _store.clearActiveSave();
+    await _store.clearActiveDailySave();
   }
 }
 

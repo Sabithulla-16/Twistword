@@ -7,10 +7,13 @@ import '../../../core/audio/audio_service.dart';
 import '../../../core/audio/tts_service.dart';
 import '../../../core/dictionary/definition_repository.dart';
 import '../../../core/haptics/haptics_service.dart';
+import '../../../core/storage/daily_repository.dart';
 import '../../../core/storage/game_save_repository.dart';
 import '../../../core/storage/storage_models.dart';
 import '../../../core/storage/storage_providers.dart';
 import '../../../core/theme/app_motion.dart';
+import '../../daily/daily_notifier.dart';
+import '../../daily/daily_puzzle_generator.dart';
 import '../../home/progress_notifier.dart';
 import '../../settings/settings_notifier.dart';
 import '../engine/board_generator.dart';
@@ -64,6 +67,8 @@ class GameUiState extends Equatable {
     this.violatedRuleTitle,
     this.potentialScore = 0,
     this.coinsAwarded = 0,
+    this.isDaily = false,
+    this.dailyDateKey,
   });
 
   final ControllerPhase phase;
@@ -96,6 +101,8 @@ class GameUiState extends Equatable {
   final String? violatedRuleTitle;
   final int potentialScore;
   final int coinsAwarded;
+  final bool isDaily;
+  final String? dailyDateKey;
 
   String get currentWord {
     final b = board;
@@ -137,6 +144,8 @@ class GameUiState extends Equatable {
     bool clearViolatedRule = false,
     int? potentialScore,
     int? coinsAwarded,
+    bool? isDaily,
+    String? dailyDateKey,
   }) {
     return GameUiState(
       phase: phase ?? this.phase,
@@ -176,6 +185,8 @@ class GameUiState extends Equatable {
           : (violatedRuleTitle ?? this.violatedRuleTitle),
       potentialScore: potentialScore ?? this.potentialScore,
       coinsAwarded: coinsAwarded ?? this.coinsAwarded,
+      isDaily: isDaily ?? this.isDaily,
+      dailyDateKey: dailyDateKey ?? this.dailyDateKey,
     );
   }
 
@@ -209,6 +220,8 @@ class GameUiState extends Equatable {
     violatedRuleTitle,
     potentialScore,
     coinsAwarded,
+    isDaily,
+    dailyDateKey,
   ];
 }
 
@@ -239,6 +252,7 @@ class GameController extends Notifier<GameUiState> {
   }
 
   GameSaveRepository get _saveRepo => ref.read(gameSaveRepositoryProvider);
+  DailyRepository get _dailyRepo => ref.read(dailyRepositoryProvider);
   AudioService get _audio => ref.read(audioServiceProvider);
   TtsService get _tts => ref.read(ttsServiceProvider);
   HapticsService get _haptics => ref.read(hapticsServiceProvider);
@@ -288,6 +302,7 @@ class GameController extends Notifier<GameUiState> {
               : ControllerPhase.playing);
     _syncFromEngine(
       phase: initialPhase,
+      isDaily: false,
       clearLastResult: true,
       clearFeedback: true,
       clearDefinition: true,
@@ -298,6 +313,62 @@ class GameController extends Notifier<GameUiState> {
 
     if (autoHint && !isResumed && initialPhase == ControllerPhase.playing) {
       hint();
+    }
+  }
+
+  Future<void> startDaily(String dateKey, {bool resumeIfSaved = true}) async {
+    final assets = ref.read(gameAssetsProvider);
+    if (assets == null) return;
+
+    state = state.copyWith(
+      phase: ControllerPhase.loading,
+      isDaily: true,
+      dailyDateKey: dateKey,
+    );
+    _dictionary = assets.dictionary;
+    final level = DailyPuzzleGenerator.levelForDate(dateKey, assets.dictionary);
+
+    GameSnapshot? resumeSnap;
+    if (resumeIfSaved) {
+      final saved = _dailyRepo.loadActiveDailySave();
+      if (saved != null && saved.dateKey == dateKey) {
+        try {
+          resumeSnap = GameSnapshot.fromJson(saved.snapshot);
+        } catch (_) {
+          resumeSnap = null;
+        }
+      }
+    }
+
+    final GeneratedBoard? generated = resumeSnap == null
+        ? await BoardGenerator.generateAsync(level, assets.dictionary)
+        : null;
+
+    _engine = GameEngine(
+      level: level,
+      dictionary: assets.dictionary,
+      resumeSnapshot: resumeSnap,
+      generatedBoardOverride: generated,
+    );
+
+    final isResumed = resumeSnap != null;
+    final initialPhase = isResumed
+        ? ControllerPhase.paused
+        : (_engine!.status == GameStatus.noWayForward
+              ? (_engine!.canUndo
+                    ? ControllerPhase.noWayForward
+                    : ControllerPhase.failed)
+              : ControllerPhase.playing);
+    _syncFromEngine(
+      phase: initialPhase,
+      isDaily: true,
+      dailyDateKey: dateKey,
+      clearLastResult: true,
+      clearFeedback: true,
+      clearDefinition: true,
+    );
+    if (isResumed) {
+      _audio.setMusicDucked(true);
     }
   }
 
@@ -495,13 +566,21 @@ class GameController extends Notifier<GameUiState> {
 
     if (result.gameStatus == GameStatus.completed) {
       await _tts.stop();
-      await _saveRepo.clearActiveSave();
+      if (state.isDaily) {
+        await _dailyRepo.clearActiveDailyGame();
+      } else {
+        await _saveRepo.clearActiveSave();
+      }
       _audio.playSfx(SoundEffect.levelComplete);
       state = state.copyWith(phase: ControllerPhase.completed);
     } else if (result.gameStatus == GameStatus.failed ||
         (result.gameStatus == GameStatus.noWayForward && !engine.canUndo)) {
       await _tts.stop();
-      await _saveRepo.clearActiveSave();
+      if (state.isDaily) {
+        await _dailyRepo.clearActiveDailyGame();
+      } else {
+        await _saveRepo.clearActiveSave();
+      }
       _audio.playSfx(SoundEffect.levelFail);
       state = state.copyWith(phase: ControllerPhase.failed);
     } else if (result.gameStatus == GameStatus.noWayForward) {
@@ -612,7 +691,12 @@ class GameController extends Notifier<GameUiState> {
         ? await BoardGenerator.generateAsync(engine.level, dict)
         : null;
     engine.restart(generated);
-    await _saveRepo.clearActiveSave();
+    if (state.isDaily) {
+      await _dailyRepo.clearActiveDailyGame();
+      ref.read(dailyNotifierProvider.notifier).refreshActiveSaveFlag();
+    } else {
+      await _saveRepo.clearActiveSave();
+    }
     _syncFromEngine(
       phase: ControllerPhase.playing,
       clearLastResult: true,
@@ -639,7 +723,12 @@ class GameController extends Notifier<GameUiState> {
   }
 
   Future<void> abandonGame() async {
-    await _saveRepo.clearActiveSave();
+    if (state.isDaily) {
+      await _dailyRepo.clearActiveDailyGame();
+      ref.read(dailyNotifierProvider.notifier).refreshActiveSaveFlag();
+    } else {
+      await _saveRepo.clearActiveSave();
+    }
     _audio.setMusicDucked(false);
     _engine = null;
     state = const GameUiState();
@@ -652,16 +741,28 @@ class GameController extends Notifier<GameUiState> {
             engine.status != GameStatus.noWayForward)) {
       return;
     }
-    await _saveRepo.saveActiveGame(
-      ActiveGameSave(
-        levelId: engine.level.id,
-        snapshot: engine.snapshot().toJson(),
-      ),
-    );
+    if (state.isDaily && state.dailyDateKey != null) {
+      await _dailyRepo.saveActiveDailyGame(
+        ActiveDailySave(
+          dateKey: state.dailyDateKey!,
+          snapshot: engine.snapshot().toJson(),
+        ),
+      );
+      ref.read(dailyNotifierProvider.notifier).refreshActiveSaveFlag();
+    } else {
+      await _saveRepo.saveActiveGame(
+        ActiveGameSave(
+          levelId: engine.level.id,
+          snapshot: engine.snapshot().toJson(),
+        ),
+      );
+    }
   }
 
   void _syncFromEngine({
     required ControllerPhase phase,
+    bool? isDaily,
+    String? dailyDateKey,
     String? feedbackMessage,
     bool clearFeedback = false,
     bool clearLastResult = false,
@@ -670,6 +771,8 @@ class GameController extends Notifier<GameUiState> {
     final engine = _engine!;
     state = state.copyWith(
       phase: phase,
+      isDaily: isDaily,
+      dailyDateKey: dailyDateKey,
       level: engine.level,
       board: engine.board,
       rules: engine.rules,

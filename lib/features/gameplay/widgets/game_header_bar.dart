@@ -21,6 +21,8 @@ class GameHeaderBar extends StatelessWidget {
     required this.starsPreview,
     required this.onPause,
     required this.onRuleInfo,
+    this.isDaily = false,
+    this.dailyDateKey,
   });
 
   final LevelDef level;
@@ -32,6 +34,8 @@ class GameHeaderBar extends StatelessWidget {
   final int starsPreview;
   final VoidCallback onPause;
   final VoidCallback onRuleInfo;
+  final bool isDaily;
+  final String? dailyDateKey;
 
   @override
   Widget build(BuildContext context) {
@@ -93,10 +97,14 @@ class GameHeaderBar extends StatelessWidget {
             Expanded(
               child: Center(
                 child: Text(
-                  'LEVEL ${level.id.toString().padLeft(2, '0')}',
+                  isDaily
+                      ? 'DAILY · ${dailyDateKey ?? ''}'
+                      : 'LEVEL ${level.id.toString().padLeft(2, '0')}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.headlineSm.copyWith(
                     color: c.onBackground,
-                    fontSize: 18,
+                    fontSize: isDaily ? 16 : 18,
                   ),
                 ),
               ),

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/audio/audio_service.dart';
 import '../core/audio/tts_service.dart';
 import '../core/theme/app_theme.dart';
+import '../features/daily/daily_notifier.dart';
 import '../features/settings/settings_notifier.dart';
 import 'routes.dart';
 
@@ -43,6 +44,7 @@ class _TwistWordAppState extends ConsumerState<TwistWordApp>
         unawaited(audio.pauseMusic());
       case AppLifecycleState.resumed:
         unawaited(audio.resumeMusic());
+        unawaited(ref.read(dailyNotifierProvider.notifier).syncClock());
     }
   }
 

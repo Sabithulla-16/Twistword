@@ -31,3 +31,4 @@ Note: Stitch `DESIGN_V2` project screens expose `htmlCode` (containing full Tail
 | 09b | TwistWord Level Failed (Dark) | `node_4063833551105853665` | Dark | (via dark tokens in 09) |
 | 10 | TwistWord Settings (Light) | `node_9381925304866316802` | Light | `10_settings_light.html` |
 | 10b | TwistWord Settings (Dark) | `node_15635679634250730692` | Dark | (via dark tokens in 10) |
+| 11 | TwistWord Daily Challenge (Light) | `a57e6f4aebc54322abf61a448c2cf0ed` | Light | `11_daily_challenge_light.png`, `11_daily_challenge_light.html` |

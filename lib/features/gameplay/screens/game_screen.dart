@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/routes.dart';
 import '../../../core/audio/tts_service.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../daily/daily_notifier.dart';
 import '../../pause/pause_modal.dart';
 import '../../rule_intro/rule_intro_modal.dart';
 import '../controller/game_controller.dart';
@@ -23,11 +24,13 @@ class GameScreen extends ConsumerStatefulWidget {
     required this.levelId,
     this.autoStart = true,
     this.autoHint = false,
+    this.isDaily = false,
   });
 
   final int levelId;
   final bool autoStart;
   final bool autoHint;
+  final bool isDaily;
 
   @override
   ConsumerState<GameScreen> createState() => _GameScreenState();
@@ -45,9 +48,13 @@ class _GameScreenState extends ConsumerState<GameScreen>
     if (widget.autoStart) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (!mounted) return;
-        await ref
-            .read(gameControllerProvider.notifier)
-            .startLevel(widget.levelId, autoHint: widget.autoHint);
+        final ctrl = ref.read(gameControllerProvider.notifier);
+        if (widget.isDaily) {
+          final dateKey = ref.read(dailyNotifierProvider).effectiveDateKey;
+          await ctrl.startDaily(dateKey);
+        } else {
+          await ctrl.startLevel(widget.levelId, autoHint: widget.autoHint);
+        }
         if (!mounted) return;
         final phase = ref.read(gameControllerProvider).phase;
         if (phase == ControllerPhase.paused) {
@@ -107,6 +114,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
           return NoWayForwardModal(
             canUndo: st.canUndo,
             undosLeft: st.undosLeft,
+            isDaily: st.isDaily,
             onUndo: () async {
               Navigator.of(dialogCtx).pop();
               await ref.read(gameControllerProvider.notifier).undo();
@@ -117,9 +125,10 @@ class _GameScreenState extends ConsumerState<GameScreen>
             },
             onLevelSelect: () async {
               Navigator.of(dialogCtx).pop();
+              final wasDaily = st.isDaily;
               await ref.read(gameControllerProvider.notifier).abandonGame();
               if (mounted) {
-                this.context.go(AppRoutes.levels);
+                this.context.go(wasDaily ? AppRoutes.daily : AppRoutes.levels);
               }
             },
           );
@@ -154,12 +163,13 @@ class _GameScreenState extends ConsumerState<GameScreen>
       next,
     ) {
       if (!mounted || _navigatedResult) return;
+      final isDaily = ref.read(gameControllerProvider).isDaily;
       if (next == ControllerPhase.completed) {
         _navigatedResult = true;
-        context.go(AppRoutes.complete);
+        context.go(isDaily ? AppRoutes.dailyComplete : AppRoutes.complete);
       } else if (next == ControllerPhase.failed) {
         _navigatedResult = true;
-        context.go(AppRoutes.failed);
+        context.go(isDaily ? AppRoutes.dailyFailed : AppRoutes.failed);
       } else if (next == ControllerPhase.noWayForward) {
         _openNoWayForwardModal();
       }
@@ -202,6 +212,8 @@ class _GameScreenState extends ConsumerState<GameScreen>
                             )
                             .length,
                         starsPreview: state.starsPreview,
+                        isDaily: state.isDaily,
+                        dailyDateKey: state.dailyDateKey,
                         onPause: _openPauseModal,
                         onRuleInfo: _openRuleInfo,
                       ),

@@ -81,7 +81,9 @@ class _PauseModalState extends ConsumerState<PauseModal> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Level ${level.id.toString().padLeft(2, '0')}',
+                      state.isDaily
+                          ? 'Daily · ${state.dailyDateKey ?? ''}'
+                          : 'Level ${level.id.toString().padLeft(2, '0')}',
                       style: AppTextStyles.bodyMd.copyWith(
                         fontWeight: FontWeight.w700,
                         color: c.onSurface,
@@ -172,14 +174,15 @@ class _PauseModalState extends ConsumerState<PauseModal> {
             ),
             const SizedBox(height: AppSpacing.sm),
             SecondaryButton(
-              label: 'Quit Level',
+              label: state.isDaily ? 'Quit Daily' : 'Quit Level',
               isDestructive: true,
               onPressed: () async {
                 ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
+                final wasDaily = state.isDaily;
                 await ref.read(gameControllerProvider.notifier).abandonGame();
                 if (context.mounted) {
                   Navigator.of(context).pop();
-                  context.go(AppRoutes.levels);
+                  context.go(wasDaily ? AppRoutes.daily : AppRoutes.levels);
                 }
               },
             ),

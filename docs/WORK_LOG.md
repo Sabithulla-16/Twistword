@@ -491,3 +491,13 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T7.3.b — Daily Challenge (Stitch design, deterministic generator, tracking & screens)
 ⏳ STARTED
+✅ DONE
+- Generated Stitch Daily Challenge screen (`a57e6f4aebc54322abf61a448c2cf0ed`) via `StitchMCP.generate_screen_from_text` and indexed in `docs/stitch/SCREEN_INDEX.md` (`download_file` returned 404 on temporary file ID, so UI was built from the returned Stitch design spec + TwistWord theme tokens).
+- Created deterministic offline `DailyPuzzleGenerator` (`lib/features/daily/daily_puzzle_generator.dart`) using 32-bit FNV-1a + `SeededRandom` + weekday difficulty (Mon-Tue 1 rule, Wed-Thu 1-2, Fri-Sat 2, Sun 2-3).
+- Added `DailyDayRecord`, `DailyProgress`, `ActiveDailySave`, schema v4 migration (`storage_models.dart`), `DailyRepository` (`daily_repository.dart`), and `DailyNotifier` (`daily_notifier.dart`) with `maxDateSeen` clock-rollback guard (blocks duplicate rewards & uses `maxDateSeen`), missed-day streak reset + notice, midnight rollover timer + lifecycle sync, and `20 + 5 * min(streak, 7)` coin rewards.
+- Built `DailyChallengeScreen` (`/daily`), Home Daily card states (`notStarted`/`inProgress`/`completed`), and daily variants of `GameScreen`, `GameHeaderBar`, `PauseModal`, `NoWayForwardModal`, `LevelCompleteScreen`, and `LevelFailedScreen`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (`daily_puzzle_test` incl. 14 fixed dates & 365 consecutive days, `daily_tracking_test` incl. fake clock/leap day/rollback, `daily_screen_test`, `storage_test`, `home_screen_test`: 22/22 passed).
+
+---
+### T7.4.a — Replace every emoji with proper icons
+⏳ STARTED

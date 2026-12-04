@@ -9,18 +9,50 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/theme/colors.dart';
 import '../../shared/widgets/widgets.dart';
+import '../daily/daily_notifier.dart';
 import '../gameplay/controller/game_controller.dart';
 import '../gameplay/models/models.dart';
 
 /// Encouraging Level Failed screen matching Stitch `09_level_failed_light/dark.html`.
-class LevelFailedScreen extends ConsumerWidget {
-  const LevelFailedScreen({super.key});
+class LevelFailedScreen extends ConsumerStatefulWidget {
+  const LevelFailedScreen({super.key, this.isDaily = false});
+
+  final bool isDaily;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LevelFailedScreen> createState() => _LevelFailedScreenState();
+}
+
+class _LevelFailedScreenState extends ConsumerState<LevelFailedScreen> {
+  bool _recorded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_recorded || !mounted) return;
+      _recorded = true;
+      final st = ref.read(gameControllerProvider);
+      if (widget.isDaily || st.isDaily) {
+        final dateKey =
+            st.dailyDateKey ?? ref.read(dailyNotifierProvider).effectiveDateKey;
+        ref
+            .read(dailyNotifierProvider.notifier)
+            .recordFailure(
+              dateKey: dateKey,
+              score: st.score,
+              movesUsed: st.movesUsed,
+            );
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final c = context.twistColors;
     final state = ref.watch(gameControllerProvider);
     final level = state.level;
+    final isDailyMode = widget.isDaily || state.isDaily;
 
     if (level == null) {
       return Scaffold(
@@ -207,31 +239,51 @@ class LevelFailedScreen extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.lg),
 
-              PrimaryButton(
-                label: 'TRY AGAIN',
-                icon: Icons.refresh_rounded,
-                onPressed: () {
-                  ref.read(audioServiceProvider).playSfx(SoundEffect.button);
-                  context.go(AppRoutes.gameLevel(level.id));
-                },
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              SecondaryButton(
-                label: 'GET A HINT',
-                icon: Icons.lightbulb_rounded,
-                onPressed: () {
-                  ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
-                  context.go('${AppRoutes.gameLevel(level.id)}?hint=1');
-                },
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              SecondaryButton(
-                label: 'LEVEL SELECT',
-                onPressed: () {
-                  ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
-                  context.go(AppRoutes.levels);
-                },
-              ),
+              if (isDailyMode) ...[
+                PrimaryButton(
+                  label: 'TRY AGAIN',
+                  icon: Icons.refresh_rounded,
+                  onPressed: () {
+                    ref.read(audioServiceProvider).playSfx(SoundEffect.button);
+                    context.go(AppRoutes.dailyGame);
+                  },
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                SecondaryButton(
+                  label: 'BACK TO DAILY',
+                  icon: Icons.calendar_today_rounded,
+                  onPressed: () {
+                    ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
+                    context.go(AppRoutes.daily);
+                  },
+                ),
+              ] else ...[
+                PrimaryButton(
+                  label: 'TRY AGAIN',
+                  icon: Icons.refresh_rounded,
+                  onPressed: () {
+                    ref.read(audioServiceProvider).playSfx(SoundEffect.button);
+                    context.go(AppRoutes.gameLevel(level.id));
+                  },
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                SecondaryButton(
+                  label: 'GET A HINT',
+                  icon: Icons.lightbulb_rounded,
+                  onPressed: () {
+                    ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
+                    context.go('${AppRoutes.gameLevel(level.id)}?hint=1');
+                  },
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                SecondaryButton(
+                  label: 'LEVEL SELECT',
+                  onPressed: () {
+                    ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
+                    context.go(AppRoutes.levels);
+                  },
+                ),
+              ],
             ],
           ),
         ),

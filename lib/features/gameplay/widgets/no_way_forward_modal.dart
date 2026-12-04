@@ -17,6 +17,7 @@ class NoWayForwardModal extends StatelessWidget {
     required this.onUndo,
     required this.onRestart,
     required this.onLevelSelect,
+    this.isDaily = false,
   });
 
   final bool canUndo;
@@ -24,6 +25,7 @@ class NoWayForwardModal extends StatelessWidget {
   final VoidCallback onUndo;
   final VoidCallback onRestart;
   final VoidCallback onLevelSelect;
+  final bool isDaily;
 
   @override
   Widget build(BuildContext context) {
@@ -70,8 +72,10 @@ class NoWayForwardModal extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           SecondaryButton(
-            label: 'Level Select',
-            icon: Icons.grid_view_rounded,
+            label: isDaily ? 'Back to Daily' : 'Level Select',
+            icon: isDaily
+                ? Icons.calendar_today_rounded
+                : Icons.grid_view_rounded,
             onPressed: onLevelSelect,
           ),
         ],

@@ -11,6 +11,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/theme/colors.dart';
 import '../../shared/widgets/widgets.dart';
+import '../daily/daily_notifier.dart';
 import '../gameplay/controller/game_assets.dart';
 import '../gameplay/engine/board_generator.dart';
 import '../gameplay/models/models.dart';
@@ -169,52 +170,11 @@ class HomeScreen extends ConsumerWidget {
               const SizedBox(height: AppSpacing.md),
 
               // 4. Daily Challenge Card
-              GameCard(
-                backgroundColor: c.surface,
-                child: Row(
-                  children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(
-                        color: c.card,
-                        borderRadius: AppRadius.mdAll,
-                      ),
-                      child: Icon(
-                        Icons.calendar_today_rounded,
-                        color: c.secondary,
-                        size: 22,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Daily Challenge',
-                            style: AppTextStyles.bodyMd.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: c.onSurface,
-                            ),
-                          ),
-                          Text(
-                            'Fresh daily boards and bonus stars.',
-                            style: AppTextStyles.labelSm.copyWith(
-                              color: c.muted,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Icon(
-                      Icons.arrow_forward_ios_rounded,
-                      size: 16,
-                      color: c.muted,
-                    ),
-                  ],
-                ),
+              _HomeDailyCard(
+                onTap: () {
+                  ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
+                  context.go(AppRoutes.daily);
+                },
               ),
               const SizedBox(height: AppSpacing.md),
 
@@ -274,6 +234,128 @@ class HomeScreen extends ConsumerWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _HomeDailyCard extends ConsumerWidget {
+  const _HomeDailyCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.twistColors;
+    final dailyState = ref.watch(dailyNotifierProvider);
+    final now = ref.watch(clockProvider)();
+    final countdown = DailyNotifier.formatCountdown(
+      DailyNotifier.timeUntilMidnight(now),
+    );
+
+    final (
+      String statusLabel,
+      Color badgeBg,
+      Color badgeFg,
+    ) = switch (dailyState.todayStatus) {
+      DailyTodayStatus.completed => ('Completed', c.completed, c.onCompleted),
+      DailyTodayStatus.inProgress => (
+        'Resume',
+        c.secondary.withValues(alpha: 0.22),
+        c.onSurface,
+      ),
+      DailyTodayStatus.notStarted => ('Play', c.primary, c.onPrimary),
+    };
+
+    final subtitle = switch (dailyState.todayStatus) {
+      DailyTodayStatus.completed => 'Next challenge in $countdown',
+      DailyTodayStatus.inProgress => 'Game in progress · tap to resume',
+      DailyTodayStatus.notStarted => 'Fresh puzzle ready · $countdown left',
+    };
+
+    return GameCard(
+      onTap: onTap,
+      backgroundColor: c.surface,
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: c.card,
+              borderRadius: AppRadius.mdAll,
+            ),
+            child: Icon(
+              dailyState.todayStatus == DailyTodayStatus.completed
+                  ? Icons.check_circle_rounded
+                  : Icons.calendar_today_rounded,
+              color: dailyState.todayStatus == DailyTodayStatus.completed
+                  ? c.success
+                  : c.secondary,
+              size: 22,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        'Daily Challenge',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.bodyMd.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: c.onSurface,
+                        ),
+                      ),
+                    ),
+                    if (dailyState.daily.currentStreak > 0) ...[
+                      const SizedBox(width: 6),
+                      Icon(
+                        Icons.local_fire_department_rounded,
+                        size: 15,
+                        color: c.primary,
+                      ),
+                      Text(
+                        '${dailyState.daily.currentStreak}',
+                        style: AppTextStyles.labelSm.copyWith(
+                          color: c.primary,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                Text(
+                  subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.labelSm.copyWith(color: c.muted),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: badgeBg,
+              borderRadius: AppRadius.fullAll,
+            ),
+            child: Text(
+              statusLabel,
+              style: AppTextStyles.labelSm.copyWith(
+                color: badgeFg,
+                fontWeight: FontWeight.w700,
+                fontSize: 11,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

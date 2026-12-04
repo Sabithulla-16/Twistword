@@ -392,6 +392,177 @@ class PlayerProgress extends Equatable {
   ];
 }
 
+/// Completion status of a single calendar day in Daily Challenge.
+enum DailyDayStatus { inProgress, completed, failed }
+
+/// Persisted record for a single date (`yyyy-MM-dd`) in Daily Challenge.
+class DailyDayRecord extends Equatable {
+  const DailyDayRecord({
+    required this.status,
+    this.stars = 0,
+    this.score = 0,
+    this.movesUsed = 0,
+    this.completedAt = '',
+    this.coinsAwarded = 0,
+  });
+
+  final DailyDayStatus status;
+  final int stars;
+  final int score;
+  final int movesUsed;
+  final String completedAt;
+  final int coinsAwarded;
+
+  DailyDayRecord copyWith({
+    DailyDayStatus? status,
+    int? stars,
+    int? score,
+    int? movesUsed,
+    String? completedAt,
+    int? coinsAwarded,
+  }) {
+    return DailyDayRecord(
+      status: status ?? this.status,
+      stars: stars ?? this.stars,
+      score: score ?? this.score,
+      movesUsed: movesUsed ?? this.movesUsed,
+      completedAt: completedAt ?? this.completedAt,
+      coinsAwarded: coinsAwarded ?? this.coinsAwarded,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'status': status.name,
+    'stars': stars,
+    'score': score,
+    'movesUsed': movesUsed,
+    'completedAt': completedAt,
+    'coinsAwarded': coinsAwarded,
+  };
+
+  factory DailyDayRecord.fromJson(Map<String, dynamic> json) {
+    final statusStr = json['status'] as String?;
+    final status = switch (statusStr) {
+      'completed' => DailyDayStatus.completed,
+      'failed' => DailyDayStatus.failed,
+      _ => DailyDayStatus.inProgress,
+    };
+    return DailyDayRecord(
+      status: status,
+      stars: (json['stars'] as num?)?.toInt().clamp(0, 3) ?? 0,
+      score: (json['score'] as num?)?.toInt() ?? 0,
+      movesUsed: (json['movesUsed'] as num?)?.toInt() ?? 0,
+      completedAt: json['completedAt'] as String? ?? '',
+      coinsAwarded: (json['coinsAwarded'] as num?)?.toInt() ?? 0,
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+    status,
+    stars,
+    score,
+    movesUsed,
+    completedAt,
+    coinsAwarded,
+  ];
+}
+
+/// Persisted Daily Challenge history, streaks, and clock guard.
+class DailyProgress extends Equatable {
+  const DailyProgress({
+    this.history = const {},
+    this.currentStreak = 0,
+    this.bestStreak = 0,
+    this.totalCompleted = 0,
+    this.bestScore = 0,
+    this.lastCompletedDate,
+    this.maxDateSeen,
+    this.streakEndedNotice = false,
+  });
+
+  final Map<String, DailyDayRecord> history;
+  final int currentStreak;
+  final int bestStreak;
+  final int totalCompleted;
+  final int bestScore;
+  final String? lastCompletedDate;
+  final String? maxDateSeen;
+  final bool streakEndedNotice;
+
+  DailyProgress copyWith({
+    Map<String, DailyDayRecord>? history,
+    int? currentStreak,
+    int? bestStreak,
+    int? totalCompleted,
+    int? bestScore,
+    String? lastCompletedDate,
+    bool clearLastCompletedDate = false,
+    String? maxDateSeen,
+    bool? streakEndedNotice,
+  }) {
+    return DailyProgress(
+      history: history ?? this.history,
+      currentStreak: currentStreak ?? this.currentStreak,
+      bestStreak: bestStreak ?? this.bestStreak,
+      totalCompleted: totalCompleted ?? this.totalCompleted,
+      bestScore: bestScore ?? this.bestScore,
+      lastCompletedDate: clearLastCompletedDate
+          ? null
+          : (lastCompletedDate ?? this.lastCompletedDate),
+      maxDateSeen: maxDateSeen ?? this.maxDateSeen,
+      streakEndedNotice: streakEndedNotice ?? this.streakEndedNotice,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'history': history.map((k, v) => MapEntry(k, v.toJson())),
+    'currentStreak': currentStreak,
+    'bestStreak': bestStreak,
+    'totalCompleted': totalCompleted,
+    'bestScore': bestScore,
+    if (lastCompletedDate != null) 'lastCompletedDate': lastCompletedDate,
+    if (maxDateSeen != null) 'maxDateSeen': maxDateSeen,
+    if (streakEndedNotice) 'streakEndedNotice': true,
+  };
+
+  factory DailyProgress.fromJson(Map<String, dynamic> json) {
+    final parsedHistory = <String, DailyDayRecord>{};
+    final rawHist = json['history'];
+    if (rawHist is Map<String, dynamic>) {
+      for (final e in rawHist.entries) {
+        if (e.value is Map<String, dynamic>) {
+          parsedHistory[e.key] = DailyDayRecord.fromJson(
+            e.value as Map<String, dynamic>,
+          );
+        }
+      }
+    }
+    return DailyProgress(
+      history: parsedHistory,
+      currentStreak: (json['currentStreak'] as num?)?.toInt() ?? 0,
+      bestStreak: (json['bestStreak'] as num?)?.toInt() ?? 0,
+      totalCompleted: (json['totalCompleted'] as num?)?.toInt() ?? 0,
+      bestScore: (json['bestScore'] as num?)?.toInt() ?? 0,
+      lastCompletedDate: json['lastCompletedDate'] as String?,
+      maxDateSeen: json['maxDateSeen'] as String?,
+      streakEndedNotice: json['streakEndedNotice'] as bool? ?? false,
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+    history,
+    currentStreak,
+    bestStreak,
+    totalCompleted,
+    bestScore,
+    lastCompletedDate,
+    maxDateSeen,
+    streakEndedNotice,
+  ];
+}
+
 /// Versioned root JSON document stored in SharedPreferences.
 class AppSaveData extends Equatable {
   const AppSaveData({
@@ -399,26 +570,30 @@ class AppSaveData extends Equatable {
     this.onboardingDone = false,
     this.settings = const AppSettings(),
     this.progress = const PlayerProgress(),
+    this.daily = const DailyProgress(),
   });
 
-  static const int currentVersion = 3;
+  static const int currentVersion = 4;
 
   final int version;
   final bool onboardingDone;
   final AppSettings settings;
   final PlayerProgress progress;
+  final DailyProgress daily;
 
   AppSaveData copyWith({
     int? version,
     bool? onboardingDone,
     AppSettings? settings,
     PlayerProgress? progress,
+    DailyProgress? daily,
   }) {
     return AppSaveData(
       version: version ?? this.version,
       onboardingDone: onboardingDone ?? this.onboardingDone,
       settings: settings ?? this.settings,
       progress: progress ?? this.progress,
+      daily: daily ?? this.daily,
     );
   }
 
@@ -427,12 +602,13 @@ class AppSaveData extends Equatable {
     'onboardingDone': onboardingDone,
     'settings': settings.toJson(),
     'progress': progress.toJson(),
+    'daily': daily.toJson(),
   };
 
   factory AppSaveData.fromJson(Map<String, dynamic> json) {
     final ver = (json['version'] as num?)?.toInt();
-    // Accept v1/v2 (auto-migrated to v3) and v3; reject unknown/future versions.
-    if (ver == null || (ver != 1 && ver != 2 && ver != currentVersion)) {
+    // Accept v1/v2/v3 (auto-migrated to v4) and v4; reject unknown/future versions.
+    if (ver == null || (ver < 1 || ver > currentVersion)) {
       return const AppSaveData();
     }
     return AppSaveData(
@@ -446,11 +622,20 @@ class AppSaveData extends Equatable {
       progress: json['progress'] is Map<String, dynamic>
           ? PlayerProgress.fromJson(json['progress'] as Map<String, dynamic>)
           : const PlayerProgress(),
+      daily: json['daily'] is Map<String, dynamic>
+          ? DailyProgress.fromJson(json['daily'] as Map<String, dynamic>)
+          : const DailyProgress(),
     );
   }
 
   @override
-  List<Object?> get props => [version, onboardingDone, settings, progress];
+  List<Object?> get props => [
+    version,
+    onboardingDone,
+    settings,
+    progress,
+    daily,
+  ];
 }
 
 /// Persisted in-progress level snapshot for resume-on-relaunch.
@@ -475,7 +660,7 @@ class ActiveGameSave extends Equatable {
     final ver = (json['version'] as num?)?.toInt();
     final levelId = (json['levelId'] as num?)?.toInt();
     final snap = json['snapshot'];
-    if (ver != AppSaveData.currentVersion ||
+    if ((ver != 3 && ver != AppSaveData.currentVersion) ||
         levelId == null ||
         snap is! Map<String, dynamic>) {
       return null;
@@ -489,4 +674,43 @@ class ActiveGameSave extends Equatable {
 
   @override
   List<Object?> get props => [version, levelId, snapshot];
+}
+
+/// Persisted in-progress Daily Challenge snapshot keyed by `dateKey`.
+class ActiveDailySave extends Equatable {
+  const ActiveDailySave({
+    required this.dateKey,
+    required this.snapshot,
+    this.version = AppSaveData.currentVersion,
+  });
+
+  final int version;
+  final String dateKey;
+  final Map<String, dynamic> snapshot;
+
+  Map<String, dynamic> toJson() => {
+    'version': version,
+    'dateKey': dateKey,
+    'snapshot': snapshot,
+  };
+
+  static ActiveDailySave? fromJson(Map<String, dynamic> json) {
+    final ver = (json['version'] as num?)?.toInt();
+    final dateKey = json['dateKey'] as String?;
+    final snap = json['snapshot'];
+    if ((ver != 3 && ver != AppSaveData.currentVersion) ||
+        dateKey == null ||
+        dateKey.isEmpty ||
+        snap is! Map<String, dynamic>) {
+      return null;
+    }
+    return ActiveDailySave(
+      version: AppSaveData.currentVersion,
+      dateKey: dateKey,
+      snapshot: snap,
+    );
+  }
+
+  @override
+  List<Object?> get props => [version, dateKey, snapshot];
 }

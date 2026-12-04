@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_storage_store.dart';
+import 'daily_repository.dart';
 import 'game_save_repository.dart';
 import 'progress_repository.dart';
 import 'settings_repository.dart';
@@ -26,3 +27,10 @@ final progressRepositoryProvider = Provider<ProgressRepository>((ref) {
 final gameSaveRepositoryProvider = Provider<GameSaveRepository>((ref) {
   return PrefsGameSaveRepository(ref.watch(appStorageStoreProvider));
 });
+
+final dailyRepositoryProvider = Provider<DailyRepository>((ref) {
+  return PrefsDailyRepository(ref.watch(appStorageStoreProvider));
+});
+
+/// Injectable local clock for deterministic Daily Challenge & streak testing.
+final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);

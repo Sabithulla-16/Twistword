@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/collection/collection_screen.dart';
+import '../features/daily/daily_challenge_screen.dart';
 import '../features/gameplay/screens/game_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/level_complete/level_complete_screen.dart';
@@ -24,6 +25,10 @@ abstract final class AppRoutes {
   static const String game = '/game';
   static const String complete = '/complete';
   static const String failed = '/failed';
+  static const String daily = '/daily';
+  static const String dailyGame = '/daily/play';
+  static const String dailyComplete = '/daily/complete';
+  static const String dailyFailed = '/daily/failed';
 
   static String gameLevel(int levelId) => '/game/$levelId';
 }
@@ -106,6 +111,23 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.failed,
         builder: (context, state) => const LevelFailedScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.daily,
+        builder: (context, state) => const DailyChallengeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.dailyGame,
+        builder: (context, state) =>
+            const GameScreen(levelId: 0, isDaily: true),
+      ),
+      GoRoute(
+        path: AppRoutes.dailyComplete,
+        builder: (context, state) => const LevelCompleteScreen(isDaily: true),
+      ),
+      GoRoute(
+        path: AppRoutes.dailyFailed,
+        builder: (context, state) => const LevelFailedScreen(isDaily: true),
       ),
     ],
   );
