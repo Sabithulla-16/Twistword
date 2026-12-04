@@ -178,6 +178,7 @@ The Game Screen is the most important screen. It must:
 - Don't skip tests for engine logic. Don't disable lints to silence them.
 - Don't implement post-MVP features (daily challenge, shop, leaderboard, infinite mode, achievements logic). Show them as **"Coming Soon"** cards/states exactly where the design places them.
 - Don't leave debug banners, print statements, or dead code.
+- **No emojis anywhere in the app, its strings, or its assets.** Always use Material icons (`AppIcons`) or custom-drawn icons (`CustomPainter`/widgets).
 
 ---
 

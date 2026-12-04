@@ -501,3 +501,11 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T7.4.a — Replace every emoji with proper icons
 ⏳ STARTED
+✅ DONE
+- Created `AppIcons` (`lib/core/theme/app_icons.dart`) mapping all app concepts to Material icons, replaced the remaining `★` glyph in `level_complete_screen.dart` with `'3-star'`/`'2-star'`, and added the no-emoji rule to `AGENTS.md`.
+- Added `test/core/theme/no_emoji_scan_test.dart` scanning all `.dart`, `.json`, `.txt`, and `.md` files in `lib/`, `assets/`, and `test/` for emoji/pictographic codepoints.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/core/theme/no_emoji_scan_test.dart` (passed).
+
+---
+### T7.4.b — Final regression, docs & release APK build
+⏳ STARTED

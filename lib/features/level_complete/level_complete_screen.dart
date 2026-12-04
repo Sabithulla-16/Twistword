@@ -240,7 +240,7 @@ class _LevelCompleteScreenState extends ConsumerState<LevelCompleteScreen> {
                       _SummaryRow(
                         label: 'Star Thresholds',
                         value:
-                            '3★ <= ${state.star3MaxMoves} · 2★ <= ${state.star2MaxMoves}',
+                            '3-star <= ${state.star3MaxMoves} · 2-star <= ${state.star2MaxMoves}',
                       ),
                     ],
                     if (state.bestWord.isNotEmpty) ...[
