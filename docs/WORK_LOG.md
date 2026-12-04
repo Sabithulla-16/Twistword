@@ -446,3 +446,12 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T7.1.b — Selection change (first-tile tap clears selection)
 ⏳ STARTED
+✅ DONE
+- Updated `SelectionLogic.tapTile` (`lib/features/gameplay/engine/selection_logic.dart`) so tapping `currentPath.first` at any length >= 1 returns `SelectionAction.cleared` and empties the selection, tapping `currentPath.last` (length >= 2) backtracks, tapping a middle tile returns `ignoredAlreadySelected`, and `dragEnter` never clears on the first tile.
+- Updated `GameController._handleSelectionStep` (light haptic + tap SFX on clear/middle-tile block) and `GameBoardWidget` (quick path fade-out animation on clear).
+- Updated `docs/GAME_LOGIC_SPEC.md` §3 and `test/features/gameplay/selection_logic_test.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (selection, controller, game screen: 12/12 passed).
+
+---
+### T7.1.c — New board model (planted words, no gravity/refill, struck tiles stay)
+⏳ STARTED

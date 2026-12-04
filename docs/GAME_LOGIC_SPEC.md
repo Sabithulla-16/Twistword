@@ -62,8 +62,8 @@ Levels live in `assets/levels/levels.json` (or a Dart const list) and are valida
 
 - **Adjacency:** default 8-direction. If the `NoDiagonal` rule is active → 4-direction only.
 - A path is a list of positions, each adjacent to the previous, **no tile used twice**.
-- **Tap** an unselected adjacent tile → append. **Tap the last selected tile** → remove it (backtrack). **Tap a non-adjacent tile** → ignore (light haptic + tiny shake). **Tap the first tile of a path ≥ 2** → ignore.
-- **Drag**: pointer moves over tiles; entering an adjacent unselected tile appends; entering the previous tile (second to last) backtracks. Use a hit radius ~60% of the tile to avoid diagonal mis-triggers. Releasing does NOT submit.
+- **Tap** an unselected adjacent tile → append. **Tap the first tile of the current path** (at any length ≥ 1) → clear the entire selection (soft haptic + quick path fade-out). **Tap the last selected tile** (when length ≥ 2) → remove only that last tile (backtrack). **Tap a middle tile** → ignore with soft blocked feedback. **Tap a non-adjacent tile** → ignore (light haptic).
+- **Drag**: pointer moves over tiles; entering an adjacent unselected tile appends; entering the previous tile (second to last) backtracks. Dragging back onto the first tile does NOT clear (at length 2 it backtracks to 1; at length ≥ 3 it is ignored). Use a hit radius ~60% of the tile to avoid diagonal mis-triggers. Releasing does NOT submit.
 - **Restricted tiles** (e.g. letter E under NoLetter-E) cannot be selected: ignore the tap, play a soft "blocked" feedback.
 - Rules may further restrict *next-tile validity* via `canExtend` (e.g. DownwardOnly).
 - Word preview shows the letters + the **potential score** (§5) live, even if the word isn't valid yet (show potential only when the word is valid; otherwise show "—").

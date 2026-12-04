@@ -307,12 +307,16 @@ class GameController extends Notifier<GameUiState> {
         _audio.playSfx(SoundEffect.tap);
         _haptics.selection();
         _updatePath(step.path);
+      case SelectionAction.cleared:
+        _audio.playSfx(SoundEffect.tap);
+        _haptics.light();
+        _updatePath(step.path);
       case SelectionAction.ignoredNonAdjacent:
       case SelectionAction.ignoredRestricted:
       case SelectionAction.ignoredRuleBlocked:
+      case SelectionAction.ignoredAlreadySelected:
         _haptics.light();
       case SelectionAction.ignoredMaxLength:
-      case SelectionAction.ignoredAlreadySelected:
       case SelectionAction.ignoredSameTile:
         break;
     }

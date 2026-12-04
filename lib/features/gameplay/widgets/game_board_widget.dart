@@ -42,8 +42,38 @@ class GameBoardWidget extends StatefulWidget {
   State<GameBoardWidget> createState() => _GameBoardWidgetState();
 }
 
-class _GameBoardWidgetState extends State<GameBoardWidget> {
+class _GameBoardWidgetState extends State<GameBoardWidget>
+    with SingleTickerProviderStateMixin {
   Position? _lastDragCell;
+  List<Position> _fadingPath = const [];
+  late final AnimationController _fadeController;
+
+  @override
+  void initState() {
+    super.initState();
+    _fadeController = AnimationController(
+      vsync: this,
+      duration: AppMotion.quick,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant GameBoardWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selectedPath.length >= 2 && widget.selectedPath.isEmpty) {
+      _fadingPath = List.unmodifiable(oldWidget.selectedPath);
+      _fadeController.forward(from: 0);
+    } else if (widget.selectedPath.isNotEmpty && _fadingPath.isNotEmpty) {
+      _fadingPath = const [];
+      _fadeController.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _fadeController.dispose();
+    super.dispose();
+  }
 
   Position? _hitTest(
     Offset localPos,
@@ -151,7 +181,7 @@ class _GameBoardWidgetState extends State<GameBoardWidget> {
                 child: Stack(
                   clipBehavior: Clip.none,
                   children: [
-                    // Connecting path line behind/over tiles
+                    // Connecting path line behind/over tiles (with quick fade-out on clear)
                     if (widget.selectedPath.length >= 2)
                       Positioned.fill(
                         child: CustomPaint(
@@ -167,6 +197,29 @@ class _GameBoardWidgetState extends State<GameBoardWidget> {
                               _ => c.primary,
                             }).withValues(alpha: 0.42),
                           ),
+                        ),
+                      )
+                    else if (_fadingPath.length >= 2)
+                      Positioned.fill(
+                        child: AnimatedBuilder(
+                          animation: _fadeController,
+                          builder: (context, _) {
+                            final opacity = (1.0 - _fadeController.value).clamp(
+                              0.0,
+                              1.0,
+                            );
+                            if (opacity <= 0.01) return const SizedBox.shrink();
+                            return CustomPaint(
+                              painter: _PathLinePainter(
+                                path: _fadingPath,
+                                stride: stride,
+                                tileSize: tileSize,
+                                color: c.primary.withValues(
+                                  alpha: 0.42 * opacity,
+                                ),
+                              ),
+                            );
+                          },
                         ),
                       ),
 

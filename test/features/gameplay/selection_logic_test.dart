@@ -18,42 +18,105 @@ Board _makeBoard(List<String> rows) {
 void main() {
   final board = _makeBoard(['STAR', 'TONE', 'RAIN', 'WIND']);
 
-  test('Tap selection adds adjacent tiles and backtracks on last tile', () {
+  test('Tapping single selected tile (first == last) clears selection', () {
     const rules = RuleSet([]);
     var res = SelectionLogic.tapTile([], const Position(0, 0), board, rules);
     expect(res.action, SelectionAction.added);
-
-    res = SelectionLogic.tapTile(res.path, const Position(0, 1), board, rules);
-    expect(res.action, SelectionAction.added);
-    expect(SelectionLogic.wordFromPath(res.path, board), 'ST');
-
-    // Tapping first tile when length >= 2 is ignored
-    final tapFirst = SelectionLogic.tapTile(
-      res.path,
-      const Position(0, 0),
-      board,
-      rules,
-    );
-    expect(tapFirst.action, SelectionAction.ignoredAlreadySelected);
-
-    // Tapping last tile backtracks
-    res = SelectionLogic.tapTile(res.path, const Position(0, 1), board, rules);
-    expect(res.action, SelectionAction.backtracked);
     expect(res.path, [const Position(0, 0)]);
+
+    res = SelectionLogic.tapTile(res.path, const Position(0, 0), board, rules);
+    expect(res.action, SelectionAction.cleared);
+    expect(res.path, isEmpty);
   });
 
-  test('Drag selection backtracks on second-to-last tile', () {
-    const rules = RuleSet([]);
-    const path = [Position(0, 0), Position(0, 1), Position(1, 1)];
-    final res = SelectionLogic.dragEnter(
-      path,
-      const Position(0, 1),
-      board,
-      rules,
-    );
-    expect(res.action, SelectionAction.backtracked);
-    expect(res.path, const [Position(0, 0), Position(0, 1)]);
-  });
+  test(
+    'Tap selection adds adjacent tiles, clears on first tile, backtracks on last, ignores middle',
+    () {
+      const rules = RuleSet([]);
+      var res = SelectionLogic.tapTile([], const Position(0, 0), board, rules);
+      res = SelectionLogic.tapTile(
+        res.path,
+        const Position(0, 1),
+        board,
+        rules,
+      );
+      res = SelectionLogic.tapTile(
+        res.path,
+        const Position(0, 2),
+        board,
+        rules,
+      );
+      expect(res.action, SelectionAction.added);
+      expect(SelectionLogic.wordFromPath(res.path, board), 'STA');
+
+      // Tapping middle tile does nothing (ignoredAlreadySelected)
+      final tapMiddle = SelectionLogic.tapTile(
+        res.path,
+        const Position(0, 1),
+        board,
+        rules,
+      );
+      expect(tapMiddle.action, SelectionAction.ignoredAlreadySelected);
+      expect(tapMiddle.path, res.path);
+
+      // Tapping last tile backtracks only the last tile
+      final backtracked = SelectionLogic.tapTile(
+        res.path,
+        const Position(0, 2),
+        board,
+        rules,
+      );
+      expect(backtracked.action, SelectionAction.backtracked);
+      expect(backtracked.path, [const Position(0, 0), const Position(0, 1)]);
+
+      // Tapping first tile at length >= 2 clears the entire selection
+      final cleared = SelectionLogic.tapTile(
+        res.path,
+        const Position(0, 0),
+        board,
+        rules,
+      );
+      expect(cleared.action, SelectionAction.cleared);
+      expect(cleared.path, isEmpty);
+    },
+  );
+
+  test(
+    'Drag selection backtracks on second-to-last tile and never clears on first tile',
+    () {
+      const rules = RuleSet([]);
+      const path3 = [Position(0, 0), Position(0, 1), Position(1, 1)];
+      final back = SelectionLogic.dragEnter(
+        path3,
+        const Position(0, 1),
+        board,
+        rules,
+      );
+      expect(back.action, SelectionAction.backtracked);
+      expect(back.path, const [Position(0, 0), Position(0, 1)]);
+
+      // Dragging onto first tile from length >= 3 does NOT clear
+      final dragFirst3 = SelectionLogic.dragEnter(
+        path3,
+        const Position(0, 0),
+        board,
+        rules,
+      );
+      expect(dragFirst3.action, SelectionAction.ignoredAlreadySelected);
+      expect(dragFirst3.path, path3);
+
+      // Dragging onto first tile from length == 2 backtracks to 1 (does not clear)
+      const path2 = [Position(0, 0), Position(0, 1)];
+      final dragFirst2 = SelectionLogic.dragEnter(
+        path2,
+        const Position(0, 0),
+        board,
+        rules,
+      );
+      expect(dragFirst2.action, SelectionAction.backtracked);
+      expect(dragFirst2.path, const [Position(0, 0)]);
+    },
+  );
 
   test('Selection respects NoDiagonal, NoLetter, and DownwardOnly', () {
     final noDiag = RuleSet([const NoDiagonalRule()]);

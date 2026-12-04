@@ -4,6 +4,7 @@ import 'rules.dart';
 enum SelectionAction {
   added,
   backtracked,
+  cleared,
   ignoredNonAdjacent,
   ignoredRestricted,
   ignoredRuleBlocked,
@@ -45,17 +46,17 @@ abstract final class SelectionLogic {
       return SelectionStepResult(path: [pos], action: SelectionAction.added);
     }
 
+    if (pos == currentPath.first) {
+      return const SelectionStepResult(
+        path: [],
+        action: SelectionAction.cleared,
+      );
+    }
+
     if (pos == currentPath.last) {
       return SelectionStepResult(
         path: currentPath.sublist(0, currentPath.length - 1),
         action: SelectionAction.backtracked,
-      );
-    }
-
-    if (currentPath.length >= 2 && pos == currentPath.first) {
-      return SelectionStepResult(
-        path: currentPath,
-        action: SelectionAction.ignoredAlreadySelected,
       );
     }
 
