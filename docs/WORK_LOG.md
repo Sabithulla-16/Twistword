@@ -433,3 +433,16 @@ TwistWord MVP is complete, tested, and built for Android release.
 - Star thresholds (`assets/levels/levels.json`): all 30 levels calibrated with `1 <= star3MaxMoves < star2MaxMoves < maxMoves` (range: `3* <= 3..9`, `2* <= 6..10` across `maxMoves` 8..11).
 
 🏁 PROJECT COMPLETE — TwistWord Change Request #1 finished cleanly.
+
+---
+### T7.1.a — Strict dictionary
+⏳ STARTED
+✅ DONE
+- Rebuilt `tool/build_dictionary.py` using Princeton WordNet (NLTK) + lemmatization, removing all 26,311 words without genuine non-proper-noun/non-abbreviation/non-variant definitions (`docs/removed_words.txt`, `tool/words_before_cleanup.txt`, `docs/dictionary_coverage.md`).
+- Regenerated `assets/dictionary/words.txt` (`53,929` words with `common` flag: `33,901` common) and `assets/dictionary/meanings.twd` (`999,673` bytes, 100% WordNet coverage, 0 fallbacks).
+- Updated `Dictionary` (`dictionaryVersion = 'strict-v2'`, `isCommon`, `words`, `commonWords`), removed `'A valid English word.'` fallback from `DefinitionRepository` & `GameController`, added debug trie-definition assertion and `pruneInvalidWords` save migration in `ProgressRepository` & `SplashScreen`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (104/104 passed).
+
+---
+### T7.1.b — Selection change (first-tile tap clears selection)
+⏳ STARTED

@@ -94,3 +94,16 @@ Every screen: fetch Stitch first, build real UI + real state, light/dark, multi-
 - [x] **T6.7** Voice reading (TTS via flutter_tts, AndroidManifest TTS_SERVICE query, settings toggles/rate, BGM ducking, MeaningCard & Collection integration)
 - [x] **T6.8** Bulletproof persistence, schema v1→v2 migration & full Word Collection screen (search, sort, length filter, bottom sheet, reset)
 - [x] **T6.9** Update docs (GAME_LOGIC_SPEC.md, README.md, WORK_LOG.md), full verification gate & release APK build
+
+
+## PHASE 7 — CHANGE REQUEST #2
+
+- [x] **T7.1.a 🧠 Strict dictionary:** WordNet-only real definitions (no neutral fallback), remove proper nouns/abbreviations/junk/variants, commonness rank, `tool/words_before_cleanup.txt`, `docs/removed_words.txt`, `docs/dictionary_coverage.md`, debug trie-definition assertion, save migration, tests.
+- [ ] **T7.1.b 🧠 Selection change:** Tapping first tile clears entire selection (soft haptic + path fade-out), tapping last tile backtracks, tapping middle tile blocked, dragging back to first does not clear, update `GAME_LOGIC_SPEC.md` §3, tests.
+- [ ] **T7.1.c 🧠🔗 New board model:** Planted words, no gravity/no refill, struck tiles stay; deterministic isolate generator, auto move limits, dead-end solver + "No way forward" modal, updated undo/shuffle/hint/live validity, struck tile UI, onboarding p3, home mini-grid, pause/complete move thresholds, schema v3 save migration, tests.
+- [ ] **T7.2.a 🧠🎨 Level expansion (5 chapters × 15 = 75 levels):** Implement all 15 `LevelRule` plugins + `RuleSet.isSatisfiable()`, 75 levels in `assets/levels/levels.json`, re-fetch Stitch Level Select & build 5-chapter sliver UI with boss levels, progress migration, 75-level balance simulation, tests.
+- [ ] **T7.2.b 🎨🔗 Rule Intro animated demonstrations:** `RuleDemo` widget per rule (allowed + not-allowed loop, reduced-motion static frames), multi-rule stepper (`seenRuleIntros` + combined summary), Game Screen multi-rule banner, tests.
+- [ ] **T7.3.a 🔗 Remove "Coming Soon":** Remove all "Coming Soon" labels/states across app, remove Achievements placeholder from Home & update layout, update `DESIGN_SPEC.md`, `README.md`, tests.
+- [ ] **T7.3.b 🎨🔗 Daily Challenge (no backend):** Stitch design for `/daily` + variants, deterministic FNV-1a daily puzzle generator + weekday difficulty, local daily tracking/streak/rewards/clock/midnight rollover, Daily screen + Home card states + Daily Complete/Failed/Pause, tests (14 fixed dates + 365 consecutive days + fake clock).
+- [ ] **T7.4.a 🎨 Replace every emoji with proper icons:** `AppIcons` class, replace all emojis/pictographs across `lib/`, `assets/`, `docs/`, `test/` with Material/custom icons, add emoji-scan test, update `AGENTS.md`.
+- [ ] **T7.4.b Final regression, docs & release build:** End-to-end walkthrough, re-run all tests/75-level balance/365-day daily/emoji scan/`flutter analyze`/offline/perf/responsive/light-dark audits, confirm no dead gravity/refill/coming-soon code, update `README.md`, `GAME_LOGIC_SPEC.md`, `DESIGN_SPEC.md`, `TASKS.md`, `WORK_LOG.md`, `flutter build apk --release`, `PROJECT COMPLETE (CR2)`.

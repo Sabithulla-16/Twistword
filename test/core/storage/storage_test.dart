@@ -173,4 +173,20 @@ void main() {
       expect(p.wordEntries['STAR']?.bestScore, 25);
     },
   );
+
+  test(
+    'pruneInvalidWords removes words missing from strict dictionary',
+    () async {
+      await progressRepo.recordWordFound(word: 'STAR', score: 20, levelId: 1);
+      await progressRepo.recordWordFound(word: 'AAA', score: 99, levelId: 1);
+      await progressRepo.pruneInvalidWords((w) => w.toUpperCase() == 'STAR');
+
+      final p = progressRepo.loadProgress();
+      expect(p.wordEntries.keys, ['STAR']);
+      expect(p.wordCollection, ['star']);
+      expect(p.stats.wordsFound, 1);
+      expect(p.stats.bestWord, 'STAR');
+      expect(p.stats.bestWordScore, 20);
+    },
+  );
 }

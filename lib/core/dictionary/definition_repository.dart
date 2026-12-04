@@ -30,7 +30,7 @@ class _BlockMeta {
   final int length;
 }
 
-/// Fast, offline, block-compressed indexed repository for all 80,240 words
+/// Fast, offline, block-compressed indexed repository for all words
 /// in `assets/dictionary/meanings.twd`.
 class DefinitionRepository {
   DefinitionRepository();
@@ -115,15 +115,7 @@ class DefinitionRepository {
     return blockMap[upper];
   }
 
-  WordDefinition lookupOrFallback(String word) {
-    final upper = word.trim().toUpperCase();
-    return lookup(upper) ??
-        WordDefinition(
-          word: upper,
-          pos: 'word',
-          meaning: 'A valid English word.',
-        );
-  }
+  bool hasDefinition(String word) => lookup(word) != null;
 
   Map<String, WordDefinition> _getOrDecodeBlock(int idx, Uint8List bytes) {
     final cached = _blockCache.remove(idx);

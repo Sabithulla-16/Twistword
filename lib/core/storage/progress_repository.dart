@@ -26,6 +26,10 @@ abstract interface class ProgressRepository {
     int totalLevels = 30,
   });
 
+  /// Removes any saved words (collection, entries, bestWord) that are no
+  /// longer in the active dictionary.
+  Future<void> pruneInvalidWords(bool Function(String word) isValid);
+
   /// Wipes player progress, stats, and active save while keeping settings.
   Future<void> resetProgress();
 }
@@ -179,6 +183,46 @@ class PrefsProgressRepository implements ProgressRepository {
           bestWordScore: score > prevStats.bestWordScore
               ? score
               : prevStats.bestWordScore,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Future<void> pruneInvalidWords(bool Function(String word) isValid) async {
+    final progress = loadProgress();
+    final filteredCollection = progress.wordCollection
+        .where((w) => isValid(w))
+        .toList();
+    final filteredEntries = <String, WordEntry>{};
+    for (final entry in progress.wordEntries.entries) {
+      if (isValid(entry.key)) {
+        filteredEntries[entry.key] = entry.value;
+      }
+    }
+    if (filteredCollection.length == progress.wordCollection.length &&
+        filteredEntries.length == progress.wordEntries.length &&
+        (progress.stats.bestWord.isEmpty || isValid(progress.stats.bestWord))) {
+      return;
+    }
+
+    var bestWord = '';
+    var bestWordScore = 0;
+    for (final entry in filteredEntries.values) {
+      if (entry.bestScore > bestWordScore) {
+        bestWord = entry.word;
+        bestWordScore = entry.bestScore;
+      }
+    }
+
+    await saveProgress(
+      progress.copyWith(
+        wordCollection: filteredCollection,
+        wordEntries: filteredEntries,
+        stats: progress.stats.copyWith(
+          wordsFound: filteredEntries.length,
+          bestWord: bestWord,
+          bestWordScore: bestWordScore,
         ),
       ),
     );

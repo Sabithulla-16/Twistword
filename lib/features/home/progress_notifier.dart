@@ -54,6 +54,11 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
     return coins;
   }
 
+  Future<void> pruneInvalidWords(bool Function(String word) isValid) async {
+    await _repo.pruneInvalidWords(isValid);
+    state = _repo.loadProgress();
+  }
+
   Future<void> resetProgress() async {
     await _repo.resetProgress();
     state = _repo.loadProgress();

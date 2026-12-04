@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../gameplay/controller/game_assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,7 +27,7 @@ class CollectionScreen extends ConsumerStatefulWidget {
 }
 
 class _CollectionScreenState extends ConsumerState<CollectionScreen> {
-  static const int totalDictionaryWords = 80240;
+  static const int defaultTotalDictionaryWords = 53929;
 
   final _searchController = TextEditingController();
   Timer? _debounce;
@@ -177,6 +178,9 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
     final c = context.twistColors;
     final progress = ref.watch(progressNotifierProvider);
     final defRepo = ref.watch(definitionRepositoryProvider);
+    final totalDictionaryWords =
+        ref.watch(gameAssetsProvider)?.dictionary.wordCount ??
+        defaultTotalDictionaryWords;
     final allEntries = progress.wordEntries;
     final filtered = _filteredAndSorted(allEntries);
 
@@ -375,13 +379,15 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                           const SizedBox(height: AppSpacing.xs),
                       itemBuilder: (context, index) {
                         final entry = filtered[index];
-                        final def = defRepo.lookupOrFallback(entry.word);
+                        final def = defRepo.lookup(entry.word);
                         return GameCard(
                           padding: const EdgeInsets.symmetric(
                             horizontal: AppSpacing.md,
                             vertical: AppSpacing.sm,
                           ),
-                          onTap: () => _showWordDetails(entry, def),
+                          onTap: def == null
+                              ? null
+                              : () => _showWordDetails(entry, def),
                           child: Row(
                             children: [
                               Expanded(
@@ -397,14 +403,17 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                                             color: c.onCard,
                                           ),
                                         ),
-                                        const SizedBox(width: 6),
-                                        Text(
-                                          def.pos,
-                                          style: AppTextStyles.labelSm.copyWith(
-                                            color: c.muted,
-                                            fontStyle: FontStyle.italic,
+                                        if (def != null) ...[
+                                          const SizedBox(width: 6),
+                                          Text(
+                                            def.pos,
+                                            style: AppTextStyles.labelSm
+                                                .copyWith(
+                                                  color: c.muted,
+                                                  fontStyle: FontStyle.italic,
+                                                ),
                                           ),
-                                        ),
+                                        ],
                                         if (entry.bestScore > 0) ...[
                                           const SizedBox(width: 8),
                                           Text(
@@ -418,15 +427,17 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                                         ],
                                       ],
                                     ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      def.meaning,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: AppTextStyles.labelSm.copyWith(
-                                        color: c.muted,
+                                    if (def != null) ...[
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        def.meaning,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: AppTextStyles.labelSm.copyWith(
+                                          color: c.muted,
+                                        ),
                                       ),
-                                    ),
+                                    ],
                                   ],
                                 ),
                               ),
@@ -438,7 +449,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                                       .read(ttsServiceProvider)
                                       .speakWordAndMeaning(
                                         entry.word,
-                                        meaning: def.meaning,
+                                        meaning: def?.meaning,
                                         force: true,
                                       );
                                 },

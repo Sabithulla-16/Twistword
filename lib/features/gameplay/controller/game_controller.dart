@@ -407,21 +407,25 @@ class GameController extends Notifier<GameUiState> {
     if (ref.read(settingsNotifierProvider).showDefinitions) {
       final repo = ref.read(definitionRepositoryProvider);
       if (repo.isLoaded) {
-        activeDef = repo.lookupOrFallback(result.word);
+        activeDef = repo.lookup(result.word);
       } else {
         final legacy = _dictionary?.definitionOf(result.word);
-        activeDef = WordDefinition(
-          word: result.word.toUpperCase(),
-          pos: 'word',
-          meaning: legacy ?? 'A valid English word.',
-        );
-      }
-      defToast = '${activeDef.word}: ${activeDef.meaning}';
-      _definitionTimer = Timer(const Duration(seconds: 8), () {
-        if (state.activeDefinition?.word == activeDef?.word) {
-          dismissDefinition();
+        if (legacy != null && legacy.isNotEmpty) {
+          activeDef = WordDefinition(
+            word: result.word.toUpperCase(),
+            pos: 'word',
+            meaning: legacy,
+          );
         }
-      });
+      }
+      if (activeDef != null) {
+        defToast = '${activeDef.word}: ${activeDef.meaning}';
+        _definitionTimer = Timer(const Duration(seconds: 8), () {
+          if (state.activeDefinition?.word == activeDef?.word) {
+            dismissDefinition();
+          }
+        });
+      }
     }
 
     state = state.copyWith(

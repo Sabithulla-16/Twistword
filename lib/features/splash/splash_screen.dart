@@ -90,7 +90,23 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
           results[0],
           definitions: definitions,
         );
-        await ref.read(definitionRepositoryProvider).loadFromAsset();
+        final defRepo = ref.read(definitionRepositoryProvider);
+        await defRepo.loadFromAsset();
+        assert(() {
+          if (defRepo.isLoaded) {
+            for (final w in dictionary.words) {
+              if (!defRepo.hasDefinition(w)) {
+                throw StateError(
+                  'Dictionary word $w has no definition in meanings.twd',
+                );
+              }
+            }
+          }
+          return true;
+        }());
+        await ref
+            .read(progressRepositoryProvider)
+            .pruneInvalidWords(dictionary.contains);
         final levels = LevelLoader.parseAndValidate(results[2]);
         assets = GameAssets(dictionary: dictionary, levels: levels);
       }
