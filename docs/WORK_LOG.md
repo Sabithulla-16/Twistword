@@ -575,3 +575,12 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T8.1.e — Android native configuration (no build)
 ⏳ STARTED
+✅ DONE
+- Updated `android/app/src/main/AndroidManifest.xml`: added `INTERNET`, `ACCESS_NETWORK_STATE`, and `com.google.android.gms.permission.AD_ID` permissions, plus `<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${admobAppId}" />` inside `<application>`, keeping `<queries>` (`PROCESS_TEXT`, `TTS_SERVICE`) intact.
+- Updated `android/app/build.gradle.kts`: raised `compileSdk = 36` and `minSdk = 24` per `google_mobile_ads 9.2.0` requirements, and configured `manifestPlaceholders["admobAppId"]` from Gradle property `ADMOB_APP_ID` defaulting to Google's sample Android App ID (`ca-app-pub-3940256099942544~3347511713`).
+- Documented `ADMOB_APP_ID` placement in `android/gradle.properties` and confirmed `play-services-ads:25.5.0` / `user-messaging-platform:4.0.0` ship consumer ProGuard rules.
+- Verified: manual review of `AndroidManifest.xml` & `build.gradle.kts` (no build commands run per CR3).
+
+---
+### T8.1.f — Consent (UMP) & Settings `"Ad privacy choices"`
+⏳ STARTED
