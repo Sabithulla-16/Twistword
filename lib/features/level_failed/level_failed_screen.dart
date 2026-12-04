@@ -177,7 +177,9 @@ class _LevelFailedScreenState extends ConsumerState<LevelFailedScreen> {
                       ),
                     ),
                     Text(
-                      'Out of moves on Level ${level.id.toString().padLeft(2, '0')}',
+                      isDailyMode
+                          ? 'Out of moves on Daily Challenge'
+                          : 'Out of moves on Level ${level.id.toString().padLeft(2, '0')}',
                       style: AppTextStyles.labelSm.copyWith(color: c.muted),
                     ),
                   ],

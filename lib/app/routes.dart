@@ -118,8 +118,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.dailyGame,
-        builder: (context, state) =>
-            const GameScreen(levelId: 0, isDaily: true),
+        builder: (context, state) => const GameScreen(isDaily: true),
       ),
       GoRoute(
         path: AppRoutes.dailyComplete,

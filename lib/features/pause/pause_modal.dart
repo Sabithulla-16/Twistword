@@ -82,7 +82,7 @@ class _PauseModalState extends ConsumerState<PauseModal> {
                   children: [
                     Text(
                       state.isDaily
-                          ? 'Daily · ${state.dailyDateKey ?? ''}'
+                          ? 'Daily Challenge · ${state.dailyDateKey ?? ''}'
                           : 'Level ${level.id.toString().padLeft(2, '0')}',
                       style: AppTextStyles.bodyMd.copyWith(
                         fontWeight: FontWeight.w700,
@@ -160,7 +160,9 @@ class _PauseModalState extends ConsumerState<PauseModal> {
 
           if (_confirmingQuit) ...[
             Text(
-              'Discard current Level ${level.id.toString().padLeft(2, '0')} progress?',
+              state.isDaily
+                  ? "Discard today's Daily Challenge progress?"
+                  : 'Discard current Level ${level.id.toString().padLeft(2, '0')} progress?',
               textAlign: TextAlign.center,
               style: AppTextStyles.bodyMd.copyWith(
                 color: c.error,
@@ -188,7 +190,9 @@ class _PauseModalState extends ConsumerState<PauseModal> {
             ),
           ] else if (_confirmingRestart) ...[
             Text(
-              'Restart Level ${level.id.toString().padLeft(2, '0')} from the beginning?',
+              state.isDaily
+                  ? "Restart today's Daily Challenge from the beginning?"
+                  : 'Restart Level ${level.id.toString().padLeft(2, '0')} from the beginning?',
               textAlign: TextAlign.center,
               style: AppTextStyles.bodyMd.copyWith(
                 color: c.onCard,
@@ -197,7 +201,7 @@ class _PauseModalState extends ConsumerState<PauseModal> {
             ),
             const SizedBox(height: AppSpacing.sm),
             PrimaryButton(
-              label: 'Restart Level',
+              label: state.isDaily ? 'Restart Daily' : 'Restart Level',
               onPressed: () async {
                 ref.read(audioServiceProvider).playSfx(SoundEffect.button);
                 await ref.read(gameControllerProvider.notifier).restart();

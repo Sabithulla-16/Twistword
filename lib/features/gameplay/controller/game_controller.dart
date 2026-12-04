@@ -105,6 +105,8 @@ class GameUiState extends Equatable {
   final bool isDaily;
   final String? dailyDateKey;
 
+  GameMode get mode => isDaily ? GameMode.daily : GameMode.level;
+
   String get currentWord {
     final b = board;
     if (b == null || selectedPath.isEmpty) return '';

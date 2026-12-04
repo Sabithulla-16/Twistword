@@ -1,3 +1,6 @@
+/// Distinct play modes in TwistWord.
+enum GameMode { level, daily }
+
 /// Tunable gameplay constants for the TwistWord pure-Dart engine.
 abstract final class GameConfig {
   static const int defaultGridSize = 6;

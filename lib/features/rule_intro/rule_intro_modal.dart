@@ -73,12 +73,14 @@ class RuleIntroModal extends ConsumerStatefulWidget {
   const RuleIntroModal({
     super.key,
     required this.level,
+    this.isDaily = false,
     this.primaryLabel = "GOT IT, LET'S PLAY",
     this.secondaryLabel = 'Back to Levels',
     this.replayAll = false,
   });
 
   final LevelDef level;
+  final bool isDaily;
   final String primaryLabel;
   final String secondaryLabel;
   final bool replayAll;
@@ -141,7 +143,9 @@ class _RuleIntroModalState extends ConsumerState<RuleIntroModal> {
                   borderRadius: AppRadius.fullAll,
                 ),
                 child: Text(
-                  'LEVEL ${widget.level.id.toString().padLeft(2, '0')}',
+                  widget.isDaily
+                      ? "TODAY'S TWIST"
+                      : 'LEVEL ${widget.level.id.toString().padLeft(2, '0')}',
                   style: AppTextStyles.labelSm.copyWith(
                     color: c.primary,
                     fontWeight: FontWeight.w700,

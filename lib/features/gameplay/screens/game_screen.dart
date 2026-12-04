@@ -22,7 +22,7 @@ import '../widgets/word_preview_bar.dart';
 class GameScreen extends ConsumerStatefulWidget {
   const GameScreen({
     super.key,
-    required this.levelId,
+    this.levelId = 1,
     this.autoStart = true,
     this.autoHint = false,
     this.isDaily = false,
@@ -143,7 +143,8 @@ class _GameScreenState extends ConsumerState<GameScreen>
   }
 
   Future<void> _openRuleInfo() async {
-    final level = ref.read(gameControllerProvider).level;
+    final st = ref.read(gameControllerProvider);
+    final level = st.level;
     if (level == null || level.rules.isEmpty) return;
     await showDialog<bool>(
       context: context,
@@ -151,6 +152,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
       barrierColor: Colors.transparent,
       builder: (_) => RuleIntroModal(
         level: level,
+        isDaily: st.isDaily,
         primaryLabel: 'GOT IT',
         secondaryLabel: 'Close',
         replayAll: true,

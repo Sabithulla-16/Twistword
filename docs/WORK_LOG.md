@@ -626,3 +626,12 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T8.3.a — Daily Challenge naming & `GameMode.daily`
 ⏳ STARTED
+✅ DONE
+- Added `GameMode { level, daily }` (`game_config.dart`) and `GameUiState.mode` (`game_controller.dart`); made `GameScreen.levelId` optional and removed `levelId: 0` from `/daily/play` route (`routes.dart`).
+- Updated `GameHeaderBar` to display `"Daily Challenge"` + formatted date (e.g. `"Fri, 4 Dec"`), `PauseModal` quit/restart confirmations to use Daily wording, `RuleIntroModal` to show `"TODAY'S TWIST"` when `isDaily` is true, and `LevelFailedScreen` to show `"Out of moves on Daily Challenge"`.
+- Added tests in `test/features/daily/daily_screen_test.dart` verifying `GameMode.daily`, zero `Level \d+` text in daily UI, and that daily completion never alters `highestUnlockedLevel` or `levels`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/daily/` (all passed).
+
+---
+### T8.3.b — Curated RuleDemo layouts (`tool/build_rule_demos.dart` -> `assets/rule_demos/demos.json`)
+⏳ STARTED

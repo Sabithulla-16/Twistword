@@ -96,17 +96,39 @@ class GameHeaderBar extends StatelessWidget {
             ),
             Expanded(
               child: Center(
-                child: Text(
-                  isDaily
-                      ? 'DAILY · ${dailyDateKey ?? ''}'
-                      : 'LEVEL ${level.id.toString().padLeft(2, '0')}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.headlineSm.copyWith(
-                    color: c.onBackground,
-                    fontSize: isDaily ? 16 : 18,
-                  ),
-                ),
+                child: isDaily
+                    ? Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'Daily Challenge',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.headlineSm.copyWith(
+                              color: c.onBackground,
+                              fontSize: 16,
+                            ),
+                          ),
+                          if (dailyDateKey != null && dailyDateKey!.isNotEmpty)
+                            Text(
+                              _formatDailyDate(dailyDateKey!),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.labelSm.copyWith(
+                                color: c.muted,
+                              ),
+                            ),
+                        ],
+                      )
+                    : Text(
+                        'LEVEL ${level.id.toString().padLeft(2, '0')}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.headlineSm.copyWith(
+                          color: c.onBackground,
+                          fontSize: 18,
+                        ),
+                      ),
               ),
             ),
             StarRow(stars: starsPreview, size: 20, spacing: 2),
@@ -238,5 +260,26 @@ class GameHeaderBar extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  static String _formatDailyDate(String dateKey) {
+    final parsed = DateTime.tryParse(dateKey);
+    if (parsed == null) return dateKey;
+    const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    return '${weekdays[parsed.weekday - 1]}, ${parsed.day} ${months[parsed.month - 1]}';
   }
 }
