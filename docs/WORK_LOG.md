@@ -553,3 +553,15 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T8.1.c — Ad service architecture (`core/ads/`)
 ⏳ STARTED
+✅ DONE
+- Created `lib/core/ads/ad_config.dart` (always uses test rewarded ID `ca-app-pub-3940256099942544/5224354917` in debug/profile; reads `ADMOB_REWARDED_ANDROID` in release; `ADMOB_TEST_DEVICE_ID`; `kAdsEnabled`).
+- Created `lib/core/ads/network_status_service.dart` (`ConnectivityNetworkStatusService` wrapping `connectivity_plus` + `FakeNetworkStatusService`).
+- Created `lib/core/ads/consent_service.dart` (`UmpConsentService` wrapping `ConsentInformation.instance` & `ConsentForm` + `FakeConsentService`).
+- Created `lib/core/ads/rewarded_ad_service.dart` (`RewardedAdService` interface, `GoogleRewardedAdService` with `AgeRestrictedTreatment.unspecified`, `MaxAdContentRating.g`, 55-min expiry, and `FakeRewardedAdService`).
+- Created `lib/core/ads/hint_ad_controller.dart` (`HintAdController` Riverpod Notifier implementing the 7-state machine, connectivity-regained preload, 5s/15s/45s backoff capped at 3 retries, 8s tap-load timeout, audio/TTS pause/resume).
+- Wired non-blocking `initializeAfterSplash()` in `SplashScreen`.
+- Verified: `dart format .`, `flutter analyze` (0 issues).
+
+---
+### T8.1.d — Hint button UI, "+3 hints" animation, tooltip & `adShowing` guard
+⏳ STARTED

@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
+import '../../core/ads/hint_ad_controller.dart';
 import '../../core/audio/audio_service.dart';
 import '../../core/dictionary/definition_repository.dart';
 import '../../core/storage/storage_providers.dart';
@@ -124,6 +125,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       final onboardingDone = ref
           .read(settingsRepositoryProvider)
           .isOnboardingDone();
+      unawaited(
+        ref.read(hintAdControllerProvider.notifier).initializeAfterSplash(),
+      );
       context.go(onboardingDone ? AppRoutes.home : AppRoutes.onboarding);
     } catch (e) {
       if (!mounted) return;
