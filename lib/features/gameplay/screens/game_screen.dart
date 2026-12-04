@@ -140,6 +140,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
         level: level,
         primaryLabel: 'GOT IT',
         secondaryLabel: 'Close',
+        replayAll: true,
       ),
     );
   }

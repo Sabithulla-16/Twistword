@@ -127,19 +127,37 @@ class GameHeaderBar extends StatelessWidget {
                   Icon(Icons.block_rounded, size: 16, color: c.primary),
                   const SizedBox(width: 6),
                   Expanded(
-                    child: Wrap(
-                      spacing: 6,
-                      runSpacing: 2,
-                      children: [
-                        for (final r in rules.rules)
-                          Text(
-                            r.title,
-                            style: AppTextStyles.labelSm.copyWith(
-                              color: c.primary,
-                              fontWeight: FontWeight.w700,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 46),
+                      child: Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        clipBehavior: Clip.hardEdge,
+                        children: [
+                          for (final r in rules.rules)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: c.card,
+                                borderRadius: AppRadius.fullAll,
+                                border: Border.all(
+                                  color: c.primary.withValues(alpha: 0.3),
+                                ),
+                              ),
+                              child: Text(
+                                r.title,
+                                style: AppTextStyles.labelSm.copyWith(
+                                  fontSize: 11,
+                                  color: c.primary,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
                             ),
-                          ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                   Icon(Icons.info_outline_rounded, size: 18, color: c.muted),

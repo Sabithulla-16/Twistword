@@ -473,3 +473,12 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T7.2.b — Rule Intro animated demonstrations & multi-rule stepper
 ⏳ STARTED
+✅ DONE
+- Created `RuleDemo` & `RuleDemoSpec` (`lib/features/rule_intro/rule_demo.dart`) covering all 15 rules + multi-rule combos with 4.8s looping finger-cursor animations, rule-specific cues (counters, arrows, edge glow, double-letter link, restricted tiles), deterministic dictionary-backed examples, and reduced-motion static frames.
+- Rebuilt `RuleIntroModal` & `launchLevelWithRuleIntro` (`lib/features/rule_intro/rule_intro_modal.dart`) as a multi-rule `PageView` stepper (unseen `introKey` pages + `"All Rules in This Level"` summary page, Next/Back/Skip, replayable via `replayAll: true`).
+- Upgraded `GameHeaderBar` rule banner to compact multi-rule pill chips (max 2 lines) and wired `GameScreen._openRuleInfo` with `replayAll: true`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (`rule_intro_modal_test`, `game_screen_test`: 14/14 passed across Light/Dark and 360x640, 412x915).
+
+---
+### T7.3.a — Remove every "Coming Soon" label & Achievements placeholder
+⏳ STARTED
