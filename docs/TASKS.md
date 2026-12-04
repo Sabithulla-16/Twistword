@@ -119,7 +119,7 @@ Every screen: fetch Stitch first, build real UI + real state, light/dark, multi-
 - [x] **T8.1.e Android native config:** `AndroidManifest.xml` (`INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID`, `APPLICATION_ID` placeholder), `build.gradle.kts` (`minSdk`/`compileSdk`/`manifestPlaceholders`), ProGuard/R8 check (no build).
 - [x] **T8.1.f Consent (UMP) & Settings:** Non-blocking UMP consent check + Settings `"Ad privacy choices"` row when required.
 - [x] **T8.1.g Rewarded-ad & hint tests:** State machine (all rows), `ad_config` debug/release/source-grep, hint button light/dark/360x640, lifecycle `adShowing`, daily + normal modes.
-- [ ] **T8.2.a Legal single source of truth:** `legal/legal_config.json`, `legal/privacy_policy.md`, `legal/terms_of_service.md`, `tool/build_legal.dart` with `--check`.
+- [x] **T8.2.a Legal single source of truth:** `legal/legal_config.json`, `legal/privacy_policy.md`, `legal/terms_of_service.md`, `tool/build_legal.dart` with `--check`.
 - [ ] **T8.2.b Static GitHub Pages site & in-app legal:** `legal-site/` (`index.html`, `twistword/privacy-policy/index.html`, `twistword/terms/index.html`, `app-ads.txt`, `.nojekyll`, `404.html`, `README.md`), `assets/legal/`, Settings > About `url_launcher`.
 - [ ] **T8.2.c Legal tests:** Generator outputs, HTML checks, `--check` placeholder detection, in-app legal pages light/dark, no emoji.
 - [ ] **T8.3.a Daily Challenge naming & `GameMode.daily`:** Remove all `Level 00/0` labels from daily mode, use `"Today's Twist"` / `"Daily Challenge Complete"`, `GameMode.daily` with `dailyKey`, tests.

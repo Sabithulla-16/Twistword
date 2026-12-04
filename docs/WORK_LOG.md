@@ -602,3 +602,11 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T8.2.a — Legal single source of truth & generator (`tool/build_legal.dart`)
 ⏳ STARTED
+✅ DONE
+- Created `legal/legal_config.json`, `legal/privacy_policy.md`, and `legal/terms_of_service.md` with placeholder tokens (`{{DEVELOPER_NAME}}`, `{{CONTACT_EMAIL}}`, `{{WEBSITE_BASE_URL}}`, `{{PRIVACY_POLICY_URL}}`, `{{TERMS_URL}}`, `{{EFFECTIVE_DATE}}`, `{{COUNTRY}}`, `admobPublisherId`).
+- Created `tool/build_legal.dart` generating both `assets/legal/` and `legal-site/` (pure static HTML/CSS, light/dark `prefers-color-scheme`, zero JS/external requests/emojis), plus `--check` mode.
+- Verified: `dart run tool/build_legal.dart` generated all files; `dart run tool/build_legal.dart --check` exited `1` listing the unfilled placeholders to be filled before release.
+
+---
+### T8.2.b — Static GitHub Pages site & in-app legal pages (`SettingsScreen` + `url_launcher`)
+⏳ STARTED
