@@ -12,6 +12,7 @@ import '../../core/theme/app_text_styles.dart';
 import '../../core/theme/colors.dart';
 import '../../shared/widgets/widgets.dart';
 import '../home/progress_notifier.dart';
+import 'legal_document_modal.dart';
 import 'settings_notifier.dart';
 
 /// Settings screen matching Stitch `10_settings_light/dark.html`.
@@ -341,21 +342,27 @@ class SettingsScreen extends ConsumerWidget {
                         const Divider(height: 1),
                         _AboutLinkRow(
                           title: 'Privacy Policy',
-                          onTap: () => _showInfoModal(
-                            context,
-                            title: 'Privacy Policy',
-                            body:
-                                'TwistWord is 100% offline. All game progress, word history, and preferences are stored locally on your device and never transmitted.',
+                          onTap: () => showDialog<void>(
+                            context: context,
+                            barrierColor: Colors.transparent,
+                            builder: (_) => const LegalDocumentModal(
+                              title: 'Privacy Policy',
+                              assetPath: 'assets/legal/privacy_policy.md',
+                              urlConfigKey: 'privacyPolicyUrl',
+                            ),
                           ),
                         ),
                         const Divider(height: 1),
                         _AboutLinkRow(
                           title: 'Terms of Service',
-                          onTap: () => _showInfoModal(
-                            context,
-                            title: 'Terms of Service',
-                            body:
-                                'TwistWord is provided as a single-player offline puzzle game for personal entertainment.',
+                          onTap: () => showDialog<void>(
+                            context: context,
+                            barrierColor: Colors.transparent,
+                            builder: (_) => const LegalDocumentModal(
+                              title: 'Terms of Service',
+                              assetPath: 'assets/legal/terms.md',
+                              urlConfigKey: 'termsUrl',
+                            ),
                           ),
                         ),
                         const Divider(height: 1),

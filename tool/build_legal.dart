@@ -80,7 +80,7 @@ void main(List<String> args) {
   File('${assetsLegalDir.path}/privacy_policy.md').writeAsStringSync(privacyMd);
   File('${assetsLegalDir.path}/terms.md').writeAsStringSync(termsMd);
   File('${assetsLegalDir.path}/legal_config.json').writeAsStringSync(
-    const JsonEncoder.withIndent('  ').convert(config) + '\n',
+    '${const JsonEncoder.withIndent('  ').convert(config)}\n',
   );
 
   // 2. Write static GitHub Pages site under legal-site/.

@@ -610,3 +610,12 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T8.2.b — Static GitHub Pages site & in-app legal pages (`SettingsScreen` + `url_launcher`)
 ⏳ STARTED
+✅ DONE
+- Added `assets/legal/` to `pubspec.yaml`.
+- Created `LegalDocumentModal` (`lib/features/settings/legal_document_modal.dart`) loading offline `assets/legal/privacy_policy.md` / `terms.md` and hiding `"Open online version"` unless `legal_config.json` has a non-placeholder `https://` URL (opened via `url_launcher`).
+- Wired `LegalDocumentModal` into `SettingsScreen` Privacy Policy & Terms of Service rows.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/features/settings/` (3/3 passed).
+
+---
+### T8.2.c — Legal pages tests
+⏳ STARTED
