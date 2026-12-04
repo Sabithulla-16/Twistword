@@ -332,4 +332,17 @@ any → disposed
 ### Offline Daily Challenge & Schema v4
 - `DailyPuzzleGenerator` uses 32-bit FNV-1a (`"twistword-daily-v1|<dateKey>|<dictionaryVersion>"`) and `SeededRandom` with weekday difficulty (Mon–Tue 1 rule, Wed–Thu 1–2, Fri–Sat 2, Sun 2–3).
 - `DailyRepository` & `DailyNotifier` track `history`, `currentStreak`, `bestStreak`, `maxDateSeen` (clock-rollback guard), midnight rollover, and first-completion-of-day coin rewards (`20 + 5 * min(streak, 7)`).
-- Storage schema bumped to **v4** (`AppSaveData.currentVersion = 4`), auto-migrating v1–v3 saves.
+- Storage schema bumped to **v5** (`AppSaveData.currentVersion = 5`), auto-migrating v1–v4 saves.
+
+---
+
+## 15. Change Request #3 Additions
+
+### Rewarded-Ad Hint Economy & State Machine
+- `GameConfig.freeHintsPerLevel = 3`, `hintsPerRewardedAd = 3`, `maxAdRefillsPerLevel = 3` (applies to both `GameMode.level` and `GameMode.daily`; resets per attempt).
+- `GameSnapshot` persists `hintsLeft` and `adRefillsUsed`; `PlayerStats` tracks `adsWatched`; `PlayerProgress` tracks `adHintTooltipSeen`.
+- `HintAdController` (`lib/core/ads/hint_ad_controller.dart`) manages the 7-state hint button (`hasHints`, `adReady`, `adLoading`, `offline`, `loadFailedRetry`, `refillCapReached`, `adsDisabled`), connectivity-regained preloading, 5s/15s/45s backoff (max 3 auto retries), 8s tap-load timeout, and `adShowing` audio/TTS/lifecycle guards.
+
+### Daily Challenge Mode & Curated Rule Demos
+- Daily Challenge runs under `GameMode.daily` with `dailyKey` (`yyyy-MM-dd`) and never displays `Level 00` / `Level 0` labels or alters campaign `highestUnlockedLevel` / stars.
+- `tool/build_rule_demos.dart` generates `assets/rule_demos/demos.json` for every rule+param and multi-rule combo using strict common words with disjoint paths and zero orphan/filler tiles.

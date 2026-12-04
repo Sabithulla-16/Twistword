@@ -18,7 +18,8 @@ TwistWord is an offline-first, single-player Android word-puzzle game built with
 - **Offline Daily Challenge:** Deterministic daily puzzle (FNV-1a + weekday difficulty), local streak tracking, coin rewards, monthly history calendar, midnight rollover, and clock-rollback protection.
 - **Strict Offline Dictionary:** `53,929` WordNet-verified 3–8 letter words (`0` fallback entries) with commonness ranking, background-isolate Trie loading, and `<1ms` indexed meanings (`assets/dictionary/meanings.twd`).
 - **Light & Dark Themes & Accessibility:** Warm cream/coral Light theme and crisp slate Dark theme (`TwistColors` + `AppIcons`, zero emojis), offline TTS voice reading (`flutter_tts`), synthesized 64s looping BGM & WAV SFX, and reduced-motion support.
-- **Helpers & Flow:** Tap/drag selection (tap first tile to clear, last tile to backtrack), live word validity indicator, planted-aware letter-by-letter Hint (5/level), unstruck-only Shuffle, Undo (3/level), dead-end solver with "No Way Forward" modal, Meaning Card, searchable/filterable Word Collection, and schema v4 persistence.
+- **Helpers & Flow:** Tap/drag selection (tap first tile to clear, last tile to backtrack), live word validity indicator, planted-aware letter-by-letter Hint (`3` free per level/daily + optional Google AdMob rewarded-ad `+3` refills up to `3` times per attempt), unstruck-only Shuffle, Undo (`3`/level), dead-end solver with "No Way Forward" modal, Meaning Card, searchable/filterable Word Collection, and schema v5 persistence.
+- **Offline-First + Opt-In Rewarded Ads:** Everything works offline except watching an optional rewarded ad for extra hints (powered by `google_mobile_ads` + Google UMP consent; no Firebase, no analytics, no banners/interstitials).
 
 ---
 
@@ -41,8 +42,9 @@ lib/
   app/                      # TwistWordApp, GoRouter routes & ShellRoute bottom nav
   core/
     theme/                  # TwistColors, AppIcons, AppTheme, AppSpacing, AppRadius, AppMotion
+    ads/                    # AdConfig, RewardedAdService, UmpConsentService, NetworkStatusService, HintAdController
     dictionary/             # DefinitionRepository (TWDF v1 block-compressed WordNet store)
-    storage/                # Versioned v4 JSON repositories (Settings, Progress, GameSave, Daily)
+    storage/                # Versioned v5 JSON repositories (Settings, Progress, GameSave, Daily)
     audio/                  # AudioService (SFX + 64s BGM) & TtsService
     haptics/                # HapticsService
     utils/                  # SeededRandom (mulberry32)
@@ -89,3 +91,12 @@ lib/
 - `tool/generate_levels.py` -> generates the 75-level campaign in `assets/levels/levels.json`.
 - `tool/generate_audio.py` -> synthesizes `assets/audio/*.wav`.
 - `tool/generate_icon.py` -> generates `android/app/src/main/res/mipmap-*/ic_launcher.png`.
+- `tool/build_legal.dart` -> builds `assets/legal/` and `legal-site/` (GitHub Pages + `app-ads.txt`) from `legal/legal_config.json`, `legal/privacy_policy.md`, and `legal/terms_of_service.md`.
+- `tool/build_rule_demos.dart` -> builds `assets/rule_demos/demos.json` (curated common-word `RuleDemo` layouts with zero orphan tiles).
+
+---
+
+## Legal & AdMob Setup
+
+- See [docs/ADMOB_SETUP.md](docs/ADMOB_SETUP.md) for AdMob, UMP consent, `ADMOB_APP_ID` / `ADMOB_REWARDED_ANDROID` build flags, and Google Play Console setup.
+- **Note:** The Privacy Policy and Terms of Service templates in `legal/` are provided for convenience and are **not legal advice**; please have them reviewed before publishing.

@@ -646,3 +646,17 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T8.4.a — CR3 audit
 ⏳ STARTED
+✅ DONE
+- Audited repository for leftover `"100% offline"`, `"no ads"`, `"no network"`, `"5/level"`, and `"schema v4"` claims; updated `README.md` and `docs/GAME_LOGIC_SPEC.md`.
+- Verified offline/airplane mode simulation (`FakeNetworkStatusService(initialOnline: false)`), non-blocking post-splash SDK/UMP init, `adShowing` lifecycle/audio/TTS guards, 3-hint economy + refill persistence, invalid-traffic safeguards (no auto-clicks/banners/interstitials, 5s/15s/45s backoff max 3, no live IDs in source), and policy-sensitive `Ad +3` labelling.
+- Verified: `flutter test` (`147/147` passed).
+
+---
+### T8.4.b — `docs/ADMOB_SETUP.md` & final docs/tests
+⏳ STARTED
+✅ DONE
+- Created `docs/ADMOB_SETUP.md` covering Audit findings, AdMob console steps, ID/flag mapping table, Google Play Console Data Safety & Ads declarations, First Build Verification checklist, Go-live sequence, and Common errors & fixes.
+- Updated `README.md` (with legal-review disclaimer), `docs/GAME_LOGIC_SPEC.md` (§15 CR3), and `docs/TASKS.md`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (`147/147` passed). No build commands run per CR3.
+
+🏁 PROJECT COMPLETE (CR3) — All Change Request #3 tasks and UX fixes finished and verified.
