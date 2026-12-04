@@ -619,3 +619,10 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T8.2.c — Legal pages tests
 ⏳ STARTED
+✅ DONE
+- Created `test/core/legal/legal_pages_test.dart` (6 tests): verifies `assets/legal/` and `legal-site/` generation, HTML validity (no JS/external fonts/trackers, dark-mode CSS), `app-ads.txt` format, `--check` placeholder detection, `LegalDocumentModal.isValidOnlineUrl`, zero emojis, and `LegalDocumentModal` rendering in light & dark themes at `360x640`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test test/core/legal/legal_pages_test.dart` (6/6 passed).
+
+---
+### T8.3.a — Daily Challenge naming & `GameMode.daily`
+⏳ STARTED
