@@ -43,6 +43,12 @@ abstract final class SelectionLogic {
           action: SelectionAction.ignoredRestricted,
         );
       }
+      if (!rules.canExtend(const [], pos, board)) {
+        return SelectionStepResult(
+          path: currentPath,
+          action: SelectionAction.ignoredRuleBlocked,
+        );
+      }
       return SelectionStepResult(path: [pos], action: SelectionAction.added);
     }
 
@@ -96,6 +102,12 @@ abstract final class SelectionLogic {
         return SelectionStepResult(
           path: currentPath,
           action: SelectionAction.ignoredRestricted,
+        );
+      }
+      if (!rules.canExtend(const [], pos, board)) {
+        return SelectionStepResult(
+          path: currentPath,
+          action: SelectionAction.ignoredRuleBlocked,
         );
       }
       return SelectionStepResult(path: [pos], action: SelectionAction.added);

@@ -464,3 +464,12 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T7.2.a — Level expansion (5 chapters x 15 = 75 levels) & 15-rule catalog
 ⏳ STARTED
+✅ DONE
+- Implemented all 15 `LevelRule` plugins (`max_length`, `max_vowels`, `starts_with`, `ends_with`, `no_repeat_letters`, `double_letter`, `rightward_only`, `start_on_edge` + 7 existing), `LevelRule.introKey`, and `RuleSet.isSatisfiable()` in `lib/features/gameplay/engine/rules.dart` (with `SelectionLogic`, `BoardSolver`, and `WordValidityEvaluator` updated for first-tile `canExtend` & new rules).
+- Generated 75-level campaign (`tool/generate_levels.py` -> `assets/levels/levels.json`) across 5 chapters (`ChapterInfo.all` in `level_loader.dart`), introducing every rule/parameter solo before combos, with `seed = 1000 + levelId * 7919` and boss levels at 15, 30, 45, 60, 75.
+- Re-fetched Stitch Level Select (`node_216254473865866606`) and rebuilt `LevelSelectScreen` using lazy `CustomScrollView` slivers with boss badges (`Icons.workspace_premium_rounded`), locked chapter unlock text, and updated 75-level bounds in `storage_models.dart`, `progress_repository.dart`, `progress_notifier.dart`, and `level_complete_screen.dart`.
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (`rules_test`, `levels_test`, `board_generator_test`, `balance_simulation_test`, `level_select_test`: 18/18 passed; balance Ch1=100.0%, Ch2=97.8%, Ch3=95.6%, Ch4=100.0%, Ch5=95.6%).
+
+---
+### T7.2.b — Rule Intro animated demonstrations & multi-rule stepper
+⏳ STARTED

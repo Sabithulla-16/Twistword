@@ -124,12 +124,26 @@ abstract final class WordValidityEvaluator {
       if (r is NoLetterRule && !r.isWordAllowed(word)) {
         return r;
       }
+      if (r is StartsWithRule && !r.isWordAllowed(word)) {
+        return r;
+      }
+      if (r is MaxVowelsRule && !r.isWordAllowed(word)) {
+        return r;
+      }
+      if (r is NoRepeatLettersRule && !r.isWordAllowed(word)) {
+        return r;
+      }
     }
     return null;
   }
 
   static bool _isIrreversibleViolation(LevelRule rule, String word) {
-    if (rule is NoLetterRule) return true;
+    if (rule is NoLetterRule ||
+        rule is StartsWithRule ||
+        rule is MaxVowelsRule ||
+        rule is NoRepeatLettersRule) {
+      return true;
+    }
     if (rule.maxWordLength != null && word.length >= rule.maxWordLength!) {
       return true;
     }

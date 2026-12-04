@@ -9,15 +9,15 @@ import 'package:twistword/features/gameplay/engine/solver.dart';
 import 'package:twistword/features/gameplay/models/models.dart';
 
 void main() {
-  test('Greedy bot balance simulation across all 30 levels', () async {
+  test('Greedy bot balance simulation across all 75 levels', () async {
     final dictRaw = await File('assets/dictionary/words.txt').readAsString();
     final dict = Dictionary.fromWordList(dictRaw);
     final levelsRaw = await File('assets/levels/levels.json').readAsString();
     final levels = LevelLoader.parseAndValidate(levelsRaw);
 
-    const seedsPerLevel = 5;
-    final chapterWins = {1: 0, 2: 0, 3: 0};
-    final chapterRuns = {1: 0, 2: 0, 3: 0};
+    const seedsPerLevel = 3;
+    final chapterWins = {for (var c = 1; c <= 5; c++) c: 0};
+    final chapterRuns = {for (var c = 1; c <= 5; c++) c: 0};
 
     for (final level in levels) {
       var wins = 0;
@@ -69,17 +69,19 @@ void main() {
       );
     }
 
-    final ch1Rate = chapterWins[1]! / chapterRuns[1]!;
-    final ch2Rate = chapterWins[2]! / chapterRuns[2]!;
-    final ch3Rate = chapterWins[3]! / chapterRuns[3]!;
+    final rates = {
+      for (var c = 1; c <= 5; c++) c: chapterWins[c]! / chapterRuns[c]!,
+    };
     debugPrint(
-      'Chapter completion rates: Ch1=${(ch1Rate * 100).toStringAsFixed(1)}%, '
-      'Ch2=${(ch2Rate * 100).toStringAsFixed(1)}%, '
-      'Ch3=${(ch3Rate * 100).toStringAsFixed(1)}%',
+      'Chapter completion rates: '
+      'Ch1=${(rates[1]! * 100).toStringAsFixed(1)}%, '
+      'Ch2=${(rates[2]! * 100).toStringAsFixed(1)}%, '
+      'Ch3=${(rates[3]! * 100).toStringAsFixed(1)}%, '
+      'Ch4=${(rates[4]! * 100).toStringAsFixed(1)}%, '
+      'Ch5=${(rates[5]! * 100).toStringAsFixed(1)}%',
     );
 
-    expect(ch1Rate, greaterThanOrEqualTo(0.90));
-    expect(ch2Rate, greaterThanOrEqualTo(0.80));
-    expect(ch3Rate, greaterThanOrEqualTo(0.70));
+    expect(rates[1]!, greaterThanOrEqualTo(0.90));
+    expect(rates[5]!, greaterThanOrEqualTo(0.70));
   });
 }

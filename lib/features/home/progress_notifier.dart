@@ -39,7 +39,7 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
     required List<String> newWords,
     required String bestWord,
     required int bestWordScore,
-    int totalLevels = 30,
+    int totalLevels = 75,
   }) async {
     final coins = await _repo.recordLevelCompletion(
       levelId: levelId,

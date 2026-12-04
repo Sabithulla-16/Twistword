@@ -19,27 +19,47 @@ class ChapterInfo {
   final int startLevel;
   final int endLevel;
 
+  static const int totalLevels = 75;
+  static const int levelsPerChapter = 15;
+
+  static bool isBossLevel(int levelId) => levelId % levelsPerChapter == 0;
+
   static const List<ChapterInfo> all = [
     ChapterInfo(
       id: 1,
       title: 'Chapter 1: Word Beginnings',
-      description: 'Master the basics and your first letter twists.',
+      description: 'Gentle starts, core words, and your first letter twists.',
       startLevel: 1,
-      endLevel: 10,
+      endLevel: 15,
     ),
     ChapterInfo(
       id: 2,
       title: 'Chapter 2: Twist Tinkerer',
-      description: 'Directional paths, vowel rules, and bonus tiles.',
-      startLevel: 11,
-      endLevel: 20,
+      description:
+          'Single rules with real bite and your first two-rule puzzles.',
+      startLevel: 16,
+      endLevel: 30,
     ),
     ChapterInfo(
       id: 3,
       title: 'Chapter 3: Rule Benders',
-      description: 'Multi-rule combos and strategic word mastery.',
-      startLevel: 21,
-      endLevel: 30,
+      description: 'Clever two-rule combinations and a three-rule boss test.',
+      startLevel: 31,
+      endLevel: 45,
+    ),
+    ChapterInfo(
+      id: 4,
+      title: 'Chapter 4: Mind Mazes',
+      description: 'Positional constraints, length caps, and rightward paths.',
+      startLevel: 46,
+      endLevel: 60,
+    ),
+    ChapterInfo(
+      id: 5,
+      title: 'Chapter 5: Twist Masters',
+      description: 'Double letters, edge starts, and three-rule master bosses.',
+      startLevel: 61,
+      endLevel: 75,
     ),
   ];
 
@@ -47,7 +67,7 @@ class ChapterInfo {
       all.firstWhere((c) => c.id == chapter, orElse: () => all.first);
 }
 
-/// Parses and validates the 30-level JSON campaign.
+/// Parses and validates the 75-level JSON campaign.
 abstract final class LevelLoader {
   static List<LevelDef> parseAndValidate(String rawJson) {
     final decoded = jsonDecode(rawJson) as List<dynamic>;
@@ -63,15 +83,13 @@ abstract final class LevelLoader {
       }
       final s3 = level.star3MaxMoves;
       final s2 = level.star2MaxMoves;
-      if (s3 == null ||
-          s2 == null ||
-          s3 < 1 ||
-          s3 >= s2 ||
-          s2 >= level.maxMoves) {
-        throw FormatException(
-          'Level ${level.id} has invalid star thresholds '
-          '(star3MaxMoves=$s3, star2MaxMoves=$s2, maxMoves=${level.maxMoves})',
-        );
+      if (s3 != null && s2 != null) {
+        if (s3 < 1 || s3 >= s2 || s2 >= level.maxMoves) {
+          throw FormatException(
+            'Level ${level.id} has invalid star thresholds '
+            '(star3MaxMoves=$s3, star2MaxMoves=$s2, maxMoves=${level.maxMoves})',
+          );
+        }
       }
       for (final spec in level.rules) {
         if (!RuleRegistry.isRegistered(spec.id)) {
@@ -79,7 +97,6 @@ abstract final class LevelLoader {
             'Level ${level.id} references unknown rule "${spec.id}"',
           );
         }
-        // Ensure factory runs cleanly
         RuleRegistry.fromSpec(spec);
       }
     }

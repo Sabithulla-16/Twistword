@@ -368,7 +368,7 @@ class PlayerProgress extends Equatable {
 
     return PlayerProgress(
       highestUnlockedLevel:
-          ((json['highestUnlockedLevel'] as num?)?.toInt() ?? 1).clamp(1, 30),
+          ((json['highestUnlockedLevel'] as num?)?.toInt() ?? 1).clamp(1, 75),
       levels: parsedLevels,
       totalStars: (json['totalStars'] as num?)?.toInt() ?? 0,
       coins: (json['coins'] as num?)?.toInt() ?? 0,

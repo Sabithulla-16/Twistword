@@ -81,7 +81,7 @@ class _LevelCompleteScreenState extends ConsumerState<LevelCompleteScreen> {
       CombinedGoal(:final targetScore, :final wordCount) =>
         'Target: $targetScore pts & $wordCount words',
     };
-    final hasNext = level.id < 30;
+    final hasNext = level.id < 75;
 
     return Scaffold(
       body: SafeArea(
@@ -224,7 +224,7 @@ class _LevelCompleteScreenState extends ConsumerState<LevelCompleteScreen> {
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
                           child: Text(
-                            'All 30 levels complete! You mastered every twist.',
+                            'All 75 levels complete! You mastered every twist.',
                             style: AppTextStyles.bodyMd.copyWith(
                               color: c.onCompleted,
                               fontWeight: FontWeight.w700,

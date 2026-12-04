@@ -23,7 +23,7 @@ abstract interface class ProgressRepository {
     required List<String> newWords,
     required String bestWord,
     required int bestWordScore,
-    int totalLevels = 30,
+    int totalLevels = 75,
   });
 
   /// Removes any saved words (collection, entries, bestWord) that are no
@@ -64,7 +64,7 @@ class PrefsProgressRepository implements ProgressRepository {
     required List<String> newWords,
     required String bestWord,
     required int bestWordScore,
-    int totalLevels = 30,
+    int totalLevels = 75,
   }) async {
     final progress = loadProgress();
     final prev = progress.levels[levelId];

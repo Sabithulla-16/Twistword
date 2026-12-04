@@ -60,6 +60,7 @@ abstract final class BoardSolver {
       if (tile == null || tile.struck || rules.isTileRestricted(tile, board)) {
         return;
       }
+      if (!rules.canExtend(path, pos, board)) return;
 
       final cu = tile.letter.codeUnitAt(0);
       final nextNode = node.childForCodeUnit(cu);
@@ -168,6 +169,7 @@ abstract final class BoardSolver {
       if (tile == null || tile.struck || rules.isTileRestricted(tile, board)) {
         return null;
       }
+      if (!rules.canExtend(path, pos, board)) return null;
       if (i > 0) {
         if (!pos.isAdjacentTo(
           prefixPath[i - 1],
@@ -175,7 +177,6 @@ abstract final class BoardSolver {
         )) {
           return null;
         }
-        if (!rules.canExtend(path, pos, board)) return null;
       }
       final nextNode = node.childForCodeUnit(tile.letter.codeUnitAt(0));
       if (nextNode == null) return null;
