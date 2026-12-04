@@ -112,7 +112,7 @@ Every screen: fetch Stitch first, build real UI + real state, light/dark, multi-
 ## PHASE 8 — CHANGE REQUEST #3
 
 - [x] **T8.0 AGENTS.md amendments & UX fixes:** Update AGENTS.md offline/ads rule; remove Star Thresholds row from `LevelCompleteScreen`; make Home Daily Challenge countdown update continuously every second.
-- [ ] **T8.1.a Official AdMob & UMP docs:** Fetch current `google_mobile_ads` & UMP Flutter guides, verify Flutter/Dart/Android SDK compatibility.
+- [x] **T8.1.a Official AdMob & UMP docs:** Fetch current `google_mobile_ads` & UMP Flutter guides, verify Flutter/Dart/Android SDK compatibility.
 - [ ] **T8.1.b Hint economy:** `freeHintsPerLevel = 3`, `hintsPerRewardedAd = 3`, `maxAdRefillsPerLevel = 3`, persist `hintsLeft` & `adRefillsUsed` (schema v5), `stats.adsWatched`.
 - [ ] **T8.1.c Ad service architecture:** `core/ads/` (`ad_config.dart`, `rewarded_ad_service.dart` + Google/fake impls, `consent_service.dart`, `network_status_service.dart` via `connectivity_plus`, `hint_ad_controller.dart`), non-blocking post-splash init.
 - [ ] **T8.1.d Hint button UI & state machine:** Ad icon, loading spinner, wifi-off overlay, "+3 hints" animation, first-time tooltip, `adShowing` audio/TTS/lifecycle guard.

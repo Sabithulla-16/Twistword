@@ -535,3 +535,12 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T8.1.a — Read official AdMob & UMP Flutter docs + version check
 ⏳ STARTED
+✅ DONE
+- Checked `flutter --version`: Flutter `3.41.2` (stable), Dart `3.11.0`.
+- Added `google_mobile_ads: ^9.2.0`, `connectivity_plus: ^7.3.2`, and `url_launcher: ^6.3.3` to `pubspec.yaml`; verified `flutter pub get` succeeds cleanly.
+- Verified `google_mobile_ads 9.2.0` (`android/build.gradle`) requires `compileSdk 36` and `minSdk 24`, uses `play-services-ads:25.5.0` and `user-messaging-platform:4.0.0`, and exposes `RewardedAd.load`, `FullScreenContentCallback`, `RequestConfiguration`, `ConsentInformation.instance`, `ConsentForm.loadAndShowConsentFormIfRequired`, and `ConsentForm.showPrivacyOptionsForm`.
+- Verified: `flutter pub get`, `flutter analyze` (0 issues).
+
+---
+### T8.1.b — Hint economy & save schema v5
+⏳ STARTED
