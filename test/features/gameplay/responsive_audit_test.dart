@@ -57,15 +57,16 @@ void main() {
           theme: AppTheme.light,
           home: const MediaQuery(
             data: MediaQueryData(textScaler: TextScaler.linear(1.3)),
-            child: GameScreen(levelId: 10),
+            child: GameScreen(levelId: 15),
           ),
         ),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('LEVEL 10'), findsOneWidget);
+    expect(find.text('LEVEL 15'), findsOneWidget);
     expect(find.text('NO LETTER E'), findsOneWidget);
+    expect(find.text('MIN LENGTH 4'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

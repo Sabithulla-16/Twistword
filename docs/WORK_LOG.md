@@ -50,13 +50,18 @@
 | 4 | Select adjacent letters and form words | `selection_logic_test.dart` (tap/drag/backtrack, 4/8-dir), `game_board_widget.dart` | ☑ |
 | 5 | Invalid words and rule violations handled correctly | `game_engine_test.dart`, `word_preview_bar.dart` | ☑ |
 | 6 | Valid words update scores and consume moves | `scoring_test.dart`, `game_engine_test.dart` | ☑ |
-| 7 | Used tiles disappear, remaining tiles fall correctly | `board_physics_test.dart`, `game_board_widget.dart` (`AnimatedPositioned`) | ☑ |
-| 8 | Hint, Shuffle, Undo work | `game_engine_test.dart` (incl. undo RNG determinism), `game_screen_test.dart` | ☑ |
-| 9 | Levels can be completed or failed | `game_controller_test.dart`, `level_result_screens_test.dart` | ☑ |
-| 10 | Progress saved locally | `storage_test.dart` (round-trip, corrupt fallback, reset), `end_to_end_flow_test.dart` | ☑ |
+| 7 | Used tiles stay struck out in-place (no gravity/refill) | `game_engine_test.dart`, `board_generator_test.dart`, `letter_tile.dart` | ☑ |
+| 8 | Hint, Shuffle, Undo work | `hint_system_test.dart`, `game_engine_test.dart`, `game_screen_test.dart` | ☑ |
+| 9 | Levels can be completed, failed, or reach No Way Forward | `game_controller_test.dart`, `game_engine_test.dart`, `level_result_screens_test.dart` | ☑ |
+| 10 | Progress saved locally (v4 schema, v1-v3 migrated) | `storage_test.dart`, `daily_tracking_test.dart`, `end_to_end_flow_test.dart` | ☑ |
 | 11 | Pause, restart, resume work correctly | `game_screen_test.dart`, `game_controller_test.dart`, `pause_modal.dart` | ☑ |
 | 12 | Light and dark themes work everywhere | All screen/widget tests run in both `ThemeMode.light` & `ThemeMode.dark`; zero hardcoded colors | ☑ |
-| 13 | Entire MVP works offline | Bundled dictionary, fonts, synthesized audio; no `INTERNET` permission in `AndroidManifest.xml` | ☑ |
+| 13 | Entire MVP works offline | Bundled dictionary/meanings, fonts, synthesized audio; no `INTERNET` permission in `AndroidManifest.xml` | ☑ |
+| 14 | Strict WordNet-only dictionary (0 fallbacks) | `definition_repository_test.dart` (all 53,929 words verified <10ms), `docs/dictionary_coverage.md` | ☑ |
+| 15 | Planted boards + derived move limits | `board_generator_test.dart` (75 levels + 200 seeds), `balance_simulation_test.dart` | ☑ |
+| 16 | 75-level 5-chapter campaign + 15 rules + animated RuleDemo | `levels_test.dart`, `rules_test.dart`, `rule_intro_modal_test.dart`, `level_select_test.dart` | ☑ |
+| 17 | Offline Daily Challenge (FNV-1a, streaks, calendar) | `daily_puzzle_test.dart` (14 fixed + 365 days), `daily_tracking_test.dart`, `daily_screen_test.dart` | ☑ |
+| 18 | Zero emojis anywhere in `lib/`, `assets/`, or `test/` | `no_emoji_scan_test.dart`, `AppIcons` | ☑ |
 
 ---
 
@@ -509,3 +514,10 @@ TwistWord MVP is complete, tested, and built for Android release.
 ---
 ### T7.4.b — Final regression, docs & release APK build
 ⏳ STARTED
+✅ DONE
+- Updated `README.md`, `docs/GAME_LOGIC_SPEC.md` (§14 CR2), `docs/TASKS.md`, and the verification matrix above.
+- Confirmed zero leftover gravity/refill (`board_physics.dart` deleted), zero `"Coming Soon"` labels, zero `INTERNET` permission in `AndroidManifest.xml`, and zero emojis (`no_emoji_scan_test.dart`).
+- Verified: `dart format .`, `flutter analyze` (0 issues), `flutter test` (123/123 passed, incl. 75-level balance Ch1=97.8% Ch2=97.8% Ch3=95.6% Ch4=100.0% Ch5=95.6%, 365-day daily generator, and all multi-size light/dark widget tests).
+- Built release APK: `build/app/outputs/flutter-apk/app-release.apk` (`53.7 MB`).
+
+🏁 PROJECT COMPLETE (CR2) — All 4 Change Request #2 tasks finished and verified.

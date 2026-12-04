@@ -309,3 +309,27 @@ any → disposed
 - Solver finds known words on a crafted board; respects rules; time bound.
 - Persistence: round-trip, corrupt data fallback, reset.
 - All 30 levels: boards generate, have ≥ `minWords`, goals reachable by greedy solver within `maxMoves` for ≥ 80% of simulated plays.
+
+---
+
+## 14. Change Request #2 Updates (CR2)
+
+### Strict Dictionary (`tool/build_dictionary.py`)
+- `assets/dictionary/words.txt` contains **53,929** 3–8 letter words, each backed by a genuine non-proper-noun, non-abbreviation, non-variant WordNet definition in `assets/dictionary/meanings.twd` (`0` neutral fallbacks).
+- Each line stores `<word>\t<common_flag>` (`33,901` common words) so `BoardGenerator` prefers familiar words while accepting all 53,929 valid words.
+
+### Planted-Word Board Model (No Gravity, No Refill)
+- `BoardGenerator` deterministically plants `K` disjoint, rule-compliant words on contiguous self-avoiding paths (`List<PlantedWord>`) and fills remaining cells with seeded English-frequency letters (30–45% vowels, ≤ 2 rare letters, ≤ 2 flavor restricted tiles).
+- Submitting a valid word marks its tiles `Tile.struck = true` in-place (dimmed + animated strike-through line). Tiles never move or refill; struck tiles cannot be selected again.
+- Move limits & star thresholds are derived from `K`: `star3MaxMoves = K`, `star2MaxMoves = K + 1`, `maxMoves = K + slack` (slack: 4 in Ch1, 3 in Ch2–3, 2 in Ch4–5).
+- After each submit, `BoardSolver.checkGoalReachable` (40 ms budget) checks if the goal is still reachable; if provably unreachable, `GameStatus.noWayForward` opens `NoWayForwardModal` (Undo / Restart / Level Select; or Level Failed if no undos remain).
+- **Shuffle** rearranges only unstruck tiles (re-planting remaining words if possible, else solver-verified permutation). **Hint** prefers intact planted words letter-by-letter, falling back to `BoardSolver.bestWordKeepingGoalReachable`.
+
+### 15-Rule Catalog & 75-Level Campaign
+- Added 8 rules (`max_length`, `max_vowels`, `starts_with`, `ends_with`, `no_repeat_letters`, `double_letter`, `rightward_only`, `start_on_edge`) alongside the 7 MVP rules, plus `RuleSet.isSatisfiable()` and animated `RuleDemo` steppers.
+- Expanded campaign to **5 chapters × 15 levels = 75 levels** (`seed = 1000 + levelId * 7919`, boss levels at 15, 30, 45, 60, 75), with every rule/parameter introduced solo first.
+
+### Offline Daily Challenge & Schema v4
+- `DailyPuzzleGenerator` uses 32-bit FNV-1a (`"twistword-daily-v1|<dateKey>|<dictionaryVersion>"`) and `SeededRandom` with weekday difficulty (Mon–Tue 1 rule, Wed–Thu 1–2, Fri–Sat 2, Sun 2–3).
+- `DailyRepository` & `DailyNotifier` track `history`, `currentStreak`, `bestStreak`, `maxDateSeen` (clock-rollback guard), midnight rollover, and first-completion-of-day coin rewards (`20 + 5 * min(streak, 7)`).
+- Storage schema bumped to **v4** (`AppSaveData.currentVersion = 4`), auto-migrating v1–v3 saves.
