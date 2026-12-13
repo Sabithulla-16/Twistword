@@ -1,17 +1,17 @@
 # Terms of Service for TwistWord
 
-**Effective Date:** {{EFFECTIVE_DATE}}
-**Developer:** {{DEVELOPER_NAME}}
-**Contact:** {{CONTACT_EMAIL}}
-**Country:** {{COUNTRY}}
+**Effective Date:** 4 December 2026
+**Developer:** Sabithulla
+**Contact:** sabithullasharieff16@gmail.com
+**Country:** India
 
 ## 1. Acceptance of Terms
 
-By downloading or using TwistWord (`com.twistword.twistword`), you agree to these Terms of Service. If you do not agree, please do not use the app.
+By downloading or using TwistWord (`com.twistword.app`), you agree to these Terms of Service. If you do not agree, please do not use the app.
 
 ## 2. License to Use
 
-{{DEVELOPER_NAME}} grants you a personal, non-exclusive, non-transferable, revocable license to download and play TwistWord on your compatible Android device for personal, non-commercial entertainment.
+Sabithulla grants you a personal, non-exclusive, non-transferable, revocable license to download and play TwistWord on your compatible Android device for personal, non-commercial entertainment.
 
 ## 3. Acceptable Use
 
@@ -30,7 +30,7 @@ TwistWord is provided on an **"AS IS" and "AS AVAILABLE"** basis without warrant
 
 ## 6. Limitation of Liability
 
-To the maximum extent permitted by applicable law, {{DEVELOPER_NAME}} is not liable for any indirect, incidental, special, or consequential damages, or any loss of local game progress arising from your use of the app.
+To the maximum extent permitted by applicable law, Sabithulla is not liable for any indirect, incidental, special, or consequential damages, or any loss of local game progress arising from your use of the app.
 
 ## 7. Changes to These Terms
 
@@ -38,6 +38,6 @@ We may update these Terms of Service from time to time. Continued use of TwistWo
 
 ## 8. Governing Law and Contact
 
-These Terms are governed by the laws of {{COUNTRY}}, without regard to conflict-of-law principles, except where mandatory consumer laws in your jurisdiction apply.
+These Terms are governed by the laws of India, without regard to conflict-of-law principles, except where mandatory consumer laws in your jurisdiction apply.
 
-For questions, contact {{DEVELOPER_NAME}} at **{{CONTACT_EMAIL}}**.
+For questions, contact Sabithulla at **sabithullasharieff16@gmail.com**.

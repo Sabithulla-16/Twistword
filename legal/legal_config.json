@@ -1,12 +1,12 @@
 {
-  "developerName": "{{DEVELOPER_NAME}}",
-  "contactEmail": "{{CONTACT_EMAIL}}",
+  "developerName": "Sabithulla",
+  "contactEmail": "sabithullasharieff16@gmail.com",
   "appName": "TwistWord",
-  "packageName": "com.twistword.twistword",
-  "websiteBaseUrl": "{{WEBSITE_BASE_URL}}",
-  "privacyPolicyUrl": "{{PRIVACY_POLICY_URL}}",
-  "termsUrl": "{{TERMS_URL}}",
-  "effectiveDate": "{{EFFECTIVE_DATE}}",
-  "country": "{{COUNTRY}}",
-  "admobPublisherId": "pub-XXXXXXXXXXXXXXXX"
+  "packageName": "com.twistword.app",
+  "websiteBaseUrl": "https://sabithulla-16.github.io",
+  "privacyPolicyUrl": "https://sabithulla-16.github.io/twistword/privacy-policy/",
+  "termsUrl": "https://sabithulla-16.github.io/twistword/terms/",
+  "effectiveDate": "4 December 2026",
+  "country": "India",
+  "admobPublisherId": "pub-3228919267526441"
 }

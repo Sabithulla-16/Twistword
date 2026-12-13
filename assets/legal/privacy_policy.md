@@ -1,14 +1,14 @@
 # Privacy Policy for TwistWord
 
-**Effective Date:** {{EFFECTIVE_DATE}}
-**Developer:** {{DEVELOPER_NAME}}
-**Contact:** {{CONTACT_EMAIL}}
-**Country:** {{COUNTRY}}
-**App Package:** `com.twistword.twistword`
+**Effective Date:** 4 December 2026
+**Developer:** Sabithulla
+**Contact:** sabithullasharieff16@gmail.com
+**Country:** India
+**App Package:** `com.twistword.app`
 
 ## 1. Overview
 
-TwistWord is a single-player, mostly offline word-puzzle game developed by {{DEVELOPER_NAME}}. We designed TwistWord to respect your privacy:
+TwistWord is a single-player, mostly offline word-puzzle game developed by Sabithulla. We designed TwistWord to respect your privacy:
 
 - **No account or sign-in** is required.
 - **No developer servers**: we do not operate backend servers that collect, store, or process your personal data.
@@ -57,7 +57,7 @@ If you enable "Read Words Aloud", TwistWord sends the word and its local definit
 
 ## 6. Children's Privacy
 
-TwistWord is **not directed to children under the age of 13** (or the equivalent minimum age in your jurisdiction), and we do not knowingly collect personal information from children. If you believe a child has provided personal data in connection with the app, please contact us at {{CONTACT_EMAIL}}.
+TwistWord is **not directed to children under the age of 13** (or the equivalent minimum age in your jurisdiction), and we do not knowingly collect personal information from children. If you believe a child has provided personal data in connection with the app, please contact us at sabithullasharieff16@gmail.com.
 
 ## 7. Data Retention and Deletion
 
@@ -66,7 +66,7 @@ TwistWord is **not directed to children under the age of 13** (or the equivalent
 
 ## 8. Your Privacy Rights
 
-Depending on where you live (including under the **Indian Digital Personal Data Protection Act (DPDP Act)**, **GDPR / UK GDPR**, or **CCPA/CPRA**), you may have rights to access, correct, delete, or restrict the processing of personal data, or to withdraw consent. Because {{DEVELOPER_NAME}} does not hold your personal data on developer servers, you can exercise deletion directly on your device (via Reset Game Progress or uninstall) and manage ad consent via **Ad privacy choices** or Android's Advertising ID settings. You may also contact us at {{CONTACT_EMAIL}} with any privacy question.
+Depending on where you live (including under the **Indian Digital Personal Data Protection Act (DPDP Act)**, **GDPR / UK GDPR**, or **CCPA/CPRA**), you may have rights to access, correct, delete, or restrict the processing of personal data, or to withdraw consent. Because Sabithulla does not hold your personal data on developer servers, you can exercise deletion directly on your device (via Reset Game Progress or uninstall) and manage ad consent via **Ad privacy choices** or Android's Advertising ID settings. You may also contact us at sabithullasharieff16@gmail.com with any privacy question.
 
 ## 9. Changes to This Policy
 
@@ -74,4 +74,4 @@ We may update this Privacy Policy if app features or legal requirements change. 
 
 ## 10. Contact
 
-If you have questions about this Privacy Policy, contact {{DEVELOPER_NAME}} at: **{{CONTACT_EMAIL}}**
+If you have questions about this Privacy Policy, contact Sabithulla at: **sabithullasharieff16@gmail.com**

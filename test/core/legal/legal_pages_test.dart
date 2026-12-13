@@ -87,15 +87,17 @@ void main() {
       },
     );
 
-    test('--check fails with non-zero exit when placeholders remain', () {
+    test('--check succeeds when all legal placeholders are filled', () {
       final result = Process.runSync('dart', [
         'run',
         'tool/build_legal.dart',
         '--check',
       ], runInShell: true);
-      expect(result.exitCode, isNot(0));
-      expect(result.stderr.toString(), contains('{{DEVELOPER_NAME}}'));
-      expect(result.stderr.toString(), contains('pub-XXXXXXXXXXXXXXXX'));
+      expect(result.exitCode, 0);
+      expect(
+        result.stdout.toString(),
+        contains('All legal placeholders are filled.'),
+      );
     });
 
     test(
@@ -169,6 +171,7 @@ void main() {
                   title: 'Privacy Policy',
                   assetPath: 'assets/legal/privacy_policy.md',
                   urlConfigKey: 'privacyPolicyUrl',
+                  onlineUrlOverride: '{{PRIVACY_POLICY_URL}}',
                 ),
               ),
             ),
