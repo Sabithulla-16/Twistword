@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import '../gameplay/controller/game_assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -27,8 +26,6 @@ class CollectionScreen extends ConsumerStatefulWidget {
 }
 
 class _CollectionScreenState extends ConsumerState<CollectionScreen> {
-  static const int defaultTotalDictionaryWords = 53929;
-
   final _searchController = TextEditingController();
   Timer? _debounce;
   String _query = '';
@@ -178,22 +175,8 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
     final c = context.twistColors;
     final progress = ref.watch(progressNotifierProvider);
     final defRepo = ref.watch(definitionRepositoryProvider);
-    final totalDictionaryWords =
-        ref.watch(gameAssetsProvider)?.dictionary.wordCount ??
-        defaultTotalDictionaryWords;
     final allEntries = progress.wordEntries;
     final filtered = _filteredAndSorted(allEntries);
-
-    var longestWord = '—';
-    WordEntry? bestEntry;
-    for (final e in allEntries.values) {
-      if (longestWord == '—' || e.word.length > longestWord.length) {
-        longestWord = e.word;
-      }
-      if (bestEntry == null || e.bestScore > bestEntry.bestScore) {
-        bestEntry = e;
-      }
-    }
 
     return Scaffold(
       body: SafeArea(
@@ -208,68 +191,6 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
               child: Column(
                 children: [
-                  GameCard(
-                    backgroundColor: c.surface,
-                    padding: const EdgeInsets.all(AppSpacing.sm + 4),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Text(
-                                '${allEntries.length} of $totalDictionaryWords words discovered',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTextStyles.labelSm.copyWith(
-                                  color: c.onSurface,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacing.xs),
-                            Text(
-                              '${(allEntries.length / totalDictionaryWords * 100).toStringAsFixed(1)}%',
-                              style: AppTextStyles.labelSm.copyWith(
-                                color: c.primary,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 6),
-                        GameProgressBar(
-                          value: allEntries.length / totalDictionaryWords,
-                          height: 6,
-                        ),
-                        const SizedBox(height: AppSpacing.sm),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                'Longest: $longestWord',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTextStyles.labelSm.copyWith(
-                                  color: c.muted,
-                                ),
-                              ),
-                            ),
-                            Text(
-                              bestEntry != null && bestEntry.bestScore > 0
-                                  ? 'Best: ${bestEntry.word} (${bestEntry.bestScore})'
-                                  : 'Best: —',
-                              style: AppTextStyles.labelSm.copyWith(
-                                color: c.muted,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
                   TextField(
                     controller: _searchController,
                     onChanged: _onSearchChanged,

@@ -76,27 +76,19 @@ abstract final class DailyPuzzleGenerator {
     SeededRandom rng,
   ) {
     return switch (weekday) {
-      DateTime.monday || DateTime.tuesday => (
-        ruleCount: 1,
-        chapter: 1,
-        goal: rng.nextInt(2) == 0 ? const WordsGoal(3) : const ScoreGoal(110),
-      ),
+      DateTime.monday ||
+      DateTime.tuesday => (ruleCount: 1, chapter: 1, goal: const WordsGoal(3)),
       DateTime.wednesday || DateTime.thursday => (
         ruleCount: rng.nextInt(2) == 0 ? 1 : 2,
         chapter: 2,
-        goal: rng.nextInt(2) == 0 ? const WordsGoal(4) : const ScoreGoal(140),
+        goal: const WordsGoal(4),
       ),
-      DateTime.friday || DateTime.saturday => (
-        ruleCount: 2,
-        chapter: 3,
-        goal: rng.nextInt(2) == 0
-            ? const WordsGoal(5)
-            : const CombinedGoal(160, 5),
-      ),
+      DateTime.friday ||
+      DateTime.saturday => (ruleCount: 2, chapter: 3, goal: const WordsGoal(5)),
       _ => (
         ruleCount: rng.nextInt(2) == 0 ? 2 : 3,
         chapter: 4,
-        goal: const CombinedGoal(190, 6),
+        goal: const WordsGoal(6),
       ),
     };
   }

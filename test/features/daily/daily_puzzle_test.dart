@@ -67,7 +67,7 @@ void main() {
           expect(p1.level.rules.length, 2);
         } else {
           expect(p1.level.rules.length, inInclusiveRange(2, 3));
-          expect(p1.level.goal, isA<CombinedGoal>());
+          expect(p1.level.goal, const WordsGoal(6));
         }
       }
       expect(hashes.values.toSet().length, 14);

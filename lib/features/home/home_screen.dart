@@ -52,12 +52,13 @@ class HomeScreen extends ConsumerWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Container(
-                          width: 10,
-                          height: 10,
-                          decoration: BoxDecoration(
-                            color: c.primary,
-                            shape: BoxShape.circle,
+                        ClipRRect(
+                          borderRadius: AppRadius.smAll,
+                          child: Image.asset(
+                            'assets/images/home_logo.png',
+                            width: 32,
+                            height: 32,
+                            fit: BoxFit.contain,
                           ),
                         ),
                         const SizedBox(width: AppSpacing.xs),
@@ -89,18 +90,6 @@ class HomeScreen extends ConsumerWidget {
                     iconColor: c.secondary,
                     semanticsLabel: '${progress.coins} coins',
                   ),
-                  Semantics(
-                    button: true,
-                    label: 'Settings',
-                    child: IconButton(
-                      visualDensity: VisualDensity.compact,
-                      onPressed: () {
-                        ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
-                        context.go(AppRoutes.settings);
-                      },
-                      icon: Icon(Icons.settings_rounded, color: c.onBackground),
-                    ),
-                  ),
                 ],
               ),
               const SizedBox(height: AppSpacing.lg),
@@ -128,19 +117,42 @@ class HomeScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
-                  const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      LetterTile(letter: 'T', size: 32),
-                      SizedBox(width: 4),
-                      LetterTile(
-                        letter: 'W',
-                        size: 32,
-                        status: LetterTileStatus.selected,
-                      ),
-                      SizedBox(width: 4),
-                      LetterTile(letter: 'I', size: 32),
-                    ],
+                  SizedBox(
+                    width: 84,
+                    height: 64,
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Positioned(
+                          top: 0,
+                          left: 0,
+                          child: Transform.rotate(
+                            angle: -0.175,
+                            child: const LetterTile(letter: 'T', size: 32),
+                          ),
+                        ),
+                        Positioned(
+                          top: 8,
+                          right: 0,
+                          child: Transform.rotate(
+                            angle: 0.14,
+                            child: const LetterTile(
+                              letter: 'W',
+                              size: 32,
+                              status: LetterTileStatus.warning,
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          bottom: 0,
+                          left: 24,
+                          child: Transform.rotate(
+                            angle: -0.07,
+                            child: const LetterTile(letter: 'I', size: 32),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

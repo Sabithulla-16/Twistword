@@ -128,19 +128,6 @@ class LetterTile extends StatelessWidget {
                     fontSize: fontSize,
                   ),
                 ),
-                if (status == LetterTileStatus.special)
-                  Positioned(
-                    top: size * 0.12,
-                    right: size * 0.12,
-                    child: Container(
-                      width: (size * 0.15).clamp(5.0, 9.0),
-                      height: (size * 0.15).clamp(5.0, 9.0),
-                      decoration: BoxDecoration(
-                        color: c.secondary,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
                 if (status == LetterTileStatus.restricted)
                   Positioned(
                     top: size * 0.1,

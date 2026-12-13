@@ -83,8 +83,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('3 of 53929 words discovered'), findsWidgets);
+    expect(find.text('53929'), findsNothing);
     expect(find.text('STAR'), findsOneWidget);
+    expect(find.text('STONE'), findsOneWidget);
+    expect(find.text('TWIST'), findsOneWidget);
     expect(find.text('Coming Soon'), findsNothing);
     expect(tester.takeException(), isNull);
 
@@ -100,6 +102,7 @@ void main() {
     );
     await container.read(progressNotifierProvider.notifier).resetProgress();
     await tester.pumpAndSettle();
-    expect(find.text('0 of 53929 words discovered'), findsWidgets);
+    expect(find.text('STAR'), findsNothing);
+    expect(find.text('STONE'), findsNothing);
   });
 }

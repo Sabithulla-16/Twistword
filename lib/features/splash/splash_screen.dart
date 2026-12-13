@@ -29,7 +29,7 @@ import '../rule_intro/rule_demo.dart';
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({
     super.key,
-    this.minDuration = const Duration(milliseconds: 1100),
+    this.minDuration = const Duration(milliseconds: 2200),
     this.assetLoaderOverride,
   });
 

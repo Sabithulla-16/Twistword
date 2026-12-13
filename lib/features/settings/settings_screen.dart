@@ -314,20 +314,47 @@ class SettingsScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'TwistWord',
-                          style: AppTextStyles.headlineSm.copyWith(
-                            color: c.accent,
-                          ),
-                        ),
-                        Text(
-                          'Version 1.0.0',
-                          style: AppTextStyles.labelSm.copyWith(color: c.muted),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            RichText(
+                              text: TextSpan(
+                                style: AppTextStyles.headlineSm.copyWith(
+                                  color: c.accent,
+                                ),
+                                children: [
+                                  const TextSpan(text: 'Twist'),
+                                  TextSpan(
+                                    text: 'W',
+                                    style: TextStyle(color: c.primary),
+                                  ),
+                                  const TextSpan(text: 'ord'),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSpacing.sm + 2,
+                                vertical: AppSpacing.xs,
+                              ),
+                              decoration: BoxDecoration(
+                                color: c.surface,
+                                borderRadius: AppRadius.fullAll,
+                              ),
+                              child: Text(
+                                'Version 1.0.0',
+                                style: AppTextStyles.labelSm.copyWith(
+                                  color: c.muted,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                         const SizedBox(height: AppSpacing.xs),
                         Text(
                           'A word game where the rules change every level.',
-                          style: AppTextStyles.bodyMd.copyWith(color: c.onCard),
+                          style: AppTextStyles.bodyMd.copyWith(color: c.muted),
                         ),
                         const SizedBox(height: AppSpacing.md),
                         if (consent.isPrivacyOptionsRequired) ...[
