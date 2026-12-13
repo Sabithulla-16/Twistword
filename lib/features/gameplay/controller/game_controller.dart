@@ -669,6 +669,95 @@ class GameController extends Notifier<GameUiState> {
     return true;
   }
 
+  /// Grants [GameConfig.shufflesPerRewardedAd] shuffle charges after a
+  /// rewarded ad completes.
+  Future<bool> grantAdShuffleRefill() async {
+    final engine = _engine;
+    if (engine == null) return false;
+    final granted = engine.grantShuffleRefill(
+      GameConfig.shufflesPerRewardedAd,
+      countAsAdRefill: true,
+    );
+    if (!granted) return false;
+    state = state.copyWith(shufflesLeft: engine.shufflesLeft);
+    await saveSnapshotNow();
+    ref
+        .read(hintAdControllerProvider.notifier)
+        .syncFromGame(
+          hintsLeft: engine.hintsLeft,
+          adRefillsUsed: engine.adRefillsUsed,
+        );
+    return true;
+  }
+
+  /// Purchases [GameConfig.hintPackSize] hints with coins mid-level.
+  Future<bool> buyInGameHints() async {
+    final engine = _engine;
+    if (engine == null) return false;
+    final ok = await ref
+        .read(progressNotifierProvider.notifier)
+        .buyPowerUp(cost: GameConfig.hintPackPrice);
+    if (!ok) return false;
+    engine.grantPurchasedHints(GameConfig.hintPackSize);
+    state = state.copyWith(hintsLeft: engine.hintsLeft);
+    await saveSnapshotNow();
+    ref
+        .read(hintAdControllerProvider.notifier)
+        .syncFromGame(
+          hintsLeft: engine.hintsLeft,
+          adRefillsUsed: engine.adRefillsUsed,
+        );
+    return true;
+  }
+
+  /// Consumes 1 stored hint from the player's Store bag.
+  Future<bool> useStoredHint() async {
+    final engine = _engine;
+    if (engine == null) return false;
+    final taken = await ref
+        .read(progressNotifierProvider.notifier)
+        .consumeStoredPowerUp(hints: 1);
+    if (taken <= 0) return false;
+    engine.grantPurchasedHints(taken);
+    state = state.copyWith(hintsLeft: engine.hintsLeft);
+    await saveSnapshotNow();
+    ref
+        .read(hintAdControllerProvider.notifier)
+        .syncFromGame(
+          hintsLeft: engine.hintsLeft,
+          adRefillsUsed: engine.adRefillsUsed,
+        );
+    return true;
+  }
+
+  /// Purchases [GameConfig.shufflePackSize] shuffles with coins mid-level.
+  Future<bool> buyInGameShuffles() async {
+    final engine = _engine;
+    if (engine == null) return false;
+    final ok = await ref
+        .read(progressNotifierProvider.notifier)
+        .buyPowerUp(cost: GameConfig.shufflePackPrice);
+    if (!ok) return false;
+    engine.grantShuffleRefill(GameConfig.shufflePackSize);
+    state = state.copyWith(shufflesLeft: engine.shufflesLeft);
+    await saveSnapshotNow();
+    return true;
+  }
+
+  /// Consumes 1 stored shuffle from the player's Store bag.
+  Future<bool> useStoredShuffle() async {
+    final engine = _engine;
+    if (engine == null) return false;
+    final taken = await ref
+        .read(progressNotifierProvider.notifier)
+        .consumeStoredPowerUp(shuffles: 1);
+    if (taken <= 0) return false;
+    engine.grantShuffleRefill(taken);
+    state = state.copyWith(shufflesLeft: engine.shufflesLeft);
+    await saveSnapshotNow();
+    return true;
+  }
+
   Future<void> shuffle() async {
     final engine = _engine;
     if (engine == null || state.phase != ControllerPhase.playing) return;

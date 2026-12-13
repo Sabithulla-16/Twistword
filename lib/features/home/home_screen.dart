@@ -88,7 +88,11 @@ class HomeScreen extends ConsumerWidget {
                     icon: Icons.monetization_on_rounded,
                     value: '${progress.coins}',
                     iconColor: c.secondary,
-                    semanticsLabel: '${progress.coins} coins',
+                    semanticsLabel: '${progress.coins} coins, open store',
+                    onTap: () {
+                      ref.read(audioServiceProvider).playSfx(SoundEffect.tap);
+                      context.go(AppRoutes.store);
+                    },
                   ),
                 ],
               ),

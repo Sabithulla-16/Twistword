@@ -59,6 +59,47 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
     state = _repo.loadProgress();
   }
 
+  Future<bool> buyPowerUp({
+    required int cost,
+    int addHints = 0,
+    int addShuffles = 0,
+    int addUndos = 0,
+    int addStreakFreezes = 0,
+  }) async {
+    final ok = await _repo.buyPowerUp(
+      cost: cost,
+      addHints: addHints,
+      addShuffles: addShuffles,
+      addUndos: addUndos,
+      addStreakFreezes: addStreakFreezes,
+    );
+    if (ok) state = _repo.loadProgress();
+    return ok;
+  }
+
+  Future<int> consumeStoredPowerUp({
+    int hints = 0,
+    int shuffles = 0,
+    int undos = 0,
+  }) async {
+    final taken = await _repo.consumeStoredPowerUp(
+      hints: hints,
+      shuffles: shuffles,
+      undos: undos,
+    );
+    if (taken > 0) state = _repo.loadProgress();
+    return taken;
+  }
+
+  Future<bool> buyOrSelectTheme({
+    required String themeId,
+    required int cost,
+  }) async {
+    final ok = await _repo.buyOrSelectTheme(themeId: themeId, cost: cost);
+    if (ok) state = _repo.loadProgress();
+    return ok;
+  }
+
   Future<void> resetProgress() async {
     await _repo.resetProgress();
     state = _repo.loadProgress();

@@ -16,6 +16,7 @@ import '../widgets/game_board_widget.dart';
 import '../widgets/game_header_bar.dart';
 import '../widgets/meaning_card.dart';
 import '../widgets/no_way_forward_modal.dart';
+import '../widgets/refill_choice_modal.dart';
 import '../widgets/word_preview_bar.dart';
 
 /// Main non-scrolling Gameplay Screen matching Stitch `06_gameplay_light/dark.html`.
@@ -313,18 +314,26 @@ class _GameScreenState extends ConsumerState<GameScreen>
                         onDismissAdTooltip: () => ref
                             .read(hintAdControllerProvider.notifier)
                             .dismissFirstTimeTooltip(),
-                        onHint: () => ref
-                            .read(hintAdControllerProvider.notifier)
-                            .handleHintTap(
-                              onUseNormalHint: () => ref
-                                  .read(gameControllerProvider.notifier)
-                                  .hint(),
-                              onGrantAdRefill: () => ref
-                                  .read(gameControllerProvider.notifier)
-                                  .grantAdHintRefill(),
-                            ),
-                        onShuffle: () =>
-                            ref.read(gameControllerProvider.notifier).shuffle(),
+                        onHint: () {
+                          if (state.hintsLeft > 0) {
+                            ref.read(gameControllerProvider.notifier).hint();
+                          } else {
+                            RefillChoiceModal.show(
+                              context,
+                              RefillPowerUpKind.hint,
+                            );
+                          }
+                        },
+                        onShuffle: () {
+                          if (state.shufflesLeft > 0) {
+                            ref.read(gameControllerProvider.notifier).shuffle();
+                          } else {
+                            RefillChoiceModal.show(
+                              context,
+                              RefillPowerUpKind.shuffle,
+                            );
+                          }
+                        },
                         onUndo: () =>
                             ref.read(gameControllerProvider.notifier).undo(),
                       ),

@@ -12,6 +12,7 @@ import '../features/level_select/level_select_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/splash/splash_screen.dart';
+import '../features/store/store_screen.dart';
 import '../shared/widgets/app_bottom_nav.dart';
 
 abstract final class AppRoutes {
@@ -19,6 +20,7 @@ abstract final class AppRoutes {
   static const String onboarding = '/onboarding';
   static const String home = '/home';
   static const String levels = '/levels';
+  static const String store = '/store';
   static const String collection = '/collection';
   static const String settings = '/settings';
   static const String settingsStandalone = '/settings-modal';
@@ -50,8 +52,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           final loc = state.matchedLocation;
           final index = switch (loc) {
             AppRoutes.levels => 1,
-            AppRoutes.collection => 2,
-            AppRoutes.settings => 3,
+            AppRoutes.store => 2,
+            AppRoutes.collection => 3,
+            AppRoutes.settings => 4,
             _ => 0,
           };
           return Scaffold(
@@ -65,8 +68,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   case 1:
                     context.go(AppRoutes.levels);
                   case 2:
-                    context.go(AppRoutes.collection);
+                    context.go(AppRoutes.store);
                   case 3:
+                    context.go(AppRoutes.collection);
+                  case 4:
                     context.go(AppRoutes.settings);
                 }
               },
@@ -81,6 +86,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: AppRoutes.levels,
             builder: (context, state) => const LevelSelectScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.store,
+            builder: (context, state) => const StoreScreen(),
           ),
           GoRoute(
             path: AppRoutes.collection,

@@ -19,7 +19,18 @@ abstract final class GameConfig {
   static const int hintsPerRewardedAd = 3;
   static const int maxAdRefillsPerLevel = 3;
   static const int shufflesPerLevel = 2;
+  static const int shufflesPerRewardedAd = 2;
   static const int undosPerLevel = 3;
+
+  // Store pricing & pack sizes
+  static const int hintPackSize = 3;
+  static const int hintPackPrice = 50;
+  static const int shufflePackSize = 2;
+  static const int shufflePackPrice = 40;
+  static const int undoPackSize = 2;
+  static const int undoPackPrice = 40;
+  static const int streakFreezePrice = 100;
+  static const int themeUnlockPrice = 120;
 
   /// Extra move slack added to planted word count `K` to derive `maxMoves`.
   static int moveSlackForChapter(int chapter) {

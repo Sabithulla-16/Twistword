@@ -482,6 +482,24 @@ class GameEngine {
     return true;
   }
 
+  /// Grants [count] hint charges purchased with coins or from Store inventory.
+  bool grantPurchasedHints(int count) {
+    if (count <= 0 || status != GameStatus.playing) return false;
+    _hintsLeft += count;
+    return true;
+  }
+
+  /// Grants [count] shuffle charges (via coin purchase, Store inventory, or ad).
+  bool grantShuffleRefill(int count, {bool countAsAdRefill = false}) {
+    if (count <= 0 || status != GameStatus.playing) return false;
+    if (countAsAdRefill && _adRefillsUsed >= GameConfig.maxAdRefillsPerLevel) {
+      return false;
+    }
+    _shufflesLeft += count;
+    if (countAsAdRefill) _adRefillsUsed++;
+    return true;
+  }
+
   /// Rearranges only unstruck tiles; struck tiles never move or change.
   ShuffleResult shuffle() {
     if (_shufflesLeft <= 0 || status != GameStatus.playing) {

@@ -100,9 +100,10 @@ class GameActionRow extends StatelessWidget {
             Expanded(
               child: _ActionChipButton(
                 icon: AppIcons.shuffle,
-                label: 'Shuffle',
+                label: shufflesLeft > 0 ? 'Shuffle' : 'Get +2',
                 count: shufflesLeft,
-                enabled: !locked && shufflesLeft > 0,
+                enabled: !locked,
+                showGetBadge: shufflesLeft == 0,
                 onTap: onShuffle,
               ),
             ),
@@ -312,6 +313,7 @@ class _ActionChipButton extends StatelessWidget {
     required this.count,
     required this.enabled,
     required this.onTap,
+    this.showGetBadge = false,
   });
 
   final IconData icon;
@@ -319,6 +321,7 @@ class _ActionChipButton extends StatelessWidget {
   final int count;
   final bool enabled;
   final VoidCallback onTap;
+  final bool showGetBadge;
 
   @override
   Widget build(BuildContext context) {
@@ -359,24 +362,31 @@ class _ActionChipButton extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 5),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 1,
-                  ),
-                  decoration: BoxDecoration(
-                    color: enabled ? c.surface : c.background,
-                    borderRadius: AppRadius.fullAll,
-                  ),
-                  child: Text(
-                    '$count',
-                    style: AppTextStyles.labelSm.copyWith(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: fg,
+                if (showGetBadge)
+                  Icon(
+                    Icons.add_circle_outline_rounded,
+                    size: 16,
+                    color: enabled ? c.primary : c.onLocked,
+                  )
+                else
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 1,
+                    ),
+                    decoration: BoxDecoration(
+                      color: enabled ? c.surface : c.background,
+                      borderRadius: AppRadius.fullAll,
+                    ),
+                    child: Text(
+                      '$count',
+                      style: AppTextStyles.labelSm.copyWith(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: fg,
+                      ),
                     ),
                   ),
-                ),
               ],
             ),
           ),

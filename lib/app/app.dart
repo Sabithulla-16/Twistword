@@ -8,6 +8,7 @@ import '../core/audio/audio_service.dart';
 import '../core/audio/tts_service.dart';
 import '../core/theme/app_theme.dart';
 import '../features/daily/daily_notifier.dart';
+import '../features/home/progress_notifier.dart';
 import '../features/settings/settings_notifier.dart';
 import 'routes.dart';
 
@@ -57,13 +58,16 @@ class _TwistWordAppState extends ConsumerState<TwistWordApp>
     final themeMode = ref.watch(
       settingsNotifierProvider.select((s) => s.themeMode),
     );
+    final selectedTheme = ref.watch(
+      progressNotifierProvider.select((p) => p.selectedTheme),
+    );
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
       title: 'TwistWord',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
+      theme: AppTheme.lightFor(selectedTheme),
+      darkTheme: AppTheme.darkFor(selectedTheme),
       themeMode: themeMode,
       routerConfig: router,
     );

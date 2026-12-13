@@ -38,6 +38,26 @@ abstract interface class ProgressRepository {
 
   /// Marks the first-time ad-hint tooltip as seen.
   Future<void> markAdHintTooltipSeen();
+
+  /// Deducts [cost] coins and grants store power-ups; returns false if
+  /// insufficient coins.
+  Future<bool> buyPowerUp({
+    required int cost,
+    int addHints = 0,
+    int addShuffles = 0,
+    int addUndos = 0,
+    int addStreakFreezes = 0,
+  });
+
+  /// Consumes stored inventory power-up charges; returns actual consumed count.
+  Future<int> consumeStoredPowerUp({
+    int hints = 0,
+    int shuffles = 0,
+    int undos = 0,
+  });
+
+  /// Unlocks (if needed) and equips [themeId]; returns false if insufficient coins.
+  Future<bool> buyOrSelectTheme({required String themeId, required int cost});
 }
 
 class PrefsProgressRepository implements ProgressRepository {
@@ -264,6 +284,87 @@ class PrefsProgressRepository implements ProgressRepository {
     final progress = loadProgress();
     if (progress.adHintTooltipSeen) return;
     await saveProgress(progress.copyWith(adHintTooltipSeen: true));
+  }
+
+  @override
+  Future<bool> buyPowerUp({
+    required int cost,
+    int addHints = 0,
+    int addShuffles = 0,
+    int addUndos = 0,
+    int addStreakFreezes = 0,
+  }) async {
+    final progress = loadProgress();
+    if (cost < 0 || progress.coins < cost) return false;
+    await saveProgress(
+      progress.copyWith(
+        coins: progress.coins - cost,
+        storedHints: progress.storedHints + addHints,
+        storedShuffles: progress.storedShuffles + addShuffles,
+        storedUndos: progress.storedUndos + addUndos,
+        streakFreezes: progress.streakFreezes + addStreakFreezes,
+      ),
+    );
+    return true;
+  }
+
+  @override
+  Future<int> consumeStoredPowerUp({
+    int hints = 0,
+    int shuffles = 0,
+    int undos = 0,
+  }) async {
+    final progress = loadProgress();
+    var consumed = 0;
+    var nextHints = progress.storedHints;
+    var nextShuffles = progress.storedShuffles;
+    var nextUndos = progress.storedUndos;
+    if (hints > 0 && nextHints > 0) {
+      final take = hints <= nextHints ? hints : nextHints;
+      nextHints -= take;
+      consumed += take;
+    }
+    if (shuffles > 0 && nextShuffles > 0) {
+      final take = shuffles <= nextShuffles ? shuffles : nextShuffles;
+      nextShuffles -= take;
+      consumed += take;
+    }
+    if (undos > 0 && nextUndos > 0) {
+      final take = undos <= nextUndos ? undos : nextUndos;
+      nextUndos -= take;
+      consumed += take;
+    }
+    if (consumed == 0) return 0;
+    await saveProgress(
+      progress.copyWith(
+        storedHints: nextHints,
+        storedShuffles: nextShuffles,
+        storedUndos: nextUndos,
+      ),
+    );
+    return consumed;
+  }
+
+  @override
+  Future<bool> buyOrSelectTheme({
+    required String themeId,
+    required int cost,
+  }) async {
+    final progress = loadProgress();
+    if (progress.unlockedThemes.contains(themeId)) {
+      if (progress.selectedTheme == themeId) return true;
+      await saveProgress(progress.copyWith(selectedTheme: themeId));
+      return true;
+    }
+    if (progress.coins < cost) return false;
+    await saveProgress(
+      progress.copyWith(
+        coins: progress.coins - cost,
+        unlockedThemes: {...progress.unlockedThemes, themeId},
+        selectedTheme: themeId,
+      ),
+    );
+    return true;
   }
 }
 

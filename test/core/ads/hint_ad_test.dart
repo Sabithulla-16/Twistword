@@ -475,9 +475,13 @@ void main() {
         }
         expect(find.byIcon(Icons.wifi_off_rounded), findsOneWidget);
 
-        // Tap while offline -> shows snackbar.
+        // Tap while offline -> opens Out of Hints modal -> Watch Ad shows snackbar.
         await tester.tap(find.text('Ad +3'));
         await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.tap(find.text('Watch Ad (+3 Hints)'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
         expect(
           find.text(
             'No internet connection. Connect to watch a short ad for more hints.',

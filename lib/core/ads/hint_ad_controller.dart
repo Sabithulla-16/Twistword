@@ -233,6 +233,16 @@ class HintAdController extends Notifier<HintAdState> {
       return;
     }
 
+    await handleAdRefillTap(onGrantAdRefill: onGrantAdRefill);
+  }
+
+  /// Triggers the rewarded-ad refill flow directly (used for both Hints and
+  /// Shuffles).
+  Future<void> handleAdRefillTap({
+    required Future<bool> Function() onGrantAdRefill,
+  }) async {
+    if (state.adShowing) return;
+
     final adService = ref.read(rewardedAdServiceProvider);
     final network = ref.read(networkStatusServiceProvider);
 

@@ -4,7 +4,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/theme/colors.dart';
 
-/// Bottom navigation bar for the 4 main tabs: Home, Levels, Collection, Settings.
+/// Bottom navigation bar for the 5 main tabs: Home, Levels, Store, Collection, Settings.
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({
     super.key,
@@ -18,6 +18,7 @@ class AppBottomNav extends StatelessWidget {
   static const _items = [
     (icon: Icons.home_rounded, label: 'Home'),
     (icon: Icons.grid_view_rounded, label: 'Levels'),
+    (icon: Icons.storefront_rounded, label: 'Store'),
     (icon: Icons.auto_stories_rounded, label: 'Collection'),
     (icon: Icons.settings_rounded, label: 'Settings'),
   ];

@@ -273,6 +273,12 @@ class PlayerProgress extends Equatable {
     this.wordEntries = const {},
     this.stats = const PlayerStats(),
     this.adHintTooltipSeen = false,
+    this.storedHints = 0,
+    this.storedShuffles = 0,
+    this.storedUndos = 0,
+    this.streakFreezes = 0,
+    this.unlockedThemes = const {'classic'},
+    this.selectedTheme = 'classic',
   });
 
   final int highestUnlockedLevel;
@@ -284,6 +290,12 @@ class PlayerProgress extends Equatable {
   final Map<String, WordEntry> wordEntries;
   final PlayerStats stats;
   final bool adHintTooltipSeen;
+  final int storedHints;
+  final int storedShuffles;
+  final int storedUndos;
+  final int streakFreezes;
+  final Set<String> unlockedThemes;
+  final String selectedTheme;
 
   PlayerProgress copyWith({
     int? highestUnlockedLevel,
@@ -295,6 +307,12 @@ class PlayerProgress extends Equatable {
     Map<String, WordEntry>? wordEntries,
     PlayerStats? stats,
     bool? adHintTooltipSeen,
+    int? storedHints,
+    int? storedShuffles,
+    int? storedUndos,
+    int? streakFreezes,
+    Set<String>? unlockedThemes,
+    String? selectedTheme,
   }) {
     return PlayerProgress(
       highestUnlockedLevel: highestUnlockedLevel ?? this.highestUnlockedLevel,
@@ -306,6 +324,12 @@ class PlayerProgress extends Equatable {
       wordEntries: wordEntries ?? this.wordEntries,
       stats: stats ?? this.stats,
       adHintTooltipSeen: adHintTooltipSeen ?? this.adHintTooltipSeen,
+      storedHints: storedHints ?? this.storedHints,
+      storedShuffles: storedShuffles ?? this.storedShuffles,
+      storedUndos: storedUndos ?? this.storedUndos,
+      streakFreezes: streakFreezes ?? this.streakFreezes,
+      unlockedThemes: unlockedThemes ?? this.unlockedThemes,
+      selectedTheme: selectedTheme ?? this.selectedTheme,
     );
   }
 
@@ -319,6 +343,12 @@ class PlayerProgress extends Equatable {
     'wordEntries': wordEntries.map((k, v) => MapEntry(k, v.toJson())),
     'stats': stats.toJson(),
     'adHintTooltipSeen': adHintTooltipSeen,
+    'storedHints': storedHints,
+    'storedShuffles': storedShuffles,
+    'storedUndos': storedUndos,
+    'streakFreezes': streakFreezes,
+    'unlockedThemes': unlockedThemes.toList(),
+    'selectedTheme': selectedTheme,
   };
 
   factory PlayerProgress.fromJson(Map<String, dynamic> json) {
@@ -378,6 +408,12 @@ class PlayerProgress extends Equatable {
         ? PlayerStats.fromJson(rawStats)
         : const PlayerStats();
 
+    final rawUnlockedThemes = json['unlockedThemes'];
+    final unlockedThemes = rawUnlockedThemes is List
+        ? {'classic', ...rawUnlockedThemes.whereType<String>()}
+        : const {'classic'};
+    final selectedTheme = json['selectedTheme'] as String? ?? 'classic';
+
     return PlayerProgress(
       highestUnlockedLevel:
           ((json['highestUnlockedLevel'] as num?)?.toInt() ?? 1).clamp(1, 75),
@@ -391,6 +427,15 @@ class PlayerProgress extends Equatable {
       adHintTooltipSeen: json['adHintTooltipSeen'] is bool
           ? json['adHintTooltipSeen'] as bool
           : false,
+      storedHints: (json['storedHints'] as num?)?.toInt().clamp(0, 999) ?? 0,
+      storedShuffles:
+          (json['storedShuffles'] as num?)?.toInt().clamp(0, 999) ?? 0,
+      storedUndos: (json['storedUndos'] as num?)?.toInt().clamp(0, 999) ?? 0,
+      streakFreezes: (json['streakFreezes'] as num?)?.toInt().clamp(0, 99) ?? 0,
+      unlockedThemes: unlockedThemes,
+      selectedTheme: unlockedThemes.contains(selectedTheme)
+          ? selectedTheme
+          : 'classic',
     );
   }
 
@@ -405,6 +450,12 @@ class PlayerProgress extends Equatable {
     wordEntries,
     stats,
     adHintTooltipSeen,
+    storedHints,
+    storedShuffles,
+    storedUndos,
+    streakFreezes,
+    unlockedThemes,
+    selectedTheme,
   ];
 }
 
