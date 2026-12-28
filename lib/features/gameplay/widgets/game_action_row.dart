@@ -14,7 +14,9 @@ class GameActionRow extends StatelessWidget {
     required this.hintsLeft,
     required this.shufflesLeft,
     required this.undosLeft,
+    this.storedUndos = 0,
     required this.canUndo,
+    this.hasUndoMove,
     required this.locked,
     required this.onHint,
     required this.onShuffle,
@@ -28,7 +30,9 @@ class GameActionRow extends StatelessWidget {
   final int hintsLeft;
   final int shufflesLeft;
   final int undosLeft;
+  final int storedUndos;
   final bool canUndo;
+  final bool? hasUndoMove;
   final bool locked;
   final VoidCallback onHint;
   final VoidCallback onShuffle;
@@ -112,8 +116,18 @@ class GameActionRow extends StatelessWidget {
               child: _ActionChipButton(
                 icon: AppIcons.undo,
                 label: 'Undo',
-                count: undosLeft,
-                enabled: !locked && canUndo,
+                count: undosLeft > 0 ? undosLeft : storedUndos,
+                enabled:
+                    !locked &&
+                    (canUndo ||
+                        ((hasUndoMove ?? false) &&
+                            undosLeft == 0 &&
+                            storedUndos > 0)),
+                semanticsLabel: undosLeft > 0
+                    ? 'Undo last move, $undosLeft remaining'
+                    : (storedUndos > 0 && (hasUndoMove ?? false)
+                          ? 'Undo last move using 1 stored undo, $storedUndos in bag'
+                          : 'Undo unavailable'),
                 onTap: onUndo,
               ),
             ),
@@ -314,6 +328,7 @@ class _ActionChipButton extends StatelessWidget {
     required this.enabled,
     required this.onTap,
     this.showGetBadge = false,
+    this.semanticsLabel,
   });
 
   final IconData icon;
@@ -322,6 +337,7 @@ class _ActionChipButton extends StatelessWidget {
   final bool enabled;
   final VoidCallback onTap;
   final bool showGetBadge;
+  final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -331,7 +347,7 @@ class _ActionChipButton extends StatelessWidget {
     return Semantics(
       button: true,
       enabled: enabled,
-      label: '$label, $count remaining',
+      label: semanticsLabel ?? '$label, $count remaining',
       child: Material(
         color: Colors.transparent,
         child: InkWell(

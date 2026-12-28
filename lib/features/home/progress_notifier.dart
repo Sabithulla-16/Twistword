@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/storage/progress_repository.dart';
 import '../../core/storage/storage_models.dart';
 import '../../core/storage/storage_providers.dart';
+import '../gameplay/models/game_config.dart';
 
 /// Reactive Riverpod notifier for [PlayerProgress].
 class ProgressNotifier extends Notifier<PlayerProgress> {
@@ -39,7 +40,7 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
     required List<String> newWords,
     required String bestWord,
     required int bestWordScore,
-    int totalLevels = 75,
+    int totalLevels = GameConfig.totalLevels,
   }) async {
     final coins = await _repo.recordLevelCompletion(
       levelId: levelId,
@@ -89,6 +90,20 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
     );
     if (taken > 0) state = _repo.loadProgress();
     return taken;
+  }
+
+  Future<void> refundStoredPowerUps({
+    int hints = 0,
+    int shuffles = 0,
+    int undos = 0,
+  }) async {
+    if (hints <= 0 && shuffles <= 0 && undos <= 0) return;
+    await _repo.refundStoredPowerUps(
+      hints: hints,
+      shuffles: shuffles,
+      undos: undos,
+    );
+    state = _repo.loadProgress();
   }
 
   Future<bool> buyOrSelectTheme({

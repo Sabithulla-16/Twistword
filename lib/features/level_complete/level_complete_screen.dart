@@ -111,7 +111,7 @@ class _LevelCompleteScreenState extends ConsumerState<LevelCompleteScreen> {
         'Target: $targetScore pts & $wordCount words',
     };
     final isDailyMode = widget.isDaily || state.isDaily;
-    final hasNext = !isDailyMode && level.id < 75;
+    final hasNext = !isDailyMode && level.id < GameConfig.totalLevels;
     final now = ref.watch(clockProvider)();
     final nextCountdown = DailyNotifier.formatCountdown(
       DailyNotifier.timeUntilMidnight(now),
@@ -300,7 +300,7 @@ class _LevelCompleteScreenState extends ConsumerState<LevelCompleteScreen> {
                           const SizedBox(width: AppSpacing.sm),
                           Expanded(
                             child: Text(
-                              'All 75 levels complete! You mastered every twist.',
+                              'All ${GameConfig.totalLevels} levels complete! You mastered every twist.',
                               style: AppTextStyles.bodyMd.copyWith(
                                 color: c.onCompleted,
                                 fontWeight: FontWeight.w700,

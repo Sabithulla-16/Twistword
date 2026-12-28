@@ -55,7 +55,7 @@ class HomeScreen extends ConsumerWidget {
                         ClipRRect(
                           borderRadius: AppRadius.smAll,
                           child: Image.asset(
-                            'assets/images/home_logo.png',
+                            'assets/images/home_logo.webp',
                             width: 32,
                             height: 32,
                             fit: BoxFit.contain,
@@ -232,7 +232,7 @@ class HomeScreen extends ConsumerWidget {
                             ),
                           ),
                           Text(
-                            '${progress.wordCollection.length} words discovered · ${progress.stats.levelsCompleted} / 75 levels',
+                            '${progress.wordCollection.length} words discovered · ${progress.stats.levelsCompleted} / ${GameConfig.totalLevels} levels',
                             style: AppTextStyles.labelSm.copyWith(
                               color: c.muted,
                             ),

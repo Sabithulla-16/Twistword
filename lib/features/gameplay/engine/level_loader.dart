@@ -19,8 +19,8 @@ class ChapterInfo {
   final int startLevel;
   final int endLevel;
 
-  static const int totalLevels = 75;
-  static const int levelsPerChapter = 15;
+  static const int totalLevels = GameConfig.totalLevels;
+  static const int levelsPerChapter = GameConfig.levelsPerChapter;
 
   static bool isBossLevel(int levelId) => levelId % levelsPerChapter == 0;
 
@@ -30,36 +30,36 @@ class ChapterInfo {
       title: 'Chapter 1: Word Beginnings',
       description: 'Gentle starts, core words, and your first letter twists.',
       startLevel: 1,
-      endLevel: 15,
+      endLevel: 20,
     ),
     ChapterInfo(
       id: 2,
       title: 'Chapter 2: Twist Tinkerer',
       description:
           'Single rules with real bite and your first two-rule puzzles.',
-      startLevel: 16,
-      endLevel: 30,
+      startLevel: 21,
+      endLevel: 40,
     ),
     ChapterInfo(
       id: 3,
       title: 'Chapter 3: Rule Benders',
       description: 'Clever two-rule combinations and a three-rule boss test.',
-      startLevel: 31,
-      endLevel: 45,
+      startLevel: 41,
+      endLevel: 60,
     ),
     ChapterInfo(
       id: 4,
       title: 'Chapter 4: Mind Mazes',
       description: 'Positional constraints, length caps, and rightward paths.',
-      startLevel: 46,
-      endLevel: 60,
+      startLevel: 61,
+      endLevel: 80,
     ),
     ChapterInfo(
       id: 5,
       title: 'Chapter 5: Twist Masters',
       description: 'Double letters, edge starts, and three-rule master bosses.',
-      startLevel: 61,
-      endLevel: 75,
+      startLevel: 81,
+      endLevel: totalLevels,
     ),
   ];
 
@@ -67,7 +67,7 @@ class ChapterInfo {
       all.firstWhere((c) => c.id == chapter, orElse: () => all.first);
 }
 
-/// Parses and validates the 75-level JSON campaign.
+/// Parses and validates the campaign levels JSON.
 abstract final class LevelLoader {
   static List<LevelDef> parseAndValidate(String rawJson) {
     final decoded = jsonDecode(rawJson) as List<dynamic>;

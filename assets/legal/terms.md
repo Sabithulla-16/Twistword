@@ -22,7 +22,7 @@ You agree not to:
 
 ## 4. Optional Rewarded Ads and In-Game Items
 
-TwistWord is free to play and includes optional rewarded video ads provided by Google AdMob. Virtual items such as hints, stars, and in-game coins exist solely within the app, have **no real-world monetary value**, cannot be redeemed for cash or transferred, and may be reset if you clear app data or uninstall the app.
+TwistWord is free to play and includes optional rewarded video ads provided by Google AdMob. Virtual items such as hints, shuffles, undos, streak freezes, themes, stars, and in-game coins exist solely within the app, have **no real-world monetary value**, cannot be redeemed for cash or transferred, and may be reset if you clear app data or uninstall the app.
 
 ## 5. No Warranty
 

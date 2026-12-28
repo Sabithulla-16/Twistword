@@ -19,7 +19,7 @@ import '../gameplay/models/models.dart';
 import '../home/progress_notifier.dart';
 import '../rule_intro/rule_intro_modal.dart';
 
-/// Lazy sliver 75-level campaign selector grouped into 5 chapters,
+/// Lazy sliver campaign selector grouped into 5 chapters,
 /// matching Stitch `04_level_select_light/dark.html`.
 class LevelSelectScreen extends ConsumerStatefulWidget {
   const LevelSelectScreen({super.key});

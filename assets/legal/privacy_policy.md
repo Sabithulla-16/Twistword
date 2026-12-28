@@ -31,7 +31,7 @@ This local data never leaves your device. You can delete it at any time by using
 
 ## 3. Optional Rewarded Ads (Google AdMob)
 
-TwistWord includes **optional rewarded video ads** provided by **Google AdMob**. Watching an ad is never required to play; ads are only requested and shown when you explicitly choose to watch a short ad to refill hints after running out.
+TwistWord includes **optional rewarded video ads** provided by **Google AdMob**. Watching an ad is never required to play; ads are only requested and shown when you explicitly choose to watch a short ad to refill hints or shuffles after running out.
 
 When you use the rewarded-ad feature (while connected to the internet), Google AdMob and its advertising partners may collect and use certain device information to serve, personalize (where permitted), and measure ads, including:
 

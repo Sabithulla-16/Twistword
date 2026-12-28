@@ -159,35 +159,48 @@ class WordPreviewBar extends StatelessWidget {
             ),
           ),
           if (hasWord) ...[
-            IconButton(
-              onPressed: onClear,
-              tooltip: 'Clear selection',
-              visualDensity: VisualDensity.compact,
-              icon: Icon(Icons.close_rounded, color: c.muted, size: 20),
+            Semantics(
+              button: true,
+              label: 'Clear selected word $word',
+              child: IconButton(
+                onPressed: onClear,
+                tooltip: 'Clear selection',
+                visualDensity: VisualDensity.compact,
+                icon: Icon(Icons.close_rounded, color: c.muted, size: 20),
+              ),
             ),
           ],
           const SizedBox(width: AppSpacing.xs),
-          SizedBox(
-            height: 44,
-            child: ElevatedButton(
-              onPressed: submitEnabled ? onSubmit : null,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: submitEnabled ? c.primary : c.locked,
-                foregroundColor: submitEnabled ? c.onPrimary : c.onLocked,
-                disabledBackgroundColor: c.locked,
-                disabledForegroundColor: c.onLocked,
-                elevation: 0,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: AppRadius.fullAll,
+          Semantics(
+            button: true,
+            enabled: submitEnabled,
+            label: submitEnabled
+                ? 'Submit word $word for $potentialScore points'
+                : 'Submit word unavailable',
+            child: SizedBox(
+              height: 44,
+              child: ElevatedButton(
+                onPressed: submitEnabled ? onSubmit : null,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: submitEnabled ? c.primary : c.locked,
+                  foregroundColor: submitEnabled ? c.onPrimary : c.onLocked,
+                  disabledBackgroundColor: c.locked,
+                  disabledForegroundColor: c.onLocked,
+                  elevation: 0,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: AppRadius.fullAll,
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                  ),
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              ),
-              child: Text(
-                'Submit',
-                style: AppTextStyles.bodyMd.copyWith(
-                  fontFamily: AppTextStyles.displayFamily,
-                  fontWeight: FontWeight.w700,
-                  color: submitEnabled ? c.onPrimary : c.onLocked,
+                child: Text(
+                  'Submit',
+                  style: AppTextStyles.bodyMd.copyWith(
+                    fontFamily: AppTextStyles.displayFamily,
+                    fontWeight: FontWeight.w700,
+                    color: submitEnabled ? c.onPrimary : c.onLocked,
+                  ),
                 ),
               ),
             ),

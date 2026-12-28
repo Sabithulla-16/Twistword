@@ -12,6 +12,9 @@ import 'consent_service.dart';
 import 'network_status_service.dart';
 import 'rewarded_ad_service.dart';
 
+/// Which power-up a rewarded ad refills.
+enum RewardedRefillKind { hint, shuffle }
+
 /// Visual state for the Hint / Rewarded-Ad button.
 enum HintButtonVisualState {
   hasHints,
@@ -28,6 +31,7 @@ class HintAdState extends Equatable {
     this.visualState = HintButtonVisualState.hasHints,
     this.hintsLeft = GameConfig.freeHintsPerLevel,
     this.adRefillsUsed = 0,
+    this.shuffleAdRefillsUsed = 0,
     this.adShowing = false,
     this.justGrantedHints = false,
     this.showFirstTimeTooltip = false,
@@ -38,6 +42,7 @@ class HintAdState extends Equatable {
   final HintButtonVisualState visualState;
   final int hintsLeft;
   final int adRefillsUsed;
+  final int shuffleAdRefillsUsed;
   final bool adShowing;
   final bool justGrantedHints;
   final bool showFirstTimeTooltip;
@@ -50,10 +55,22 @@ class HintAdState extends Equatable {
         GameConfig.maxAdRefillsPerLevel,
       );
 
+  int get shuffleAdRefillsRemaining =>
+      (GameConfig.maxShuffleAdRefillsPerLevel - shuffleAdRefillsUsed).clamp(
+        0,
+        GameConfig.maxShuffleAdRefillsPerLevel,
+      );
+
+  int refillsRemainingFor(RewardedRefillKind kind) =>
+      kind == RewardedRefillKind.hint
+      ? adRefillsRemaining
+      : shuffleAdRefillsRemaining;
+
   HintAdState copyWith({
     HintButtonVisualState? visualState,
     int? hintsLeft,
     int? adRefillsUsed,
+    int? shuffleAdRefillsUsed,
     bool? adShowing,
     bool? justGrantedHints,
     bool? showFirstTimeTooltip,
@@ -65,6 +82,7 @@ class HintAdState extends Equatable {
       visualState: visualState ?? this.visualState,
       hintsLeft: hintsLeft ?? this.hintsLeft,
       adRefillsUsed: adRefillsUsed ?? this.adRefillsUsed,
+      shuffleAdRefillsUsed: shuffleAdRefillsUsed ?? this.shuffleAdRefillsUsed,
       adShowing: adShowing ?? this.adShowing,
       justGrantedHints: justGrantedHints ?? this.justGrantedHints,
       showFirstTimeTooltip: showFirstTimeTooltip ?? this.showFirstTimeTooltip,
@@ -80,6 +98,7 @@ class HintAdState extends Equatable {
     visualState,
     hintsLeft,
     adRefillsUsed,
+    shuffleAdRefillsUsed,
     adShowing,
     justGrantedHints,
     showFirstTimeTooltip,
@@ -90,7 +109,7 @@ class HintAdState extends Equatable {
 
 /// Manages UMP consent, non-blocking Mobile Ads SDK initialization, preloading,
 /// exponential backoff retries, connectivity-regained preloading, and the
-/// rewarded-ad hint button state machine.
+/// rewarded-ad refill state machine for both hints and shuffles.
 class HintAdController extends Notifier<HintAdState> {
   static const List<Duration> _retryDelays = [
     Duration(seconds: 5),
@@ -146,7 +165,11 @@ class HintAdController extends Notifier<HintAdState> {
   }
 
   /// Called whenever the Game Screen opens or engine hint/refill counts change.
-  void syncFromGame({required int hintsLeft, required int adRefillsUsed}) {
+  void syncFromGame({
+    required int hintsLeft,
+    required int adRefillsUsed,
+    int? shuffleAdRefillsUsed,
+  }) {
     final progress = ref.read(progressRepositoryProvider).loadProgress();
     final showTooltip =
         hintsLeft <= 0 &&
@@ -157,6 +180,7 @@ class HintAdController extends Notifier<HintAdState> {
     state = state.copyWith(
       hintsLeft: hintsLeft,
       adRefillsUsed: adRefillsUsed,
+      shuffleAdRefillsUsed: shuffleAdRefillsUsed ?? state.shuffleAdRefillsUsed,
       showFirstTimeTooltip: showTooltip,
     );
     _recomputeVisualState();
@@ -233,32 +257,42 @@ class HintAdController extends Notifier<HintAdState> {
       return;
     }
 
-    await handleAdRefillTap(onGrantAdRefill: onGrantAdRefill);
+    await handleAdRefillTap(
+      onGrantAdRefill: onGrantAdRefill,
+      kind: RewardedRefillKind.hint,
+    );
   }
 
-  /// Triggers the rewarded-ad refill flow directly (used for both Hints and
-  /// Shuffles).
+  /// Triggers the rewarded-ad refill flow directly for [kind] (hints or shuffles).
   Future<void> handleAdRefillTap({
     required Future<bool> Function() onGrantAdRefill,
+    RewardedRefillKind kind = RewardedRefillKind.hint,
   }) async {
     if (state.adShowing) return;
 
     final adService = ref.read(rewardedAdServiceProvider);
     final network = ref.read(networkStatusServiceProvider);
+    final noun = kind == RewardedRefillKind.hint ? 'hint' : 'shuffle';
+    final plural = kind == RewardedRefillKind.hint ? 'hints' : 'shuffles';
+    final titleNoun = kind == RewardedRefillKind.hint ? 'Hint' : 'Shuffle';
 
     if (adService.isAdsDisabled) {
       state = state.copyWith(
-        visualState: HintButtonVisualState.adsDisabled,
-        feedbackMessage: 'Hint refills are unavailable right now.',
+        visualState: kind == RewardedRefillKind.hint
+            ? HintButtonVisualState.adsDisabled
+            : state.visualState,
+        feedbackMessage: '$titleNoun refills are unavailable right now.',
         feedbackIsSnackbar: true,
       );
       return;
     }
 
-    if (state.adRefillsRemaining <= 0) {
+    if (state.refillsRemainingFor(kind) <= 0) {
       state = state.copyWith(
-        visualState: HintButtonVisualState.refillCapReached,
-        feedbackMessage: "You've used all hint refills for this level.",
+        visualState: kind == RewardedRefillKind.hint
+            ? HintButtonVisualState.refillCapReached
+            : state.visualState,
+        feedbackMessage: "You've used all $noun refills for this level.",
         feedbackIsSnackbar: true,
       );
       return;
@@ -267,22 +301,26 @@ class HintAdController extends Notifier<HintAdState> {
     final online = await network.checkOnline();
     if (!online) {
       state = state.copyWith(
-        visualState: HintButtonVisualState.offline,
+        visualState: kind == RewardedRefillKind.hint
+            ? HintButtonVisualState.offline
+            : state.visualState,
         feedbackMessage:
-            'No internet connection. Connect to watch a short ad for more hints.',
+            'No internet connection. Connect to watch a short ad for more $plural.',
         feedbackIsSnackbar: true,
       );
       return;
     }
 
     if (adService.isReady) {
-      await _presentRewardedAd(onGrantAdRefill: onGrantAdRefill);
+      await _presentRewardedAd(onGrantAdRefill: onGrantAdRefill, kind: kind);
       return;
     }
 
     // Either currently loading or previous load failed: show spinner & wait up to 8s.
     state = state.copyWith(
-      visualState: HintButtonVisualState.adLoading,
+      visualState: kind == RewardedRefillKind.hint
+          ? HintButtonVisualState.adLoading
+          : state.visualState,
       feedbackMessage: 'Loading ad...',
       feedbackIsSnackbar: false,
     );
@@ -299,7 +337,7 @@ class HintAdController extends Notifier<HintAdState> {
     }
 
     _lastLoadFailed = false;
-    await _presentRewardedAd(onGrantAdRefill: onGrantAdRefill);
+    await _presentRewardedAd(onGrantAdRefill: onGrantAdRefill, kind: kind);
   }
 
   Future<bool> _loadWithTimeout() async {
@@ -325,10 +363,16 @@ class HintAdController extends Notifier<HintAdState> {
 
   Future<void> _presentRewardedAd({
     required Future<bool> Function() onGrantAdRefill,
+    required RewardedRefillKind kind,
   }) async {
     final adService = ref.read(rewardedAdServiceProvider);
     final audio = ref.read(audioServiceProvider);
     final tts = ref.read(ttsServiceProvider);
+    final plural = kind == RewardedRefillKind.hint ? 'hints' : 'shuffles';
+    final titleNoun = kind == RewardedRefillKind.hint ? 'Hint' : 'Shuffle';
+    final amount = kind == RewardedRefillKind.hint
+        ? GameConfig.hintsPerRewardedAd
+        : GameConfig.shufflesPerRewardedAd;
 
     state = state.copyWith(adShowing: true, clearFeedback: true);
     await tts.stop();
@@ -352,17 +396,19 @@ class HintAdController extends Notifier<HintAdState> {
           await ref.read(progressRepositoryProvider).recordAdWatched();
           _grantedAnimTimer?.cancel();
           state = state.copyWith(
-            justGrantedHints: true,
-            feedbackMessage: '+${GameConfig.hintsPerRewardedAd} hints',
-            feedbackIsSnackbar: false,
+            justGrantedHints: kind == RewardedRefillKind.hint,
+            feedbackMessage: '+$amount $plural',
+            feedbackIsSnackbar: kind != RewardedRefillKind.hint,
           );
-          _grantedAnimTimer = Timer(const Duration(milliseconds: 1800), () {
-            state = state.copyWith(justGrantedHints: false);
-          });
+          if (kind == RewardedRefillKind.hint) {
+            _grantedAnimTimer = Timer(const Duration(milliseconds: 1800), () {
+              state = state.copyWith(justGrantedHints: false);
+            });
+          }
         }
       case RewardedAdOutcome.dismissedEarly:
         state = state.copyWith(
-          feedbackMessage: 'Watch the full ad to earn hints.',
+          feedbackMessage: 'Watch the full ad to earn $plural.',
           feedbackIsSnackbar: true,
         );
       case RewardedAdOutcome.notReady:
@@ -374,7 +420,7 @@ class HintAdController extends Notifier<HintAdState> {
         );
       case RewardedAdOutcome.adsDisabled:
         state = state.copyWith(
-          feedbackMessage: 'Hint refills are unavailable right now.',
+          feedbackMessage: '$titleNoun refills are unavailable right now.',
           feedbackIsSnackbar: true,
         );
     }
@@ -395,7 +441,8 @@ class HintAdController extends Notifier<HintAdState> {
     _autoRetryAttempts = 0;
     _lastLoadFailed = false;
     _recomputeVisualState();
-    if (state.hintsLeft <= 0 && state.adRefillsRemaining > 0) {
+    if ((state.hintsLeft <= 0 && state.adRefillsRemaining > 0) ||
+        state.shuffleAdRefillsRemaining > 0) {
       unawaited(ensurePreloaded());
     }
   }

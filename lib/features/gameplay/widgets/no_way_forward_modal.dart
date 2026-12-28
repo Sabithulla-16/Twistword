@@ -14,6 +14,8 @@ class NoWayForwardModal extends StatelessWidget {
     super.key,
     required this.canUndo,
     required this.undosLeft,
+    this.storedUndos = 0,
+    this.hasUndoMove = true,
     required this.onUndo,
     required this.onRestart,
     required this.onLevelSelect,
@@ -22,6 +24,8 @@ class NoWayForwardModal extends StatelessWidget {
 
   final bool canUndo;
   final int undosLeft;
+  final int storedUndos;
+  final bool hasUndoMove;
   final VoidCallback onUndo;
   final VoidCallback onRestart;
   final VoidCallback onLevelSelect;
@@ -57,9 +61,11 @@ class NoWayForwardModal extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.lg),
-          if (canUndo) ...[
+          if (hasUndoMove && (canUndo || storedUndos > 0)) ...[
             PrimaryButton(
-              label: 'Undo Last Move ($undosLeft left)',
+              label: canUndo
+                  ? 'Undo Last Move ($undosLeft left)'
+                  : 'Undo Last Move (Use 1 of $storedUndos Stored)',
               icon: Icons.undo_rounded,
               onPressed: onUndo,
             ),

@@ -11,7 +11,8 @@ abstract interface class DailyRepository {
   Future<void> clearActiveDailyGame();
 
   /// Syncs local clock against `maxDateSeen`, discards stale unfinished saves,
-  /// and resets broken streaks on missed days.
+  /// consumes Streak Freezes for missed days if sufficient, or resets broken
+  /// streaks while keeping freezes when insufficient.
   Future<({DailyProgress daily, String effectiveDateKey, bool clockRollback})>
   syncClock(DateTime now);
 
@@ -57,11 +58,64 @@ class PrefsDailyRepository implements DailyRepository {
   @override
   Future<void> clearActiveDailyGame() => _store.clearActiveDailySave();
 
+  /// Evaluates missed days between the last completed/covered date and
+  /// [effectiveKey] (up to yesterday). Each missed day costs 1 streak freeze.
+  /// If freezes are insufficient for ALL missed days, the streak resets and
+  /// freezes remain untouched. Never charges twice for the same day.
+  ({DailyProgress daily, PlayerProgress progress, bool changed})
+  _applyStreakFreezes({
+    required DailyProgress daily,
+    required PlayerProgress progress,
+    required String effectiveKey,
+  }) {
+    final last = daily.lastCompletedDate;
+    if (last == null || daily.currentStreak <= 0) {
+      return (daily: daily, progress: progress, changed: false);
+    }
+
+    final covered = daily.streakCoveredThroughDate;
+    final anchor = (covered != null && covered.compareTo(last) > 0)
+        ? covered
+        : last;
+    final yesterdayKey = DailyPuzzleGenerator.addDays(effectiveKey, -1);
+    final missedDays = DailyPuzzleGenerator.calendarDaysBetween(
+      anchor,
+      yesterdayKey,
+    );
+
+    if (missedDays <= 0) {
+      return (daily: daily, progress: progress, changed: false);
+    }
+
+    if (progress.streakFreezes >= missedDays) {
+      // Enough freezes to cover every missed day: consume & keep streak.
+      return (
+        daily: daily.copyWith(streakCoveredThroughDate: yesterdayKey),
+        progress: progress.copyWith(
+          streakFreezes: progress.streakFreezes - missedDays,
+        ),
+        changed: true,
+      );
+    }
+
+    // Not enough freezes for all missed days: reset streak, keep freezes.
+    return (
+      daily: daily.copyWith(
+        currentStreak: 0,
+        streakEndedNotice: true,
+        clearStreakCoveredThroughDate: true,
+      ),
+      progress: progress,
+      changed: true,
+    );
+  }
+
   @override
   Future<({DailyProgress daily, String effectiveDateKey, bool clockRollback})>
   syncClock(DateTime now) async {
     final data = _store.readData();
     var daily = data.daily;
+    var progress = data.progress;
     final todayKey = DailyPuzzleGenerator.dateKeyFor(now);
 
     final maxSeen = daily.maxDateSeen;
@@ -80,21 +134,22 @@ class PrefsDailyRepository implements DailyRepository {
       await _store.clearActiveDailySave();
     }
 
-    // Check missed-day streak reset.
-    final last = daily.lastCompletedDate;
-    if (last != null && daily.currentStreak > 0) {
-      final effectiveDate = DateTime.parse(effectiveKey);
-      final yesterdayKey = DailyPuzzleGenerator.dateKeyFor(
-        effectiveDate.subtract(const Duration(days: 1)),
+    // Evaluate missed days & apply streak freezes (skipped during rollback).
+    if (!clockRollback) {
+      final freezeRes = _applyStreakFreezes(
+        daily: daily,
+        progress: progress,
+        effectiveKey: effectiveKey,
       );
-      if (last != effectiveKey && last != yesterdayKey) {
-        daily = daily.copyWith(currentStreak: 0, streakEndedNotice: true);
+      if (freezeRes.changed) {
+        daily = freezeRes.daily;
+        progress = freezeRes.progress;
         changed = true;
       }
     }
 
     if (changed) {
-      await _store.writeData(data.copyWith(daily: daily));
+      await _store.writeData(data.copyWith(daily: daily, progress: progress));
     }
 
     return (
@@ -118,6 +173,7 @@ class PrefsDailyRepository implements DailyRepository {
   }) async {
     final data = _store.readData();
     var daily = data.daily;
+    var progress = data.progress;
     final todayKey = DailyPuzzleGenerator.dateKeyFor(now);
     final clockRollback =
         daily.maxDateSeen != null && todayKey.compareTo(daily.maxDateSeen!) < 0;
@@ -130,13 +186,25 @@ class PrefsDailyRepository implements DailyRepository {
       return (daily: daily, coinsAwarded: 0, newStreak: daily.currentStreak);
     }
 
-    final completedDate = DateTime.parse(dateKey);
-    final yesterdayKey = DailyPuzzleGenerator.dateKeyFor(
-      completedDate.subtract(const Duration(days: 1)),
+    // Apply any uncharged missed-day freezes before incrementing the streak
+    // (safe & idempotent even if syncClock() already ran today).
+    final freezeRes = _applyStreakFreezes(
+      daily: daily,
+      progress: progress,
+      effectiveKey: dateKey,
     );
-    final newStreak = daily.lastCompletedDate == yesterdayKey
-        ? daily.currentStreak + 1
-        : 1;
+    daily = freezeRes.daily;
+    progress = freezeRes.progress;
+
+    final yesterdayKey = DailyPuzzleGenerator.addDays(dateKey, -1);
+    final last = daily.lastCompletedDate;
+    final covered = daily.streakCoveredThroughDate;
+    final anchor =
+        (last != null && covered != null && covered.compareTo(last) > 0)
+        ? covered
+        : last;
+    final continuesStreak = daily.currentStreak > 0 && anchor == yesterdayKey;
+    final newStreak = continuesStreak ? daily.currentStreak + 1 : 1;
     final bestStreak = newStreak > daily.bestStreak
         ? newStreak
         : daily.bestStreak;
@@ -160,6 +228,7 @@ class PrefsDailyRepository implements DailyRepository {
       totalCompleted: daily.totalCompleted + 1,
       bestScore: score > daily.bestScore ? score : daily.bestScore,
       lastCompletedDate: dateKey,
+      clearStreakCoveredThroughDate: true,
       maxDateSeen:
           (daily.maxDateSeen == null ||
               dateKey.compareTo(daily.maxDateSeen!) > 0)
@@ -169,7 +238,6 @@ class PrefsDailyRepository implements DailyRepository {
     );
 
     // Award coins and record discovered words in PlayerProgress (never alter totalStars).
-    var progress = data.progress;
     final collectionSet = LinkedHashSetWrapper.merge(
       progress.wordCollection,
       newWords,

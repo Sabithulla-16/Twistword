@@ -7,18 +7,21 @@ import 'package:twistword/features/gameplay/engine/rules.dart';
 
 void main() {
   test(
-    'All 75 levels in assets/levels/levels.json parse, are satisfiable, and introduce rules solo first',
+    'All ${ChapterInfo.totalLevels} levels in assets/levels/levels.json parse, are satisfiable, and introduce rules solo first',
     () async {
       final dictRaw = await File('assets/dictionary/words.txt').readAsString();
       final dict = Dictionary.fromWordList(dictRaw);
       final raw = await File('assets/levels/levels.json').readAsString();
       final levels = LevelLoader.parseAndValidate(raw);
 
-      expect(levels.length, 75);
+      expect(levels.length, ChapterInfo.totalLevels);
       expect(levels.first.id, 1);
-      expect(levels.last.id, 75);
+      expect(levels.last.id, ChapterInfo.totalLevels);
       for (var ch = 1; ch <= 5; ch++) {
-        expect(levels.where((l) => l.chapter == ch).length, 15);
+        expect(
+          levels.where((l) => l.chapter == ch).length,
+          ChapterInfo.levelsPerChapter,
+        );
       }
 
       final seenKeys = <String>{};

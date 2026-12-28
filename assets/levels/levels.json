@@ -286,6 +286,124 @@
   },
   {
     "id": 16,
+    "chapter": 1,
+    "rules": [
+      {
+        "id": "must_contain",
+        "params": {
+          "letter": "E"
+        }
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 3,
+      "minLength": 3
+    },
+    "maxMoves": 7,
+    "seed": 127704,
+    "gridSize": 6,
+    "introRuleId": "must_contain"
+  },
+  {
+    "id": 17,
+    "chapter": 1,
+    "rules": [
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "O"
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 115
+    },
+    "maxMoves": 8,
+    "seed": 135623,
+    "gridSize": 6,
+    "introRuleId": "no_letter"
+  },
+  {
+    "id": 18,
+    "chapter": 1,
+    "rules": [
+      {
+        "id": "min_length",
+        "params": {
+          "n": 4
+        }
+      },
+      {
+        "id": "must_contain",
+        "params": {
+          "letter": "R"
+        }
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 3,
+      "minLength": 4
+    },
+    "maxMoves": 7,
+    "seed": 143542,
+    "gridSize": 6
+  },
+  {
+    "id": 19,
+    "chapter": 1,
+    "rules": [
+      {
+        "id": "min_vowels",
+        "params": {
+          "n": 2
+        }
+      },
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "E"
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 125
+    },
+    "maxMoves": 8,
+    "seed": 151461,
+    "gridSize": 6
+  },
+  {
+    "id": 20,
+    "chapter": 1,
+    "rules": [
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "A"
+        }
+      },
+      {
+        "id": "min_length",
+        "params": {
+          "n": 4
+        }
+      }
+    ],
+    "goal": {
+      "type": "combined",
+      "targetScore": 145,
+      "wordCount": 4
+    },
+    "maxMoves": 8,
+    "seed": 159380,
+    "gridSize": 6
+  },
+  {
+    "id": 21,
     "chapter": 2,
     "rules": [
       {
@@ -301,12 +419,12 @@
       "minLength": 4
     },
     "maxMoves": 7,
-    "seed": 127704,
+    "seed": 167299,
     "gridSize": 6,
     "introRuleId": "exact_length"
   },
   {
-    "id": 17,
+    "id": 22,
     "chapter": 2,
     "rules": [
       {
@@ -321,11 +439,11 @@
       "target": 110
     },
     "maxMoves": 8,
-    "seed": 135623,
+    "seed": 175218,
     "gridSize": 6
   },
   {
-    "id": 18,
+    "id": 23,
     "chapter": 2,
     "rules": [
       {
@@ -338,12 +456,12 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 143542,
+    "seed": 183137,
     "gridSize": 6,
     "introRuleId": "no_diagonal"
   },
   {
-    "id": 19,
+    "id": 24,
     "chapter": 2,
     "rules": [
       {
@@ -355,11 +473,11 @@
       "target": 130
     },
     "maxMoves": 8,
-    "seed": 151461,
+    "seed": 191056,
     "gridSize": 6
   },
   {
-    "id": 20,
+    "id": 25,
     "chapter": 2,
     "rules": [
       {
@@ -372,12 +490,12 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 159380,
+    "seed": 198975,
     "gridSize": 6,
     "introRuleId": "downward_only"
   },
   {
-    "id": 21,
+    "id": 26,
     "chapter": 2,
     "rules": [
       {
@@ -389,11 +507,11 @@
       "target": 130
     },
     "maxMoves": 8,
-    "seed": 167299,
+    "seed": 206894,
     "gridSize": 6
   },
   {
-    "id": 22,
+    "id": 27,
     "chapter": 2,
     "rules": [
       {
@@ -409,12 +527,12 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 175218,
+    "seed": 214813,
     "gridSize": 6,
     "introRuleId": "no_letter"
   },
   {
-    "id": 23,
+    "id": 28,
     "chapter": 2,
     "rules": [
       {
@@ -430,12 +548,12 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 183137,
+    "seed": 222732,
     "gridSize": 6,
     "introRuleId": "must_contain"
   },
   {
-    "id": 24,
+    "id": 29,
     "chapter": 2,
     "rules": [
       {
@@ -451,12 +569,12 @@
       "minLength": 5
     },
     "maxMoves": 7,
-    "seed": 191056,
+    "seed": 230651,
     "gridSize": 6,
     "introRuleId": "exact_length"
   },
   {
-    "id": 25,
+    "id": 30,
     "chapter": 2,
     "rules": [
       {
@@ -474,11 +592,11 @@
       "target": 140
     },
     "maxMoves": 8,
-    "seed": 198975,
+    "seed": 238570,
     "gridSize": 6
   },
   {
-    "id": 26,
+    "id": 31,
     "chapter": 2,
     "rules": [
       {
@@ -500,11 +618,11 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 206894,
+    "seed": 246489,
     "gridSize": 6
   },
   {
-    "id": 27,
+    "id": 32,
     "chapter": 2,
     "rules": [
       {
@@ -523,11 +641,11 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 214813,
+    "seed": 254408,
     "gridSize": 6
   },
   {
-    "id": 28,
+    "id": 33,
     "chapter": 2,
     "rules": [
       {
@@ -548,11 +666,11 @@
       "target": 150
     },
     "maxMoves": 8,
-    "seed": 222732,
+    "seed": 262327,
     "gridSize": 6
   },
   {
-    "id": 29,
+    "id": 34,
     "chapter": 2,
     "rules": [
       {
@@ -574,11 +692,11 @@
       "wordCount": 4
     },
     "maxMoves": 8,
-    "seed": 230651,
+    "seed": 270246,
     "gridSize": 6
   },
   {
-    "id": 30,
+    "id": 35,
     "chapter": 2,
     "rules": [
       {
@@ -597,11 +715,130 @@
       "wordCount": 5
     },
     "maxMoves": 9,
-    "seed": 238570,
+    "seed": 278165,
     "gridSize": 6
   },
   {
-    "id": 31,
+    "id": 36,
+    "chapter": 2,
+    "rules": [
+      {
+        "id": "downward_only"
+      },
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "A"
+        }
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 4,
+      "minLength": 3
+    },
+    "maxMoves": 7,
+    "seed": 286084,
+    "gridSize": 6
+  },
+  {
+    "id": 37,
+    "chapter": 2,
+    "rules": [
+      {
+        "id": "exact_length",
+        "params": {
+          "n": 4
+        }
+      },
+      {
+        "id": "must_contain",
+        "params": {
+          "letter": "E"
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 120
+    },
+    "maxMoves": 8,
+    "seed": 294003,
+    "gridSize": 6
+  },
+  {
+    "id": 38,
+    "chapter": 2,
+    "rules": [
+      {
+        "id": "no_diagonal"
+      },
+      {
+        "id": "must_contain",
+        "params": {
+          "letter": "R"
+        }
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 4,
+      "minLength": 3
+    },
+    "maxMoves": 7,
+    "seed": 301922,
+    "gridSize": 6
+  },
+  {
+    "id": 39,
+    "chapter": 2,
+    "rules": [
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "T"
+        }
+      },
+      {
+        "id": "min_length",
+        "params": {
+          "n": 4
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 145
+    },
+    "maxMoves": 8,
+    "seed": 309841,
+    "gridSize": 6
+  },
+  {
+    "id": 40,
+    "chapter": 2,
+    "rules": [
+      {
+        "id": "downward_only"
+      },
+      {
+        "id": "min_vowels",
+        "params": {
+          "n": 2
+        }
+      }
+    ],
+    "goal": {
+      "type": "combined",
+      "targetScore": 160,
+      "wordCount": 5
+    },
+    "maxMoves": 9,
+    "seed": 317760,
+    "gridSize": 6
+  },
+  {
+    "id": 41,
     "chapter": 3,
     "rules": [
       {
@@ -617,12 +854,12 @@
       "minLength": 3
     },
     "maxMoves": 8,
-    "seed": 246489,
+    "seed": 325679,
     "gridSize": 6,
     "introRuleId": "must_contain"
   },
   {
-    "id": 32,
+    "id": 42,
     "chapter": 3,
     "rules": [
       {
@@ -638,12 +875,12 @@
       "minLength": 3
     },
     "maxMoves": 8,
-    "seed": 254408,
+    "seed": 333598,
     "gridSize": 6,
     "introRuleId": "no_letter"
   },
   {
-    "id": 33,
+    "id": 43,
     "chapter": 3,
     "rules": [
       {
@@ -661,11 +898,11 @@
       "target": 160
     },
     "maxMoves": 8,
-    "seed": 262327,
+    "seed": 341517,
     "gridSize": 6
   },
   {
-    "id": 34,
+    "id": 44,
     "chapter": 3,
     "rules": [
       {
@@ -687,11 +924,11 @@
       "minLength": 4
     },
     "maxMoves": 8,
-    "seed": 270246,
+    "seed": 349436,
     "gridSize": 6
   },
   {
-    "id": 35,
+    "id": 45,
     "chapter": 3,
     "rules": [
       {
@@ -709,11 +946,11 @@
       "target": 150
     },
     "maxMoves": 8,
-    "seed": 278165,
+    "seed": 357355,
     "gridSize": 6
   },
   {
-    "id": 36,
+    "id": 46,
     "chapter": 3,
     "rules": [
       {
@@ -735,11 +972,11 @@
       "minLength": 4
     },
     "maxMoves": 8,
-    "seed": 286084,
+    "seed": 365274,
     "gridSize": 6
   },
   {
-    "id": 37,
+    "id": 47,
     "chapter": 3,
     "rules": [
       {
@@ -758,11 +995,11 @@
       "wordCount": 5
     },
     "maxMoves": 8,
-    "seed": 294003,
+    "seed": 373193,
     "gridSize": 6
   },
   {
-    "id": 38,
+    "id": 48,
     "chapter": 3,
     "rules": [
       {
@@ -784,11 +1021,11 @@
       "minLength": 5
     },
     "maxMoves": 7,
-    "seed": 301922,
+    "seed": 381112,
     "gridSize": 6
   },
   {
-    "id": 39,
+    "id": 49,
     "chapter": 3,
     "rules": [
       {
@@ -803,11 +1040,11 @@
       "target": 150
     },
     "maxMoves": 8,
-    "seed": 309841,
+    "seed": 389031,
     "gridSize": 6
   },
   {
-    "id": 40,
+    "id": 50,
     "chapter": 3,
     "rules": [
       {
@@ -829,11 +1066,11 @@
       "minLength": 3
     },
     "maxMoves": 8,
-    "seed": 317760,
+    "seed": 396950,
     "gridSize": 6
   },
   {
-    "id": 41,
+    "id": 51,
     "chapter": 3,
     "rules": [
       {
@@ -855,11 +1092,11 @@
       "minLength": 5
     },
     "maxMoves": 7,
-    "seed": 325679,
+    "seed": 404869,
     "gridSize": 6
   },
   {
-    "id": 42,
+    "id": 52,
     "chapter": 3,
     "rules": [
       {
@@ -878,11 +1115,11 @@
       "wordCount": 5
     },
     "maxMoves": 8,
-    "seed": 333598,
+    "seed": 412788,
     "gridSize": 6
   },
   {
-    "id": 43,
+    "id": 53,
     "chapter": 3,
     "rules": [
       {
@@ -901,11 +1138,11 @@
       "minLength": 4
     },
     "maxMoves": 8,
-    "seed": 341517,
+    "seed": 420707,
     "gridSize": 6
   },
   {
-    "id": 44,
+    "id": 54,
     "chapter": 3,
     "rules": [
       {
@@ -926,11 +1163,11 @@
       "target": 180
     },
     "maxMoves": 8,
-    "seed": 349436,
+    "seed": 428626,
     "gridSize": 6
   },
   {
-    "id": 45,
+    "id": 55,
     "chapter": 3,
     "rules": [
       {
@@ -955,11 +1192,137 @@
       "wordCount": 5
     },
     "maxMoves": 9,
-    "seed": 357355,
+    "seed": 436545,
     "gridSize": 6
   },
   {
-    "id": 46,
+    "id": 56,
+    "chapter": 3,
+    "rules": [
+      {
+        "id": "exact_length",
+        "params": {
+          "n": 4
+        }
+      },
+      {
+        "id": "no_diagonal"
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 5,
+      "minLength": 4
+    },
+    "maxMoves": 8,
+    "seed": 444464,
+    "gridSize": 6
+  },
+  {
+    "id": 57,
+    "chapter": 3,
+    "rules": [
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "S"
+        }
+      },
+      {
+        "id": "min_vowels",
+        "params": {
+          "n": 2
+        }
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 165
+    },
+    "maxMoves": 8,
+    "seed": 452383,
+    "gridSize": 6
+  },
+  {
+    "id": 58,
+    "chapter": 3,
+    "rules": [
+      {
+        "id": "downward_only"
+      },
+      {
+        "id": "must_contain",
+        "params": {
+          "letter": "S"
+        }
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 5,
+      "minLength": 3
+    },
+    "maxMoves": 8,
+    "seed": 460302,
+    "gridSize": 6
+  },
+  {
+    "id": 59,
+    "chapter": 3,
+    "rules": [
+      {
+        "id": "min_length",
+        "params": {
+          "n": 4
+        }
+      },
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "A"
+        }
+      }
+    ],
+    "goal": {
+      "type": "combined",
+      "targetScore": 170,
+      "wordCount": 5
+    },
+    "maxMoves": 8,
+    "seed": 468221,
+    "gridSize": 6
+  },
+  {
+    "id": 60,
+    "chapter": 3,
+    "rules": [
+      {
+        "id": "no_diagonal"
+      },
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "T"
+        }
+      },
+      {
+        "id": "min_vowels",
+        "params": {
+          "n": 2
+        }
+      }
+    ],
+    "goal": {
+      "type": "combined",
+      "targetScore": 185,
+      "wordCount": 5
+    },
+    "maxMoves": 9,
+    "seed": 476140,
+    "gridSize": 6
+  },
+  {
+    "id": 61,
     "chapter": 4,
     "rules": [
       {
@@ -975,12 +1338,12 @@
       "minLength": 3
     },
     "maxMoves": 6,
-    "seed": 365274,
+    "seed": 484059,
     "gridSize": 6,
     "introRuleId": "starts_with"
   },
   {
-    "id": 47,
+    "id": 62,
     "chapter": 4,
     "rules": [
       {
@@ -996,12 +1359,12 @@
       "minLength": 3
     },
     "maxMoves": 6,
-    "seed": 373193,
+    "seed": 491978,
     "gridSize": 6,
     "introRuleId": "ends_with"
   },
   {
-    "id": 48,
+    "id": 63,
     "chapter": 4,
     "rules": [
       {
@@ -1017,12 +1380,12 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 381112,
+    "seed": 499897,
     "gridSize": 6,
     "introRuleId": "max_length"
   },
   {
-    "id": 49,
+    "id": 64,
     "chapter": 4,
     "rules": [
       {
@@ -1035,12 +1398,12 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 389031,
+    "seed": 507816,
     "gridSize": 6,
     "introRuleId": "no_repeat_letters"
   },
   {
-    "id": 50,
+    "id": 65,
     "chapter": 4,
     "rules": [
       {
@@ -1053,12 +1416,12 @@
       "minLength": 3
     },
     "maxMoves": 6,
-    "seed": 396950,
+    "seed": 515735,
     "gridSize": 6,
     "introRuleId": "rightward_only"
   },
   {
-    "id": 51,
+    "id": 66,
     "chapter": 4,
     "rules": [
       {
@@ -1074,12 +1437,12 @@
       "minLength": 3
     },
     "maxMoves": 6,
-    "seed": 404869,
+    "seed": 523654,
     "gridSize": 6,
     "introRuleId": "max_vowels"
   },
   {
-    "id": 52,
+    "id": 67,
     "chapter": 4,
     "rules": [
       {
@@ -1100,11 +1463,11 @@
       "target": 150
     },
     "maxMoves": 8,
-    "seed": 412788,
+    "seed": 531573,
     "gridSize": 6
   },
   {
-    "id": 53,
+    "id": 68,
     "chapter": 4,
     "rules": [
       {
@@ -1123,11 +1486,11 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 420707,
+    "seed": 539492,
     "gridSize": 6
   },
   {
-    "id": 54,
+    "id": 69,
     "chapter": 4,
     "rules": [
       {
@@ -1149,11 +1512,11 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 428626,
+    "seed": 547411,
     "gridSize": 6
   },
   {
-    "id": 55,
+    "id": 70,
     "chapter": 4,
     "rules": [
       {
@@ -1172,11 +1535,11 @@
       "wordCount": 5
     },
     "maxMoves": 8,
-    "seed": 436545,
+    "seed": 555330,
     "gridSize": 6
   },
   {
-    "id": 56,
+    "id": 71,
     "chapter": 4,
     "rules": [
       {
@@ -1195,11 +1558,11 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 444464,
+    "seed": 563249,
     "gridSize": 6
   },
   {
-    "id": 57,
+    "id": 72,
     "chapter": 4,
     "rules": [
       {
@@ -1218,11 +1581,11 @@
       "minLength": 3
     },
     "maxMoves": 6,
-    "seed": 452383,
+    "seed": 571168,
     "gridSize": 6
   },
   {
-    "id": 58,
+    "id": 73,
     "chapter": 4,
     "rules": [
       {
@@ -1240,11 +1603,11 @@
       "target": 170
     },
     "maxMoves": 8,
-    "seed": 460302,
+    "seed": 579087,
     "gridSize": 6
   },
   {
-    "id": 59,
+    "id": 74,
     "chapter": 4,
     "rules": [
       {
@@ -1263,11 +1626,11 @@
       "wordCount": 5
     },
     "maxMoves": 8,
-    "seed": 468221,
+    "seed": 587006,
     "gridSize": 6
   },
   {
-    "id": 60,
+    "id": 75,
     "chapter": 4,
     "rules": [
       {
@@ -1292,11 +1655,127 @@
       "wordCount": 5
     },
     "maxMoves": 8,
-    "seed": 476140,
+    "seed": 594925,
     "gridSize": 6
   },
   {
-    "id": 61,
+    "id": 76,
+    "chapter": 4,
+    "rules": [
+      {
+        "id": "starts_with",
+        "params": {
+          "letter": "C"
+        }
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 4,
+      "minLength": 3
+    },
+    "maxMoves": 6,
+    "seed": 602844,
+    "gridSize": 6,
+    "introRuleId": "starts_with"
+  },
+  {
+    "id": 77,
+    "chapter": 4,
+    "rules": [
+      {
+        "id": "ends_with",
+        "params": {
+          "letter": "S"
+        }
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 5,
+      "minLength": 3
+    },
+    "maxMoves": 7,
+    "seed": 610763,
+    "gridSize": 6,
+    "introRuleId": "ends_with"
+  },
+  {
+    "id": 78,
+    "chapter": 4,
+    "rules": [
+      {
+        "id": "rightward_only"
+      },
+      {
+        "id": "no_repeat_letters"
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 165
+    },
+    "maxMoves": 8,
+    "seed": 618682,
+    "gridSize": 6
+  },
+  {
+    "id": 79,
+    "chapter": 4,
+    "rules": [
+      {
+        "id": "max_vowels",
+        "params": {
+          "n": 1
+        }
+      },
+      {
+        "id": "min_length",
+        "params": {
+          "n": 4
+        }
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 4,
+      "minLength": 4
+    },
+    "maxMoves": 7,
+    "seed": 626601,
+    "gridSize": 6
+  },
+  {
+    "id": 80,
+    "chapter": 4,
+    "rules": [
+      {
+        "id": "starts_with",
+        "params": {
+          "letter": "S"
+        }
+      },
+      {
+        "id": "no_diagonal"
+      },
+      {
+        "id": "min_length",
+        "params": {
+          "n": 4
+        }
+      }
+    ],
+    "goal": {
+      "type": "combined",
+      "targetScore": 185,
+      "wordCount": 5
+    },
+    "maxMoves": 9,
+    "seed": 634520,
+    "gridSize": 6
+  },
+  {
+    "id": 81,
     "chapter": 5,
     "rules": [
       {
@@ -1309,12 +1788,12 @@
       "minLength": 3
     },
     "maxMoves": 6,
-    "seed": 484059,
+    "seed": 642439,
     "gridSize": 6,
     "introRuleId": "double_letter"
   },
   {
-    "id": 62,
+    "id": 82,
     "chapter": 5,
     "rules": [
       {
@@ -1327,12 +1806,12 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 491978,
+    "seed": 650358,
     "gridSize": 6,
     "introRuleId": "start_on_edge"
   },
   {
-    "id": 63,
+    "id": 83,
     "chapter": 5,
     "rules": [
       {
@@ -1350,11 +1829,11 @@
       "target": 160
     },
     "maxMoves": 8,
-    "seed": 499897,
+    "seed": 658277,
     "gridSize": 6
   },
   {
-    "id": 64,
+    "id": 84,
     "chapter": 5,
     "rules": [
       {
@@ -1370,11 +1849,11 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 507816,
+    "seed": 666196,
     "gridSize": 6
   },
   {
-    "id": 65,
+    "id": 85,
     "chapter": 5,
     "rules": [
       {
@@ -1393,11 +1872,11 @@
       "minLength": 3
     },
     "maxMoves": 6,
-    "seed": 515735,
+    "seed": 674115,
     "gridSize": 6
   },
   {
-    "id": 66,
+    "id": 86,
     "chapter": 5,
     "rules": [
       {
@@ -1412,11 +1891,11 @@
       "target": 160
     },
     "maxMoves": 8,
-    "seed": 523654,
+    "seed": 682034,
     "gridSize": 6
   },
   {
-    "id": 67,
+    "id": 87,
     "chapter": 5,
     "rules": [
       {
@@ -1438,11 +1917,11 @@
       "minLength": 3
     },
     "maxMoves": 6,
-    "seed": 531573,
+    "seed": 689953,
     "gridSize": 6
   },
   {
-    "id": 68,
+    "id": 88,
     "chapter": 5,
     "rules": [
       {
@@ -1458,11 +1937,11 @@
       "minLength": 3
     },
     "maxMoves": 7,
-    "seed": 539492,
+    "seed": 697872,
     "gridSize": 6
   },
   {
-    "id": 69,
+    "id": 89,
     "chapter": 5,
     "rules": [
       {
@@ -1481,11 +1960,11 @@
       "wordCount": 5
     },
     "maxMoves": 7,
-    "seed": 547411,
+    "seed": 705791,
     "gridSize": 6
   },
   {
-    "id": 70,
+    "id": 90,
     "chapter": 5,
     "rules": [
       {
@@ -1507,11 +1986,11 @@
       "minLength": 4
     },
     "maxMoves": 6,
-    "seed": 555330,
+    "seed": 713710,
     "gridSize": 6
   },
   {
-    "id": 71,
+    "id": 91,
     "chapter": 5,
     "rules": [
       {
@@ -1536,11 +2015,11 @@
       "wordCount": 5
     },
     "maxMoves": 8,
-    "seed": 563249,
+    "seed": 721629,
     "gridSize": 6
   },
   {
-    "id": 72,
+    "id": 92,
     "chapter": 5,
     "rules": [
       {
@@ -1562,11 +2041,11 @@
       "minLength": 4
     },
     "maxMoves": 7,
-    "seed": 571168,
+    "seed": 729548,
     "gridSize": 6
   },
   {
-    "id": 73,
+    "id": 93,
     "chapter": 5,
     "rules": [
       {
@@ -1587,11 +2066,11 @@
       "target": 170
     },
     "maxMoves": 8,
-    "seed": 579087,
+    "seed": 737467,
     "gridSize": 6
   },
   {
-    "id": 74,
+    "id": 94,
     "chapter": 5,
     "rules": [
       {
@@ -1613,11 +2092,140 @@
       "wordCount": 5
     },
     "maxMoves": 8,
-    "seed": 587006,
+    "seed": 745386,
     "gridSize": 6
   },
   {
-    "id": 75,
+    "id": 95,
+    "chapter": 5,
+    "rules": [
+      {
+        "id": "double_letter"
+      },
+      {
+        "id": "start_on_edge"
+      }
+    ],
+    "goal": {
+      "type": "score",
+      "target": 175
+    },
+    "maxMoves": 8,
+    "seed": 753305,
+    "gridSize": 6
+  },
+  {
+    "id": 96,
+    "chapter": 5,
+    "rules": [
+      {
+        "id": "start_on_edge"
+      },
+      {
+        "id": "rightward_only"
+      },
+      {
+        "id": "min_length",
+        "params": {
+          "n": 4
+        }
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 5,
+      "minLength": 4
+    },
+    "maxMoves": 8,
+    "seed": 761224,
+    "gridSize": 6
+  },
+  {
+    "id": 97,
+    "chapter": 5,
+    "rules": [
+      {
+        "id": "no_repeat_letters"
+      },
+      {
+        "id": "ends_with",
+        "params": {
+          "letter": "E"
+        }
+      },
+      {
+        "id": "no_diagonal"
+      }
+    ],
+    "goal": {
+      "type": "combined",
+      "targetScore": 175,
+      "wordCount": 5
+    },
+    "maxMoves": 8,
+    "seed": 769143,
+    "gridSize": 6
+  },
+  {
+    "id": 98,
+    "chapter": 5,
+    "rules": [
+      {
+        "id": "double_letter"
+      },
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "T"
+        }
+      },
+      {
+        "id": "min_vowels",
+        "params": {
+          "n": 2
+        }
+      }
+    ],
+    "goal": {
+      "type": "words",
+      "count": 4,
+      "minLength": 3
+    },
+    "maxMoves": 7,
+    "seed": 777062,
+    "gridSize": 6
+  },
+  {
+    "id": 99,
+    "chapter": 5,
+    "rules": [
+      {
+        "id": "start_on_edge"
+      },
+      {
+        "id": "no_letter",
+        "params": {
+          "letter": "A"
+        }
+      },
+      {
+        "id": "min_length",
+        "params": {
+          "n": 4
+        }
+      }
+    ],
+    "goal": {
+      "type": "combined",
+      "targetScore": 190,
+      "wordCount": 5
+    },
+    "maxMoves": 9,
+    "seed": 784981,
+    "gridSize": 6
+  },
+  {
+    "id": 100,
     "chapter": 5,
     "rules": [
       {
@@ -1639,7 +2247,7 @@
       "wordCount": 6
     },
     "maxMoves": 9,
-    "seed": 594925,
+    "seed": 792900,
     "gridSize": 6
   }
 ]

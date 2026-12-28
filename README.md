@@ -16,8 +16,23 @@
   <img src="https://img.shields.io/badge/Flutter-Android-02569B?logo=flutter&logoColor=white" alt="Flutter Android" />
   <img src="https://img.shields.io/badge/Dart-Pure%20Engine-0175C2?logo=dart&logoColor=white" alt="Dart Pure Engine" />
   <img src="https://img.shields.io/badge/Offline--First-53%2C929%20Words-2E7D32" alt="Offline-First Dictionary" />
-  <img src="https://img.shields.io/badge/Levels-75%20%2F%205%20Chapters-E05A47" alt="75 Levels" />
+  <img src="https://img.shields.io/badge/Levels-100%20%2F%205%20Chapters-E05A47" alt="100 Levels" />
+  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" />
 </p>
+
+---
+
+## Download (Android)
+
+Grab the latest APK from the [GitHub Releases](https://github.com/Sabithulla-16/Twistword/releases/latest) page and pick the build that matches your device:
+
+| Build | Best For | Download |
+|---|---|---|
+| **`arm64-v8a`** *(Recommended)* | Most modern Android phones & tablets (2017+) | [app-arm64-v8a-release.apk](https://github.com/Sabithulla-16/Twistword/releases/download/v1.0.0/app-arm64-v8a-release.apk) |
+| **`armeabi-v7a`** | Older 32-bit Android phones | [app-armeabi-v7a-release.apk](https://github.com/Sabithulla-16/Twistword/releases/download/v1.0.0/app-armeabi-v7a-release.apk) |
+| **`x86_64`** | Android emulators & Chromebooks | [app-x86_64-release.apk](https://github.com/Sabithulla-16/Twistword/releases/download/v1.0.0/app-x86_64-release.apk) |
+
+> **Not sure which to pick?** Download **`arm64-v8a`** — it works on virtually all modern Android phones and is much smaller than a universal APK.
 
 ---
 
@@ -32,12 +47,12 @@
 
 ## Features
 
-- **75 Hand-Crafted Levels across 5 Chapters** (with Boss Levels every 15th):
-  - Chapter 1: *Word Beginnings* (Levels 1–15)
-  - Chapter 2: *Twist Tinkerer* (Levels 16–30)
-  - Chapter 3: *Rule Benders* (Levels 31–45)
-  - Chapter 4: *Mind Mazes* (Levels 46–60)
-  - Chapter 5: *Twist Masters* (Levels 61–75)
+- **100 Hand-Crafted Levels across 5 Chapters** (20 per chapter, Boss Levels at 20, 40, 60, 80, 100):
+  - Chapter 1: *Word Beginnings* (Levels 1–20)
+  - Chapter 2: *Twist Tinkerer* (Levels 21–40)
+  - Chapter 3: *Rule Benders* (Levels 41–60)
+  - Chapter 4: *Mind Mazes* (Levels 61–80)
+  - Chapter 5: *Twist Masters* (Levels 81–100)
 - **15 Gameplay Twist Rules** (including multi-rule combos & animated `RuleDemo` steppers):
   `no_letter`, `min_length`, `max_length`, `exact_length`, `min_vowels`, `max_vowels`, `must_contain`, `starts_with`, `ends_with`, `no_repeat_letters`, `double_letter`, `downward_only`, `rightward_only`, `no_diagonal`, `start_on_edge`
 - **Offline Daily Challenge:** Deterministic daily puzzle (FNV-1a hash + weekday difficulty), local streak tracking, coin rewards, monthly history calendar, midnight rollover, and clock-rollback protection.
@@ -110,10 +125,14 @@ flutter test
 flutter run
 ```
 
-### Build Release APK
+### Build Release APKs (Split per ABI)
+
+Release builds require your live AdMob IDs (debug and profile builds keep using Google's official test IDs):
 
 ```bash
-flutter build apk --release
+flutter build apk --release --split-per-abi \
+  --dart-define=ADMOB_REWARDED_ANDROID=ca-app-pub-XXXX/ZZZZ \
+  -PADMOB_APP_ID=ca-app-pub-XXXX~YYYY
 ```
 
 ---
@@ -140,7 +159,13 @@ flutter build apk --release
 | Tool | Output |
 |---|---|
 | `tool/build_dictionary.py` + `tool/blocklist.txt` | `assets/dictionary/words.txt`, `assets/dictionary/meanings.twd`, `docs/removed_words.txt`, `docs/dictionary_coverage.md` |
-| `tool/generate_levels.py` | 75-level campaign in `assets/levels/levels.json` |
+| `tool/generate_levels.py` | 100-level campaign in `assets/levels/levels.json` |
 | `tool/generate_audio.py` | Synthesized SFX & BGM in `assets/audio/*.wav` |
 | `tool/generate_icon.py` | Android launcher icons in `android/app/src/main/res/mipmap-*/ic_launcher.png` |
 | `tool/build_rule_demos.dart` | Curated `RuleDemo` layouts in `assets/rule_demos/demos.json` |
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

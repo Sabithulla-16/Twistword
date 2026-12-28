@@ -7,6 +7,7 @@ import '../../../core/ads/hint_ad_controller.dart';
 import '../../../core/audio/tts_service.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../daily/daily_notifier.dart';
+import '../../home/progress_notifier.dart';
 import '../../pause/pause_modal.dart';
 import '../../rule_intro/rule_intro_modal.dart';
 import '../controller/game_controller.dart';
@@ -116,9 +117,12 @@ class _GameScreenState extends ConsumerState<GameScreen>
       builder: (dialogCtx) => Consumer(
         builder: (context, ref, _) {
           final st = ref.watch(gameControllerProvider);
+          final storedUndos = ref.watch(progressNotifierProvider).storedUndos;
           return NoWayForwardModal(
             canUndo: st.canUndo,
             undosLeft: st.undosLeft,
+            storedUndos: storedUndos,
+            hasUndoMove: st.hasUndoMove,
             isDaily: st.isDaily,
             onUndo: () async {
               Navigator.of(dialogCtx).pop();
@@ -196,6 +200,9 @@ class _GameScreenState extends ConsumerState<GameScreen>
     });
 
     final hintAdState = ref.watch(hintAdControllerProvider);
+    final storedUndos = ref.watch(
+      progressNotifierProvider.select((p) => p.storedUndos),
+    );
 
     final level = state.level;
     final board = state.board;
@@ -304,7 +311,9 @@ class _GameScreenState extends ConsumerState<GameScreen>
                         hintsLeft: state.hintsLeft,
                         shufflesLeft: state.shufflesLeft,
                         undosLeft: state.undosLeft,
+                        storedUndos: storedUndos,
                         canUndo: state.canUndo,
+                        hasUndoMove: state.hasUndoMove,
                         locked:
                             state.phase != ControllerPhase.playing ||
                             hintAdState.adShowing,

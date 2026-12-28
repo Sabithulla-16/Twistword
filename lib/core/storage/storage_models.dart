@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 
+import '../../features/gameplay/models/game_config.dart';
+
 enum SpeechRatePreset { slow, normal, fast }
 
 /// Persisted user preferences.
@@ -416,7 +418,10 @@ class PlayerProgress extends Equatable {
 
     return PlayerProgress(
       highestUnlockedLevel:
-          ((json['highestUnlockedLevel'] as num?)?.toInt() ?? 1).clamp(1, 75),
+          ((json['highestUnlockedLevel'] as num?)?.toInt() ?? 1).clamp(
+            1,
+            GameConfig.totalLevels,
+          ),
       levels: parsedLevels,
       totalStars: (json['totalStars'] as num?)?.toInt() ?? 0,
       coins: (json['coins'] as num?)?.toInt() ?? 0,
@@ -544,6 +549,7 @@ class DailyProgress extends Equatable {
     this.totalCompleted = 0,
     this.bestScore = 0,
     this.lastCompletedDate,
+    this.streakCoveredThroughDate,
     this.maxDateSeen,
     this.streakEndedNotice = false,
   });
@@ -554,6 +560,7 @@ class DailyProgress extends Equatable {
   final int totalCompleted;
   final int bestScore;
   final String? lastCompletedDate;
+  final String? streakCoveredThroughDate;
   final String? maxDateSeen;
   final bool streakEndedNotice;
 
@@ -565,6 +572,8 @@ class DailyProgress extends Equatable {
     int? bestScore,
     String? lastCompletedDate,
     bool clearLastCompletedDate = false,
+    String? streakCoveredThroughDate,
+    bool clearStreakCoveredThroughDate = false,
     String? maxDateSeen,
     bool? streakEndedNotice,
   }) {
@@ -577,6 +586,9 @@ class DailyProgress extends Equatable {
       lastCompletedDate: clearLastCompletedDate
           ? null
           : (lastCompletedDate ?? this.lastCompletedDate),
+      streakCoveredThroughDate: clearStreakCoveredThroughDate
+          ? null
+          : (streakCoveredThroughDate ?? this.streakCoveredThroughDate),
       maxDateSeen: maxDateSeen ?? this.maxDateSeen,
       streakEndedNotice: streakEndedNotice ?? this.streakEndedNotice,
     );
@@ -589,6 +601,8 @@ class DailyProgress extends Equatable {
     'totalCompleted': totalCompleted,
     'bestScore': bestScore,
     if (lastCompletedDate != null) 'lastCompletedDate': lastCompletedDate,
+    if (streakCoveredThroughDate != null)
+      'streakCoveredThroughDate': streakCoveredThroughDate,
     if (maxDateSeen != null) 'maxDateSeen': maxDateSeen,
     if (streakEndedNotice) 'streakEndedNotice': true,
   };
@@ -612,6 +626,7 @@ class DailyProgress extends Equatable {
       totalCompleted: (json['totalCompleted'] as num?)?.toInt() ?? 0,
       bestScore: (json['bestScore'] as num?)?.toInt() ?? 0,
       lastCompletedDate: json['lastCompletedDate'] as String?,
+      streakCoveredThroughDate: json['streakCoveredThroughDate'] as String?,
       maxDateSeen: json['maxDateSeen'] as String?,
       streakEndedNotice: json['streakEndedNotice'] as bool? ?? false,
     );
@@ -625,6 +640,7 @@ class DailyProgress extends Equatable {
     totalCompleted,
     bestScore,
     lastCompletedDate,
+    streakCoveredThroughDate,
     maxDateSeen,
     streakEndedNotice,
   ];

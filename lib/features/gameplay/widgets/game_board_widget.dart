@@ -288,6 +288,7 @@ class _GameBoardWidgetState extends State<GameBoardWidget>
         points: GameConfig.letterValues[tile.letter],
         isHinted: hintOrder != null,
         hintOrder: hintOrder,
+        isSelected: isSelected,
       ),
     );
   }

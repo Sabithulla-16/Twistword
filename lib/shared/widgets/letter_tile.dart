@@ -29,6 +29,7 @@ class LetterTile extends StatelessWidget {
     this.onTap,
     this.isHinted = false,
     this.hintOrder,
+    this.isSelected,
   });
 
   final String letter;
@@ -38,6 +39,7 @@ class LetterTile extends StatelessWidget {
   final VoidCallback? onTap;
   final bool isHinted;
   final int? hintOrder;
+  final bool? isSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -74,12 +76,20 @@ class LetterTile extends StatelessWidget {
         status == LetterTileStatus.restricted ||
         status == LetterTileStatus.struck;
 
+    final effectiveSelected =
+        isSelected ?? (status == LetterTileStatus.selected);
+
     return Semantics(
       label:
           'Letter $letter'
+          '${effectiveSelected ? ', selected' : ''}'
+          '${status == LetterTileStatus.valid ? ', valid word' : ''}'
+          '${status == LetterTileStatus.invalid ? ', invalid' : ''}'
           '${status == LetterTileStatus.restricted ? ', restricted' : ''}'
           '${status == LetterTileStatus.struck ? ', used' : ''}'
-          '${status == LetterTileStatus.special ? ', bonus tile' : ''}',
+          '${status == LetterTileStatus.special ? ', bonus tile' : ''}'
+          '${isHinted || hintOrder != null ? ', hinted' : ''}',
+      selected: effectiveSelected,
       button: onTap != null,
       enabled: !isDisabled,
       child: GestureDetector(

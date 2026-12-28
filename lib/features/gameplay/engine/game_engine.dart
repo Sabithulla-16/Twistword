@@ -67,6 +67,20 @@ class GameEngine {
       _nextTileId = resumeSnapshot.nextTileId;
       _hintsLeft = resumeSnapshot.hintsLeft;
       _adRefillsUsed = resumeSnapshot.adRefillsUsed;
+      _shuffleAdRefillsUsed = resumeSnapshot.shuffleAdRefillsUsed;
+      _paidHintsLeft = resumeSnapshot.paidHintsLeft.clamp(
+        0,
+        resumeSnapshot.hintsLeft,
+      );
+      _paidShufflesLeft = resumeSnapshot.paidShufflesLeft.clamp(
+        0,
+        resumeSnapshot.shufflesLeft,
+      );
+      _paidUndosLeft = resumeSnapshot.paidUndosLeft.clamp(
+        0,
+        resumeSnapshot.undosLeft,
+      );
+      _paidRefunded = resumeSnapshot.paidRefunded;
       _shufflesLeft = resumeSnapshot.shufflesLeft;
       _undosLeft = resumeSnapshot.undosLeft;
       _plantedSolution = List<PlantedWord>.from(resumeSnapshot.plantedSolution);
@@ -100,6 +114,11 @@ class GameEngine {
       _nextTileId = initialBoardOverride.rows * initialBoardOverride.cols + 1;
       _hintsLeft = GameConfig.freeHintsPerLevel;
       _adRefillsUsed = 0;
+      _shuffleAdRefillsUsed = 0;
+      _paidHintsLeft = 0;
+      _paidShufflesLeft = 0;
+      _paidUndosLeft = 0;
+      _paidRefunded = false;
       _shufflesLeft = GameConfig.shufflesPerLevel;
       _undosLeft = GameConfig.undosPerLevel;
       _plantedSolution = const [];
@@ -127,6 +146,11 @@ class GameEngine {
   late int _nextTileId;
   late int _hintsLeft;
   late int _adRefillsUsed;
+  late int _shuffleAdRefillsUsed;
+  late int _paidHintsLeft;
+  late int _paidShufflesLeft;
+  late int _paidUndosLeft;
+  late bool _paidRefunded;
   late int _shufflesLeft;
   late int _undosLeft;
   List<PlantedWord> _plantedSolution = const [];
@@ -148,14 +172,25 @@ class GameEngine {
   int get bestWordScore => _bestWordScore;
   int get hintsLeft => _hintsLeft;
   int get adRefillsUsed => _adRefillsUsed;
+  int get shuffleAdRefillsUsed => _shuffleAdRefillsUsed;
+  int get paidHintsLeft => _paidHintsLeft;
+  int get paidShufflesLeft => _paidShufflesLeft;
+  int get paidUndosLeft => _paidUndosLeft;
+  bool get paidRefunded => _paidRefunded;
   int get adRefillsRemaining =>
       (GameConfig.maxAdRefillsPerLevel - _adRefillsUsed).clamp(
         0,
         GameConfig.maxAdRefillsPerLevel,
       );
+  int get shuffleAdRefillsRemaining =>
+      (GameConfig.maxShuffleAdRefillsPerLevel - _shuffleAdRefillsUsed).clamp(
+        0,
+        GameConfig.maxShuffleAdRefillsPerLevel,
+      );
   bool get canRefillHintsViaAd => _hintsLeft <= 0 && adRefillsRemaining > 0;
   int get shufflesLeft => _shufflesLeft;
   int get undosLeft => _undosLeft;
+  bool get hasUndoMove => _undoStack.isNotEmpty;
   bool get canUndo => _undosLeft > 0 && _undoStack.isNotEmpty;
   SolvedWord? get hintTarget => _hintTarget;
   int get hintRevealedCount => _hintRevealedCount;
@@ -200,6 +235,11 @@ class GameEngine {
     _nextTileId = generated.nextTileId;
     _hintsLeft = GameConfig.freeHintsPerLevel;
     _adRefillsUsed = 0;
+    _shuffleAdRefillsUsed = 0;
+    _paidHintsLeft = 0;
+    _paidShufflesLeft = 0;
+    _paidUndosLeft = 0;
+    _paidRefunded = false;
     _shufflesLeft = GameConfig.shufflesPerLevel;
     _undosLeft = GameConfig.undosPerLevel;
     _undoStack.clear();
@@ -218,6 +258,11 @@ class GameEngine {
       nextTileId: _nextTileId,
       hintsLeft: _hintsLeft,
       adRefillsUsed: _adRefillsUsed,
+      shuffleAdRefillsUsed: _shuffleAdRefillsUsed,
+      paidHintsLeft: _paidHintsLeft,
+      paidShufflesLeft: _paidShufflesLeft,
+      paidUndosLeft: _paidUndosLeft,
+      paidRefunded: _paidRefunded,
       shufflesLeft: _shufflesLeft,
       undosLeft: _undosLeft,
       plantedSolution: _plantedSolution,
@@ -460,6 +505,10 @@ class GameEngine {
 
     _hintRevealedCount++;
     _hintsLeft--;
+    // Spend free and ad-earned charges first; paid charges are spent last.
+    if (_paidHintsLeft > _hintsLeft) {
+      _paidHintsLeft = _hintsLeft;
+    }
     return HintOutcome(
       type: HintOutcomeType.revealed,
       revealedTiles: List<Position>.unmodifiable(
@@ -483,21 +532,75 @@ class GameEngine {
   }
 
   /// Grants [count] hint charges purchased with coins or from Store inventory.
+  /// Tracked separately so unused paid charges can be refunded exactly once.
   bool grantPurchasedHints(int count) {
     if (count <= 0 || status != GameStatus.playing) return false;
     _hintsLeft += count;
+    _paidHintsLeft += count;
+    _paidRefunded = false;
+    return true;
+  }
+
+  /// Grants [count] undo charges purchased with coins or from Store inventory.
+  /// Allowed both during playing and from [GameStatus.noWayForward].
+  bool grantPurchasedUndos(int count) {
+    if (count <= 0 ||
+        (status != GameStatus.playing && status != GameStatus.noWayForward)) {
+      return false;
+    }
+    _undosLeft += count;
+    _paidUndosLeft += count;
+    _paidRefunded = false;
     return true;
   }
 
   /// Grants [count] shuffle charges (via coin purchase, Store inventory, or ad).
   bool grantShuffleRefill(int count, {bool countAsAdRefill = false}) {
     if (count <= 0 || status != GameStatus.playing) return false;
-    if (countAsAdRefill && _adRefillsUsed >= GameConfig.maxAdRefillsPerLevel) {
+    if (countAsAdRefill &&
+        _shuffleAdRefillsUsed >= GameConfig.maxShuffleAdRefillsPerLevel) {
       return false;
     }
     _shufflesLeft += count;
-    if (countAsAdRefill) _adRefillsUsed++;
+    if (countAsAdRefill) {
+      _shuffleAdRefillsUsed++;
+    } else {
+      _paidShufflesLeft += count;
+      _paidRefunded = false;
+    }
     return true;
+  }
+
+  /// Returns unused paid power-ups without mutating engine state, so callers
+  /// can persist the Store credit first and commit via [claimUnusedPaidPowerUps].
+  ({int hints, int shuffles, int undos}) peekUnusedPaidPowerUps() {
+    if (_paidRefunded) {
+      return (hints: 0, shuffles: 0, undos: 0);
+    }
+    return (
+      hints: _paidHintsLeft.clamp(0, _hintsLeft),
+      shuffles: _paidShufflesLeft.clamp(0, _shufflesLeft),
+      undos: _paidUndosLeft.clamp(0, _undosLeft),
+    );
+  }
+
+  /// Claims and zeroes out any unused paid hints, shuffles, and undos so they
+  /// can be returned to the player's Store bag **exactly once**.
+  ({int hints, int shuffles, int undos}) claimUnusedPaidPowerUps() {
+    if (_paidRefunded) {
+      return (hints: 0, shuffles: 0, undos: 0);
+    }
+    final hints = _paidHintsLeft.clamp(0, _hintsLeft);
+    final shuffles = _paidShufflesLeft.clamp(0, _shufflesLeft);
+    final undos = _paidUndosLeft.clamp(0, _undosLeft);
+    _hintsLeft -= hints;
+    _shufflesLeft -= shuffles;
+    _undosLeft -= undos;
+    _paidHintsLeft = 0;
+    _paidShufflesLeft = 0;
+    _paidUndosLeft = 0;
+    _paidRefunded = true;
+    return (hints: hints, shuffles: shuffles, undos: undos);
   }
 
   /// Rearranges only unstruck tiles; struck tiles never move or change.
@@ -549,6 +652,9 @@ class GameEngine {
           _board = replanted;
           if (newPlanted.isNotEmpty) _plantedSolution = newPlanted;
           _shufflesLeft--;
+          if (_paidShufflesLeft > _shufflesLeft) {
+            _paidShufflesLeft = _shufflesLeft;
+          }
           _hintTarget = null;
           _hintRevealedCount = 0;
           return const ShuffleResult(success: true);
@@ -596,6 +702,9 @@ class GameEngine {
         if (reach != ReachabilityResult.unreachable) {
           _board = candidateBoard;
           _shufflesLeft--;
+          if (_paidShufflesLeft > _shufflesLeft) {
+            _paidShufflesLeft = _shufflesLeft;
+          }
           _hintTarget = null;
           _hintRevealedCount = 0;
           return const ShuffleResult(success: true);
@@ -631,6 +740,9 @@ class GameEngine {
       _plantedSolution = prev.plantedSolution;
     }
     _undosLeft--;
+    if (_paidUndosLeft > _undosLeft) {
+      _paidUndosLeft = _undosLeft;
+    }
     _hintTarget = null;
     _hintRevealedCount = 0;
     _isNoWayForward = false;

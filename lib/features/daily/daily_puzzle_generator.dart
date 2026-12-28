@@ -30,6 +30,30 @@ abstract final class DailyPuzzleGenerator {
     return '$y-$m-$d';
   }
 
+  /// Parses a `yyyy-MM-dd` key into a UTC calendar midnight [DateTime]
+  /// so arithmetic is completely immune to DST transitions.
+  static DateTime parseDateKeyUtc(String dateKey) {
+    final parts = dateKey.split('-');
+    return DateTime.utc(
+      int.parse(parts[0]),
+      int.parse(parts[1]),
+      int.parse(parts[2]),
+    );
+  }
+
+  /// Adds [days] calendar days to [dateKey] without DST drift.
+  static String addDays(String dateKey, int days) {
+    final utc = parseDateKeyUtc(dateKey);
+    return dateKeyFor(DateTime.utc(utc.year, utc.month, utc.day + days));
+  }
+
+  /// Signed calendar-day difference (`toDateKey - fromDateKey`), DST-safe.
+  static int calendarDaysBetween(String fromDateKey, String toDateKey) {
+    final from = parseDateKeyUtc(fromDateKey);
+    final to = parseDateKeyUtc(toDateKey);
+    return to.difference(from).inDays;
+  }
+
   /// Stable 32-bit FNV-1a hash (never uses Dart `hashCode`).
   static int fnv1a32(String input) {
     var hash = 0x811c9dc5;

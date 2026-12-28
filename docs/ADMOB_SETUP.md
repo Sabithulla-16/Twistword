@@ -66,11 +66,17 @@ Debug run on connected Android phone (uses Google test ads automatically):
 flutter run --dart-define=ADMOB_TEST_DEVICE_ID=YOUR_DEVICE_HASHED_ID
 ```
 
-Release APK / App Bundle with live AdMob IDs:
+Release APK / App Bundle with live AdMob IDs (release builds fail with a clear error if either `ADMOB_APP_ID` or `ADMOB_REWARDED_ANDROID` is missing; debug/profile builds keep using Google's test IDs):
 ```bash
 flutter build appbundle --release \
   --dart-define=ADMOB_REWARDED_ANDROID=ca-app-pub-XXXX/ZZZZ \
-  -P ADMOB_APP_ID=ca-app-pub-XXXX~YYYY
+  -PADMOB_APP_ID=ca-app-pub-XXXX~YYYY
+```
+For an APK instead of an App Bundle:
+```bash
+flutter build apk --release \
+  --dart-define=ADMOB_REWARDED_ANDROID=ca-app-pub-XXXX/ZZZZ \
+  -PADMOB_APP_ID=ca-app-pub-XXXX~YYYY
 ```
 *(Or put `ADMOB_APP_ID=ca-app-pub-XXXX~YYYY` in your user-level `C:\Users\<you>\.gradle\gradle.properties` so you don't have to pass `-P` each time.)*
 

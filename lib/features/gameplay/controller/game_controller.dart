@@ -26,6 +26,9 @@ import '../engine/word_validity.dart';
 import '../models/models.dart';
 import 'game_assets.dart';
 
+part 'game_powerups.dart';
+part 'game_persistence.dart';
+
 enum ControllerPhase {
   idle,
   loading,
@@ -59,6 +62,7 @@ class GameUiState extends Equatable {
     this.shufflesLeft = GameConfig.shufflesPerLevel,
     this.undosLeft = GameConfig.undosPerLevel,
     this.canUndo = false,
+    this.hasUndoMove = false,
     this.lastResult,
     this.feedbackMessage,
     this.definitionToast,
@@ -93,6 +97,7 @@ class GameUiState extends Equatable {
   final int shufflesLeft;
   final int undosLeft;
   final bool canUndo;
+  final bool hasUndoMove;
   final SubmitResult? lastResult;
   final String? feedbackMessage;
   final String? definitionToast;
@@ -134,6 +139,7 @@ class GameUiState extends Equatable {
     int? shufflesLeft,
     int? undosLeft,
     bool? canUndo,
+    bool? hasUndoMove,
     SubmitResult? lastResult,
     bool clearLastResult = false,
     String? feedbackMessage,
@@ -171,6 +177,7 @@ class GameUiState extends Equatable {
       shufflesLeft: shufflesLeft ?? this.shufflesLeft,
       undosLeft: undosLeft ?? this.undosLeft,
       canUndo: canUndo ?? this.canUndo,
+      hasUndoMove: hasUndoMove ?? this.hasUndoMove,
       lastResult: clearLastResult ? null : (lastResult ?? this.lastResult),
       feedbackMessage: clearFeedback
           ? null
@@ -214,6 +221,7 @@ class GameUiState extends Equatable {
     shufflesLeft,
     undosLeft,
     canUndo,
+    hasUndoMove,
     lastResult,
     feedbackMessage,
     definitionToast,
@@ -233,6 +241,8 @@ class GameController extends Notifier<GameUiState> {
   Dictionary? _dictionary;
   Future<void> Function(Duration)? _delayOverride;
   Timer? _definitionTimer;
+  Future<void>? _refundInFlight;
+  GameEngine? _refundInFlightEngine;
 
   @override
   GameUiState build() {
@@ -254,6 +264,9 @@ class GameController extends Notifier<GameUiState> {
     }
   }
 
+  GameUiState get _state => state;
+  set _state(GameUiState next) => state = next;
+
   GameSaveRepository get _saveRepo => ref.read(gameSaveRepositoryProvider);
   DailyRepository get _dailyRepo => ref.read(dailyRepositoryProvider);
   AudioService get _audio => ref.read(audioServiceProvider);
@@ -272,17 +285,7 @@ class GameController extends Notifier<GameUiState> {
     _dictionary = assets.dictionary;
     final level = assets.levelById(levelId);
 
-    GameSnapshot? resumeSnap;
-    if (resumeIfSaved) {
-      final saved = _saveRepo.loadActiveSave();
-      if (saved != null && saved.levelId == levelId) {
-        try {
-          resumeSnap = GameSnapshot.fromJson(saved.snapshot);
-        } catch (_) {
-          resumeSnap = null;
-        }
-      }
-    }
+    final resumeSnap = resumeIfSaved ? _loadLevelResumeSnapshot(levelId) : null;
 
     final GeneratedBoard? generated = resumeSnap == null
         ? await BoardGenerator.generateAsync(level, assets.dictionary)
@@ -296,10 +299,13 @@ class GameController extends Notifier<GameUiState> {
     );
 
     final isResumed = resumeSnap != null;
+    final storedUndos = ref.read(progressNotifierProvider).storedUndos;
+    final canRecoverDeadEnd =
+        _engine!.canUndo || (_engine!.hasUndoMove && storedUndos > 0);
     final initialPhase = isResumed
         ? ControllerPhase.paused
         : (_engine!.status == GameStatus.noWayForward
-              ? (_engine!.canUndo
+              ? (canRecoverDeadEnd
                     ? ControllerPhase.noWayForward
                     : ControllerPhase.failed)
               : ControllerPhase.playing);
@@ -331,17 +337,7 @@ class GameController extends Notifier<GameUiState> {
     _dictionary = assets.dictionary;
     final level = DailyPuzzleGenerator.levelForDate(dateKey, assets.dictionary);
 
-    GameSnapshot? resumeSnap;
-    if (resumeIfSaved) {
-      final saved = _dailyRepo.loadActiveDailySave();
-      if (saved != null && saved.dateKey == dateKey) {
-        try {
-          resumeSnap = GameSnapshot.fromJson(saved.snapshot);
-        } catch (_) {
-          resumeSnap = null;
-        }
-      }
-    }
+    final resumeSnap = resumeIfSaved ? _loadDailyResumeSnapshot(dateKey) : null;
 
     final GeneratedBoard? generated = resumeSnap == null
         ? await BoardGenerator.generateAsync(level, assets.dictionary)
@@ -355,10 +351,13 @@ class GameController extends Notifier<GameUiState> {
     );
 
     final isResumed = resumeSnap != null;
+    final storedUndos = ref.read(progressNotifierProvider).storedUndos;
+    final canRecoverDeadEnd =
+        _engine!.canUndo || (_engine!.hasUndoMove && storedUndos > 0);
     final initialPhase = isResumed
         ? ControllerPhase.paused
         : (_engine!.status == GameStatus.noWayForward
-              ? (_engine!.canUndo
+              ? (canRecoverDeadEnd
                     ? ControllerPhase.noWayForward
                     : ControllerPhase.failed)
               : ControllerPhase.playing);
@@ -549,6 +548,7 @@ class GameController extends Notifier<GameUiState> {
       bestWordScore: engine.bestWordScore,
       starsPreview: engine.starsPreview,
       canUndo: engine.canUndo,
+      hasUndoMove: engine.hasUndoMove,
       selectedPath: const [],
       hintPath: const [],
       isCurrentWordValid: false,
@@ -567,23 +567,34 @@ class GameController extends Notifier<GameUiState> {
     // Guard against dispose/abandon during animation
     if (_engine != engine || state.phase != ControllerPhase.animating) return;
 
+    // Record every valid word (including the last word of a level/daily).
+    await ref
+        .read(progressNotifierProvider.notifier)
+        .recordWordFound(
+          word: result.word,
+          score: result.wordScore,
+          levelId: engine.level.id,
+        );
+
+    // Re-check active game after awaiting persistence so a stale submission
+    // cannot refund, clear saves, or mutate phase for a newer game.
+    if (_engine != engine || state.phase != ControllerPhase.animating) return;
+
+    final storedUndos = ref.read(progressNotifierProvider).storedUndos;
+    final canRecoverDeadEnd =
+        engine.canUndo || (engine.hasUndoMove && storedUndos > 0);
+
     if (result.gameStatus == GameStatus.completed) {
       await _tts.stop();
-      if (state.isDaily) {
-        await _dailyRepo.clearActiveDailyGame();
-      } else {
-        await _saveRepo.clearActiveSave();
-      }
+      await refundUnusedPaidPowerUps();
+      await _clearActiveSave();
       _audio.playSfx(SoundEffect.levelComplete);
       state = state.copyWith(phase: ControllerPhase.completed);
     } else if (result.gameStatus == GameStatus.failed ||
-        (result.gameStatus == GameStatus.noWayForward && !engine.canUndo)) {
+        (result.gameStatus == GameStatus.noWayForward && !canRecoverDeadEnd)) {
       await _tts.stop();
-      if (state.isDaily) {
-        await _dailyRepo.clearActiveDailyGame();
-      } else {
-        await _saveRepo.clearActiveSave();
-      }
+      await refundUnusedPaidPowerUps();
+      await _clearActiveSave();
       _audio.playSfx(SoundEffect.levelFail);
       state = state.copyWith(phase: ControllerPhase.failed);
     } else if (result.gameStatus == GameStatus.noWayForward) {
@@ -592,13 +603,6 @@ class GameController extends Notifier<GameUiState> {
       _audio.playSfx(SoundEffect.invalid);
       state = state.copyWith(phase: ControllerPhase.noWayForward);
     } else {
-      await ref
-          .read(progressNotifierProvider.notifier)
-          .recordWordFound(
-            word: result.word,
-            score: result.wordScore,
-            levelId: engine.level.id,
-          );
       await saveSnapshotNow();
       if (ref.read(settingsNotifierProvider).readWordsAloud) {
         unawaited(
@@ -609,210 +613,18 @@ class GameController extends Notifier<GameUiState> {
     }
   }
 
-  void hint() {
-    final engine = _engine;
-    if (engine == null || state.phase != ControllerPhase.playing) return;
-    final outcome = engine.requestHint(state.selectedPath);
-    switch (outcome.type) {
-      case HintOutcomeType.noCharges:
-        return;
-      case HintOutcomeType.noWordsAvailable:
-      case HintOutcomeType.wordAlreadyComplete:
-        state = state.copyWith(feedbackMessage: outcome.message);
-        return;
-      case HintOutcomeType.deadEndBacktrack:
-        _audio.playSfx(SoundEffect.tap);
-        _haptics.light();
-        state = state.copyWith(
-          hintPath: outcome.revealedTiles,
-          hintStartOrder: outcome.startOrder,
-          feedbackMessage: outcome.message,
-        );
-        return;
-      case HintOutcomeType.revealed:
-        _audio.playSfx(SoundEffect.select);
-        _haptics.light();
-        state = state.copyWith(
-          hintPath: outcome.revealedTiles,
-          hintStartOrder: outcome.startOrder,
-          hintsLeft: engine.hintsLeft,
-          clearFeedback: true,
-        );
-        if (outcome.consumedCharge) {
-          unawaited(saveSnapshotNow());
-          ref
-              .read(hintAdControllerProvider.notifier)
-              .syncFromGame(
-                hintsLeft: engine.hintsLeft,
-                adRefillsUsed: engine.adRefillsUsed,
-              );
-        }
-        return;
-    }
-  }
-
-  /// Grants [GameConfig.hintsPerRewardedAd] hint charges after a rewarded ad
-  /// completes and persists the snapshot immediately.
-  Future<bool> grantAdHintRefill() async {
-    final engine = _engine;
-    if (engine == null) return false;
-    final granted = engine.grantAdHintRefill();
-    if (!granted) return false;
-    state = state.copyWith(hintsLeft: engine.hintsLeft);
-    await saveSnapshotNow();
-    ref
-        .read(hintAdControllerProvider.notifier)
-        .syncFromGame(
-          hintsLeft: engine.hintsLeft,
-          adRefillsUsed: engine.adRefillsUsed,
-        );
-    return true;
-  }
-
-  /// Grants [GameConfig.shufflesPerRewardedAd] shuffle charges after a
-  /// rewarded ad completes.
-  Future<bool> grantAdShuffleRefill() async {
-    final engine = _engine;
-    if (engine == null) return false;
-    final granted = engine.grantShuffleRefill(
-      GameConfig.shufflesPerRewardedAd,
-      countAsAdRefill: true,
-    );
-    if (!granted) return false;
-    state = state.copyWith(shufflesLeft: engine.shufflesLeft);
-    await saveSnapshotNow();
-    ref
-        .read(hintAdControllerProvider.notifier)
-        .syncFromGame(
-          hintsLeft: engine.hintsLeft,
-          adRefillsUsed: engine.adRefillsUsed,
-        );
-    return true;
-  }
-
-  /// Purchases [GameConfig.hintPackSize] hints with coins mid-level.
-  Future<bool> buyInGameHints() async {
-    final engine = _engine;
-    if (engine == null) return false;
-    final ok = await ref
-        .read(progressNotifierProvider.notifier)
-        .buyPowerUp(cost: GameConfig.hintPackPrice);
-    if (!ok) return false;
-    engine.grantPurchasedHints(GameConfig.hintPackSize);
-    state = state.copyWith(hintsLeft: engine.hintsLeft);
-    await saveSnapshotNow();
-    ref
-        .read(hintAdControllerProvider.notifier)
-        .syncFromGame(
-          hintsLeft: engine.hintsLeft,
-          adRefillsUsed: engine.adRefillsUsed,
-        );
-    return true;
-  }
-
-  /// Consumes 1 stored hint from the player's Store bag.
-  Future<bool> useStoredHint() async {
-    final engine = _engine;
-    if (engine == null) return false;
-    final taken = await ref
-        .read(progressNotifierProvider.notifier)
-        .consumeStoredPowerUp(hints: 1);
-    if (taken <= 0) return false;
-    engine.grantPurchasedHints(taken);
-    state = state.copyWith(hintsLeft: engine.hintsLeft);
-    await saveSnapshotNow();
-    ref
-        .read(hintAdControllerProvider.notifier)
-        .syncFromGame(
-          hintsLeft: engine.hintsLeft,
-          adRefillsUsed: engine.adRefillsUsed,
-        );
-    return true;
-  }
-
-  /// Purchases [GameConfig.shufflePackSize] shuffles with coins mid-level.
-  Future<bool> buyInGameShuffles() async {
-    final engine = _engine;
-    if (engine == null) return false;
-    final ok = await ref
-        .read(progressNotifierProvider.notifier)
-        .buyPowerUp(cost: GameConfig.shufflePackPrice);
-    if (!ok) return false;
-    engine.grantShuffleRefill(GameConfig.shufflePackSize);
-    state = state.copyWith(shufflesLeft: engine.shufflesLeft);
-    await saveSnapshotNow();
-    return true;
-  }
-
-  /// Consumes 1 stored shuffle from the player's Store bag.
-  Future<bool> useStoredShuffle() async {
-    final engine = _engine;
-    if (engine == null) return false;
-    final taken = await ref
-        .read(progressNotifierProvider.notifier)
-        .consumeStoredPowerUp(shuffles: 1);
-    if (taken <= 0) return false;
-    engine.grantShuffleRefill(taken);
-    state = state.copyWith(shufflesLeft: engine.shufflesLeft);
-    await saveSnapshotNow();
-    return true;
-  }
-
-  Future<void> shuffle() async {
-    final engine = _engine;
-    if (engine == null || state.phase != ControllerPhase.playing) return;
-    final res = engine.shuffle();
-    if (!res.success) {
-      if (res.message != null) {
-        state = state.copyWith(feedbackMessage: res.message);
-      }
-      return;
-    }
-    _audio.playSfx(SoundEffect.clear);
-    _haptics.medium();
-    _syncFromEngine(
-      phase: ControllerPhase.playing,
-      feedbackMessage: 'Board shuffled!',
-      clearLastResult: true,
-    );
-    await saveSnapshotNow();
-  }
-
-  Future<void> undo() async {
-    final engine = _engine;
-    if (engine == null ||
-        (state.phase != ControllerPhase.playing &&
-            state.phase != ControllerPhase.noWayForward)) {
-      return;
-    }
-    if (!engine.undo()) return;
-    _audio.playSfx(SoundEffect.tap);
-    _haptics.light();
-    _syncFromEngine(
-      phase: ControllerPhase.playing,
-      feedbackMessage: 'Move undone',
-      clearLastResult: true,
-      clearDefinition: true,
-    );
-    await saveSnapshotNow();
-  }
-
   Future<void> restart() async {
     final engine = _engine;
     if (engine == null) return;
     _definitionTimer?.cancel();
     await _tts.stop();
+    await refundUnusedPaidPowerUps();
     final dict = _dictionary;
     final generated = dict != null
         ? await BoardGenerator.generateAsync(engine.level, dict)
         : null;
     engine.restart(generated);
-    if (state.isDaily) {
-      await _dailyRepo.clearActiveDailyGame();
-      ref.read(dailyNotifierProvider.notifier).refreshActiveSaveFlag();
-    } else {
-      await _saveRepo.clearActiveSave();
-    }
+    await _clearActiveSave();
     _syncFromEngine(
       phase: ControllerPhase.playing,
       clearLastResult: true,
@@ -839,40 +651,11 @@ class GameController extends Notifier<GameUiState> {
   }
 
   Future<void> abandonGame() async {
-    if (state.isDaily) {
-      await _dailyRepo.clearActiveDailyGame();
-      ref.read(dailyNotifierProvider.notifier).refreshActiveSaveFlag();
-    } else {
-      await _saveRepo.clearActiveSave();
-    }
+    await refundUnusedPaidPowerUps();
+    await _clearActiveSave();
     _audio.setMusicDucked(false);
     _engine = null;
     state = const GameUiState();
-  }
-
-  Future<void> saveSnapshotNow() async {
-    final engine = _engine;
-    if (engine == null ||
-        (engine.status != GameStatus.playing &&
-            engine.status != GameStatus.noWayForward)) {
-      return;
-    }
-    if (state.isDaily && state.dailyDateKey != null) {
-      await _dailyRepo.saveActiveDailyGame(
-        ActiveDailySave(
-          dateKey: state.dailyDateKey!,
-          snapshot: engine.snapshot().toJson(),
-        ),
-      );
-      ref.read(dailyNotifierProvider.notifier).refreshActiveSaveFlag();
-    } else {
-      await _saveRepo.saveActiveGame(
-        ActiveGameSave(
-          levelId: engine.level.id,
-          snapshot: engine.snapshot().toJson(),
-        ),
-      );
-    }
   }
 
   void _syncFromEngine({
@@ -907,6 +690,7 @@ class GameController extends Notifier<GameUiState> {
       shufflesLeft: engine.shufflesLeft,
       undosLeft: engine.undosLeft,
       canUndo: engine.canUndo,
+      hasUndoMove: engine.hasUndoMove,
       isCurrentWordValid: false,
       validityStatus: WordValidityStatus.empty,
       clearViolatedRule: true,
@@ -916,12 +700,7 @@ class GameController extends Notifier<GameUiState> {
       clearLastResult: clearLastResult,
       clearDefinition: clearDefinition,
     );
-    ref
-        .read(hintAdControllerProvider.notifier)
-        .syncFromGame(
-          hintsLeft: engine.hintsLeft,
-          adRefillsUsed: engine.adRefillsUsed,
-        );
+    _syncHintAdController(engine);
   }
 }
 

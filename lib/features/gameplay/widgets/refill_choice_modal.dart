@@ -49,12 +49,18 @@ class RefillChoiceModal extends ConsumerWidget {
     final storedCount = isHint ? progress.storedHints : progress.storedShuffles;
     final canAfford = progress.coins >= packPrice;
 
+    final adKind = isHint
+        ? RewardedRefillKind.hint
+        : RewardedRefillKind.shuffle;
+    final adRefillsLeft = hintAd.refillsRemainingFor(adKind);
     final adSubtitle = switch (hintAd.visualState) {
       HintButtonVisualState.offline => 'Offline · Tap to check connection',
       HintButtonVisualState.adLoading => 'Loading ad...',
-      HintButtonVisualState.refillCapReached => 'Ad refill limit reached',
       HintButtonVisualState.adsDisabled => 'Unavailable right now',
-      _ => 'Free · Watch a short video',
+      _ =>
+        adRefillsLeft <= 0
+            ? 'Ad refill limit reached'
+            : 'Free · Watch a short video ($adRefillsLeft left)',
     };
 
     return ModalContainer(
@@ -122,6 +128,7 @@ class RefillChoiceModal extends ConsumerWidget {
               await ref
                   .read(hintAdControllerProvider.notifier)
                   .handleAdRefillTap(
+                    kind: adKind,
                     onGrantAdRefill: isHint
                         ? gameCtrl.grantAdHintRefill
                         : gameCtrl.grantAdShuffleRefill,

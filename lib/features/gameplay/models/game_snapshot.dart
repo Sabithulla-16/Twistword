@@ -16,6 +16,11 @@ class GameSnapshot extends Equatable {
     required this.nextTileId,
     required this.hintsLeft,
     this.adRefillsUsed = 0,
+    this.shuffleAdRefillsUsed = 0,
+    this.paidHintsLeft = 0,
+    this.paidShufflesLeft = 0,
+    this.paidUndosLeft = 0,
+    this.paidRefunded = false,
     required this.shufflesLeft,
     required this.undosLeft,
     List<PlantedWord> plantedSolution = const [],
@@ -37,6 +42,11 @@ class GameSnapshot extends Equatable {
   final int nextTileId;
   final int hintsLeft;
   final int adRefillsUsed;
+  final int shuffleAdRefillsUsed;
+  final int paidHintsLeft;
+  final int paidShufflesLeft;
+  final int paidUndosLeft;
+  final bool paidRefunded;
   final int shufflesLeft;
   final int undosLeft;
   final List<PlantedWord> plantedSolution;
@@ -56,6 +66,11 @@ class GameSnapshot extends Equatable {
     int? nextTileId,
     int? hintsLeft,
     int? adRefillsUsed,
+    int? shuffleAdRefillsUsed,
+    int? paidHintsLeft,
+    int? paidShufflesLeft,
+    int? paidUndosLeft,
+    bool? paidRefunded,
     int? shufflesLeft,
     int? undosLeft,
     List<PlantedWord>? plantedSolution,
@@ -75,6 +90,11 @@ class GameSnapshot extends Equatable {
       nextTileId: nextTileId ?? this.nextTileId,
       hintsLeft: hintsLeft ?? this.hintsLeft,
       adRefillsUsed: adRefillsUsed ?? this.adRefillsUsed,
+      shuffleAdRefillsUsed: shuffleAdRefillsUsed ?? this.shuffleAdRefillsUsed,
+      paidHintsLeft: paidHintsLeft ?? this.paidHintsLeft,
+      paidShufflesLeft: paidShufflesLeft ?? this.paidShufflesLeft,
+      paidUndosLeft: paidUndosLeft ?? this.paidUndosLeft,
+      paidRefunded: paidRefunded ?? this.paidRefunded,
       shufflesLeft: shufflesLeft ?? this.shufflesLeft,
       undosLeft: undosLeft ?? this.undosLeft,
       plantedSolution: plantedSolution ?? this.plantedSolution,
@@ -96,6 +116,11 @@ class GameSnapshot extends Equatable {
     'nextTileId': nextTileId,
     'hintsLeft': hintsLeft,
     'adRefillsUsed': adRefillsUsed,
+    'shuffleAdRefillsUsed': shuffleAdRefillsUsed,
+    if (paidHintsLeft > 0) 'paidHintsLeft': paidHintsLeft,
+    if (paidShufflesLeft > 0) 'paidShufflesLeft': paidShufflesLeft,
+    if (paidUndosLeft > 0) 'paidUndosLeft': paidUndosLeft,
+    if (paidRefunded) 'paidRefunded': paidRefunded,
     'shufflesLeft': shufflesLeft,
     'undosLeft': undosLeft,
     if (plantedSolution.isNotEmpty)
@@ -139,6 +164,17 @@ class GameSnapshot extends Equatable {
       nextTileId: (json['nextTileId'] as num).toInt(),
       hintsLeft: (json['hintsLeft'] as num).toInt(),
       adRefillsUsed: (json['adRefillsUsed'] as num?)?.toInt().clamp(0, 99) ?? 0,
+      shuffleAdRefillsUsed:
+          (json['shuffleAdRefillsUsed'] as num?)?.toInt().clamp(0, 99) ?? 0,
+      paidHintsLeft:
+          (json['paidHintsLeft'] as num?)?.toInt().clamp(0, 999) ?? 0,
+      paidShufflesLeft:
+          (json['paidShufflesLeft'] as num?)?.toInt().clamp(0, 999) ?? 0,
+      paidUndosLeft:
+          (json['paidUndosLeft'] as num?)?.toInt().clamp(0, 999) ?? 0,
+      paidRefunded: json['paidRefunded'] is bool
+          ? json['paidRefunded'] as bool
+          : false,
       shufflesLeft: (json['shufflesLeft'] as num).toInt(),
       undosLeft: (json['undosLeft'] as num).toInt(),
       plantedSolution: parsedPlanted,
@@ -161,6 +197,11 @@ class GameSnapshot extends Equatable {
     nextTileId,
     hintsLeft,
     adRefillsUsed,
+    shuffleAdRefillsUsed,
+    paidHintsLeft,
+    paidShufflesLeft,
+    paidUndosLeft,
+    paidRefunded,
     shufflesLeft,
     undosLeft,
     plantedSolution,

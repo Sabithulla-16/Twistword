@@ -9,7 +9,7 @@ import 'package:twistword/features/gameplay/engine/solver.dart';
 import 'package:twistword/features/gameplay/models/models.dart';
 
 void main() {
-  test('Greedy bot balance simulation across all 75 levels', () async {
+  test('Greedy bot balance simulation across all 100 levels', () async {
     final dictRaw = await File('assets/dictionary/words.txt').readAsString();
     final dict = Dictionary.fromWordList(dictRaw);
     final levelsRaw = await File('assets/levels/levels.json').readAsString();

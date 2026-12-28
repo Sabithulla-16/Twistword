@@ -1,3 +1,4 @@
+import '../../features/gameplay/models/game_config.dart';
 import 'app_storage_store.dart';
 import 'storage_models.dart';
 
@@ -23,7 +24,7 @@ abstract interface class ProgressRepository {
     required List<String> newWords,
     required String bestWord,
     required int bestWordScore,
-    int totalLevels = 75,
+    int totalLevels = GameConfig.totalLevels,
   });
 
   /// Removes any saved words (collection, entries, bestWord) that are no
@@ -51,6 +52,13 @@ abstract interface class ProgressRepository {
 
   /// Consumes stored inventory power-up charges; returns actual consumed count.
   Future<int> consumeStoredPowerUp({
+    int hints = 0,
+    int shuffles = 0,
+    int undos = 0,
+  });
+
+  /// Returns unused paid power-ups to the player's Store bag.
+  Future<void> refundStoredPowerUps({
     int hints = 0,
     int shuffles = 0,
     int undos = 0,
@@ -90,7 +98,7 @@ class PrefsProgressRepository implements ProgressRepository {
     required List<String> newWords,
     required String bestWord,
     required int bestWordScore,
-    int totalLevels = 75,
+    int totalLevels = GameConfig.totalLevels,
   }) async {
     final progress = loadProgress();
     final prev = progress.levels[levelId];
@@ -343,6 +351,23 @@ class PrefsProgressRepository implements ProgressRepository {
       ),
     );
     return consumed;
+  }
+
+  @override
+  Future<void> refundStoredPowerUps({
+    int hints = 0,
+    int shuffles = 0,
+    int undos = 0,
+  }) async {
+    if (hints <= 0 && shuffles <= 0 && undos <= 0) return;
+    final progress = loadProgress();
+    await saveProgress(
+      progress.copyWith(
+        storedHints: (progress.storedHints + hints).clamp(0, 999),
+        storedShuffles: (progress.storedShuffles + shuffles).clamp(0, 999),
+        storedUndos: (progress.storedUndos + undos).clamp(0, 999),
+      ),
+    );
   }
 
   @override
