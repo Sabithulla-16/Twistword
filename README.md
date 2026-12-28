@@ -74,48 +74,23 @@ flowchart LR
 
 ## Architecture
 
-TwistWord uses **pure Flutter widgets** (no game engine dependency like Flame), **Riverpod** (`Notifier` / `AsyncNotifier`) for state management, and **GoRouter** (`ShellRoute` for bottom navigation; modals as overlays).
+TwistWord follows a **feature-first, layered architecture** built with pure Flutter widgets (no game engine dependency like Flame), **Riverpod** for state management, and **GoRouter** for navigation (`ShellRoute` for bottom tabs; modals as overlays).
 
 ```text
 lib/
-  main.dart                 # Portrait lock, SharedPreferences & ProviderScope bootstrap
-  app/                      # TwistWordApp, GoRouter routes & ShellRoute bottom nav
-  core/
-    ads/                    # AdConfig, RewardedAdService, UmpConsentService, NetworkStatusService, HintAdController
-    audio/                  # AudioService (WAV SFX + 64s looping BGM) & TtsService
-    dictionary/             # DefinitionRepository (TWDF v1 block-compressed WordNet store)
-    haptics/                # HapticsService
-    storage/                # Versioned v5 JSON repositories (Settings, Progress, GameSave, Daily)
-    theme/                  # TwistColors, AppIcons, AppTheme, AppSpacing, AppRadius, AppMotion
-    utils/                  # SeededRandom (mulberry32)
-  features/
-    splash/                 # Background-isolate dictionary, definitions & levels loader
-    onboarding/             # 3-page interactive tutorial
-    home/                   # ProgressNotifier & HomeScreen
-    level_select/           # Lazy sliver 5-chapter, 75-level grid with boss badges
-    rule_intro/             # Animated RuleDemo + multi-rule RuleIntroModal stepper
-    daily/                  # DailyPuzzleGenerator, DailyNotifier, DailyChallengeScreen
-    store/                  # Store tab, themes & coin economy
-    gameplay/
-      models/               # Pure-Dart immutable models (Tile, Board, PlantedWord, LevelDef, GameSnapshot)
-      engine/               # Pure-Dart engine (Dictionary, Rules, Scoring, Solver, BoardGenerator, GameEngine)
-      controller/           # Riverpod GameController + GameAssets
-      widgets/              # GameBoardWidget, GameHeaderBar, WordPreviewBar, GameActionRow, MeaningCardSlot, NoWayForwardModal
-      screens/              # Non-scrolling adaptive GameScreen
-    pause/                  # PauseModal (campaign & daily variants)
-    level_complete/         # LevelCompleteScreen (campaign & daily variants)
-    level_failed/           # LevelFailedScreen (campaign & daily variants)
-    settings/               # SettingsNotifier, SettingsScreen & offline LegalDocumentModal
-    collection/             # Searchable, sortable, filterable Word Collection
-  shared/widgets/           # Reusable design-system widgets
+├── main.dart        # App bootstrap & ProviderScope
+├── app/             # Theme, routing & navigation shell
+├── core/            # Theme, storage, audio, haptics, dictionary & ads
+├── features/        # Self-contained feature modules (gameplay, daily, store, settings, etc.)
+└── shared/          # Reusable design-system widgets
 ```
 
-### Engineering Principles
+### Key Layers
 
-- **`features/gameplay/engine/` and `models/` are pure Dart** (zero `package:flutter` imports) — fully unit-testable and isolate-safe.
-- **Immutable state** throughout; UI only renders engine snapshots and dispatches intents.
-- **Repository boundary:** UI never accesses `SharedPreferences` directly; corrupted save data gracefully falls back to defaults.
-- **Adaptive non-scrolling gameplay layout:** Tile sizes are computed dynamically via `LayoutBuilder` to fit across portrait Android viewports.
+- **Presentation (`screens/`, `widgets/`):** Stateless/consumer widgets that render immutable state and dispatch user intents.
+- **State & Controllers (`Riverpod`):** `Notifier` / `AsyncNotifier` classes bridge UI actions to engine logic and persistence.
+- **Game Engine (`pure Dart`):** Rules, dictionary Trie, scoring, board generation, and solver live completely free of Flutter imports — unit-testable and isolate-safe.
+- **Data & Persistence:** Versioned v5 JSON repositories wrap `SharedPreferences`; UI never touches storage directly.
 
 ---
 
@@ -169,14 +144,3 @@ flutter build apk --release
 | `tool/generate_audio.py` | Synthesized SFX & BGM in `assets/audio/*.wav` |
 | `tool/generate_icon.py` | Android launcher icons in `android/app/src/main/res/mipmap-*/ic_launcher.png` |
 | `tool/build_rule_demos.dart` | Curated `RuleDemo` layouts in `assets/rule_demos/demos.json` |
-| `tool/build_legal.dart` | Offline in-app `assets/legal/` markdown assets (and local static site output) |
-
----
-
-## Legal & AdMob
-
-- Live hosted legal pages are served separately from [`Sabithulla-16.github.io`](https://github.com/Sabithulla-16/Sabithulla-16.github.io) (excluded from this repository via `.gitignore` to avoid duplicating the static site):
-  - [Privacy Policy](https://sabithulla-16.github.io/twistword/privacy-policy/)
-  - [Terms of Service](https://sabithulla-16.github.io/twistword/terms/)
-- Offline copies of the legal documents remain bundled in `assets/legal/` for the in-app **Settings → Legal** viewer.
-- See [docs/ADMOB_SETUP.md](docs/ADMOB_SETUP.md) for AdMob, UMP consent, `ADMOB_APP_ID` / `ADMOB_REWARDED_ANDROID` build flags, and Google Play Console setup.
