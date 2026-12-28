@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -76,7 +78,7 @@ gradle.taskGraph.whenReady {
         .filter { it.isNotBlank() }
         .mapNotNull { encoded ->
             runCatching {
-                String(java.util.Base64.getDecoder().decode(encoded), Charsets.UTF_8)
+                String(Base64.getDecoder().decode(encoded), Charsets.UTF_8)
             }.getOrNull()
         }
     val rewardedId = decodedDefines
